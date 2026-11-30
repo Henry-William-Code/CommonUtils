@@ -131,4 +131,31 @@ public class BytesUtilTest {
         assertEquals(1, BytesUtil.indexOf(data, (byte) 2));
         assertEquals(3, BytesUtil.lastIndexOf(data, (byte) 2));
     }
+
+    @Test
+    public void lastIndexOfPattern_findsLastSliceAndTreatsSignedBytesAsEqual() {
+        assertEquals(-1, BytesUtil.lastIndexOf((byte[]) null, new byte[] {1}));
+        assertEquals(-1, BytesUtil.lastIndexOf(new byte[] {1}, (byte[]) null));
+        assertEquals(-1, BytesUtil.lastIndexOf((byte[]) null, (byte[]) null));
+        assertEquals(0, BytesUtil.lastIndexOf(new byte[0], new byte[0]));
+        assertEquals(1, BytesUtil.lastIndexOf(new byte[] {1}, new byte[0]));
+        assertEquals(-1, BytesUtil.lastIndexOf(new byte[0], new byte[] {1}));
+        byte[] data = new byte[] {1, 2, 3, 2, 3};
+        byte[] pattern = new byte[] {2, 3};
+        assertEquals(3, BytesUtil.lastIndexOf(data, pattern));
+        assertEquals(1, BytesUtil.indexOf(data, pattern));
+        assertEquals(1, BytesUtil.lastIndexOf(new byte[] {1, 1, 1}, new byte[] {1, 1}));
+        assertEquals(2, BytesUtil.lastIndexOf(new byte[] {1, 2, 1, 2}, new byte[] {1, 2}));
+        assertEquals(-1, BytesUtil.lastIndexOf(data, new byte[] {3, 4}));
+        assertEquals(-1, BytesUtil.lastIndexOf(data, new byte[] {1, 2, 3, 2, 3, 4}));
+        assertEquals(0, BytesUtil.lastIndexOf(new byte[] {(byte) 0xff}, new byte[] {(byte) -1}));
+        assertEquals(1, BytesUtil.lastIndexOf(new byte[] {0, (byte) -1}, new byte[] {(byte) 0xff}));
+        pattern[0] = 9;
+        assertArrayEquals(new byte[] {1, 2, 3, 2, 3}, data);
+        assertEquals(-1, BytesUtil.lastIndexOf(data, pattern));
+        assertEquals(3, BytesUtil.lastIndexOf(data, new byte[] {2, 3}));
+        assertEquals(1, BytesUtil.indexOf(data, new byte[] {2, 3}));
+        assertEquals(3, BytesUtil.lastIndexOf(data, (byte) 2));
+        assertEquals(0, BytesUtil.indexOf(data, (byte) 1));
+    }
 }

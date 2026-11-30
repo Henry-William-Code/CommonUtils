@@ -36,4 +36,59 @@ public class UuidUtil {
     public static boolean isValid(String text) {
         return text != null && UUID_TEXT.matcher(text).matches();
     }
+
+    /**
+     * 把 UUID 文本规范成与 {@link #random()} 相同的形式：36 个字符、小写十六进制、连字符位置是 8-4-4-4-12。
+     * 接受两种输入：{@link #isValid(String)} 接受的带连字符形式（大小写不敏感），
+     * 以及恰好 32 位十六进制且没有任何连字符的文本（大小写不敏感）。
+     * null、空串、只含空白、长度或字符不合法、连字符位置不对时抛出 {@link IllegalArgumentException}。
+     * 不 trim。不改写连字符位置错误的文本。
+     * 不修改 {@link #isValid(String)}：无连字符的 32 位文本仍然不是合法 UUID。
+     * 本方法成功返回的文本可以通过 {@link #isValid(String)}。
+     *
+     * @param text 待规范的 UUID 文本，不能为 null
+     * @return 小写、带连字符的标准 UUID 文本
+     */
+    public static String normalize(String text) {
+        if (isValid(text)) {
+            return toLowerHex(text);
+        }
+        if (text != null && text.length() == 32 && isHex(text)) {
+            return toLowerHex(text.substring(0, 8))
+                    + "-"
+                    + toLowerHex(text.substring(8, 12))
+                    + "-"
+                    + toLowerHex(text.substring(12, 16))
+                    + "-"
+                    + toLowerHex(text.substring(16, 20))
+                    + "-"
+                    + toLowerHex(text.substring(20, 32));
+        }
+        throw new IllegalArgumentException("uuid is invalid");
+    }
+
+    private static boolean isHex(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char current = text.charAt(i);
+            boolean digit = current >= '0' && current <= '9';
+            boolean lower = current >= 'a' && current <= 'f';
+            boolean upper = current >= 'A' && current <= 'F';
+            if (!digit && !lower && !upper) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String toLowerHex(String text) {
+        StringBuilder builder = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char current = text.charAt(i);
+            if (current >= 'A' && current <= 'Z') {
+                current = (char) (current + ('a' - 'A'));
+            }
+            builder.append(current);
+        }
+        return builder.toString();
+    }
 }

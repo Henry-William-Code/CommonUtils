@@ -206,6 +206,28 @@ public class CollectionUtil {
     }
 
     /**
+     * 按下标读取列表元素；下标不可用时返回默认值。
+     * 这是 {@link List} 重载，不修改 {@link #getOrDefault(Map, Object, Object)}。
+     * list 为 null、index 小于 0，或 index 大于等于列表长度时返回 defaultValue。defaultValue 允许为 null。
+     * 下标合法时返回该元素。元素本身是 null 时仍返回 null，不用 defaultValue 代替。
+     * 不修改 list。
+     * {@code getOrDefault(null, "k", "fallback")} 的键是字符串，仍然调用 Map 重载。
+     * 本方法的第二个参数是 int；对 null 字面量需要强制转换成 List。
+     *
+     * @param list         允许为 null
+     * @param index        下标，从 0 开始
+     * @param defaultValue 下标不可用时返回的值，允许为 null
+     * @param <T>          元素类型
+     * @return 下标合法时返回该元素，否则返回 defaultValue
+     */
+    public static <T> T getOrDefault(List<T> list, int index, T defaultValue) {
+        if (list == null || index < 0 || index >= list.size()) {
+            return defaultValue;
+        }
+        return list.get(index);
+    }
+
+    /**
      * 判断集合是否包含指定元素。
      * data 为 null 时返回 false，不抛异常。value 允许为 null。
      * 其余情况调用 {@code data.contains(value)}，不吞掉集合自己抛出的异常。

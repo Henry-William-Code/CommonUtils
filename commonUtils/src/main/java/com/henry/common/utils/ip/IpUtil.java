@@ -76,6 +76,21 @@ public class IpUtil {
     }
 
     /**
+     * 判断文本是不是 224.0.0.0/4 里的 IPv4 组播地址。
+     * 必须先通过 {@link #isIpv4(String)} 的规则：无前导零，不 trim，不接受 IPv6，非法文本返回 false，不抛异常。
+     * 第一段必须是 224 到 239，含 {@code 224.0.0.0} 和 {@code 239.255.255.255}。
+     * {@code 223.255.255.255}、{@code 240.0.0.0}、前后空格和 IPv6 都返回 false。
+     * 不修改 {@link #isIpv4(String)}、{@link #isPrivate(String)}、{@link #isLinkLocal(String)} 和 {@link #isLoopback(String)}。
+     *
+     * @param text 允许为 null
+     * @return 组播地址时返回 true
+     */
+    public static boolean isMulticast(String text) {
+        int[] parts = parse(text);
+        return parts != null && parts[0] >= 224 && parts[0] <= 239;
+    }
+
+    /**
      * 把合法 IPv4 转成无符号 32 位整数，用 long 返回。
      * 结果范围是 0 到 4294967295。{@code 0.0.0.0} 为 0，{@code 255.255.255.255} 为 4294967295。
      * {@link #isIpv4(String)} 为 false 时抛出 {@link IllegalArgumentException}。

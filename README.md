@@ -2,12 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.10`。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前发布版本是 `1.0.10`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.10` 调用：新类 `EmailUtil`、`IdnUtil`，以及 `StringUtil.lastIndexOfIgnoreCase`、`ArrayUtil.endsWith(int[], int[])`、`BytesUtil.lastIndexOf(byte[], byte[])`、`CollectionUtil.getOrDefault(List, int, T)`、`TimeUtil.endOfUtcMinute`、`IpUtil.isMulticast`、`UuidUtil.normalize`、`VersionUtil.isValid`。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.10` 调用 | `EmailUtil`、`IdnUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
 | 已发布 `1.0.8` | JitPack `CommonUtils:1.0.8` | 包含 `1.0.7` 的全部方法，以及「1.0.8 新增」一节 |
@@ -18,7 +19,7 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.10` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.10` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.10` 的任何一个 tag 调用。
 
 ## 依赖 1.0.10
 
@@ -41,6 +42,314 @@ dependencies {
 ```
 
 `1.0.10` 包含到「1.0.10 新增」为止的全部已发布方法。仍使用 `1.0.9` 的工程不能调用「1.0.10 新增」。
+
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.10'`。`1.0.10` 不包含下面「main 上尚未发布」里的 `EmailUtil`、`IdnUtil` 和本批已有类新方法。
+
+## main 上尚未发布
+
+这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.10` 调用。`1.0.10` 已发布方法的签名和返回值没有改。
+
+这一节的目录：
+
+- 新类 `EmailUtil`：`isValid`、`domain`
+- 新类 `IdnUtil`：`toAscii`、`toUnicode`
+- `StringUtil.lastIndexOfIgnoreCase`
+- `ArrayUtil.endsWith(int[], int[])`
+- `BytesUtil.lastIndexOf(byte[], byte[])`
+- `CollectionUtil.getOrDefault(List, int, T)`
+- `TimeUtil.endOfUtcMinute`
+- `IpUtil.isMulticast`
+- `UuidUtil.normalize`
+- `VersionUtil.isValid`
+
+### 新类 EmailUtil
+
+包名 `com.henry.common.utils.email`。实用的邮箱格式判断，不是完整的 RFC 5322。不使用 Android API。类不能实例化。`1.0.10` 没有这个类。
+
+#### `boolean isValid(String text)`
+
+判断文本是不是本类接受的邮箱。
+
+- 必须恰好有一个 `@`，而且 `@` 两侧都非空。
+- local 只允许 ASCII 字母、数字和 `. _ % + -`。
+- domain 只允许 ASCII 字母、数字和 `. -`，并且至少含一个点。因此 `a@localhost` 返回 false。
+- local 和 domain 都不能以点开头或结尾，也不能有连续点。
+- 连字符可以出现在标签首尾。本方法只限制点的位置，所以 `a@-b.c`、`a@b-.c`、`a@b.-c` 都返回 true。
+- 不含空白、CR、LF。不 trim。null 和空串返回 false。
+- 不支持显示名（`Name <a@b.com>`）、引号局部（`"a"@b.com`）、尖括号、注释（`a(b)@c.com`）和方括号 IP 字面量（`a@[127.0.0.1]`）。
+- `a@127.0.0.1` 没有方括号，域名只用了允许的数字和点，返回 true。这不是方括号 IP 字面量。
+- 不识别非 ASCII 邮箱。不抛异常。
+
+```java
+EmailUtil.isValid("user.name+tag@example.com"); // true
+EmailUtil.isValid("A@B.C");                     // true
+EmailUtil.isValid(null);                        // false
+EmailUtil.isValid("");                          // false
+EmailUtil.isValid(" a@b.c");                    // false
+EmailUtil.isValid("a@b.c ");                    // false
+EmailUtil.isValid("a@@b.com");                  // false
+EmailUtil.isValid("a@localhost");               // false
+EmailUtil.isValid("a..b@c.com");                // false
+EmailUtil.isValid("Name <a@b.com>");            // false
+EmailUtil.isValid("a@[127.0.0.1]");             // false
+```
+
+#### `String domain(String email)`
+
+仅当 `isValid(email)` 为 true 时，返回 `@` 之后的域名原文，保留大小写。否则返回 `""`。不抛异常，也不 trim。
+
+```java
+EmailUtil.domain("User+tag@Example.COM"); // "Example.COM"
+EmailUtil.domain("A@B.C");                // "B.C"
+EmailUtil.domain(null);                   // ""
+EmailUtil.domain("a@localhost");          // ""
+EmailUtil.domain("not-an-email");         // ""
+```
+
+### 新类 IdnUtil
+
+包名 `com.henry.common.utils.idn`。只处理点分隔的域名标签，不解析 URL、scheme 或路径。使用 JDK `java.net.IDN`，不附加 flag，因此没有 `ALLOW_UNASSIGNED`，也没有 `USE_STD3_ASCII_RULES`。不加新依赖，不使用 Android API。类不能实例化。`1.0.10` 没有这个类。
+
+#### `String toAscii(String domain)`
+
+把 Unicode 域名转成 ASCII / Punycode，直接调用 `IDN.toASCII(domain)`。
+
+- null 或空串返回 `""`。非法输入抛出 `IllegalArgumentException`，不截断。
+- 纯 ASCII 标签保留原大小写。`Example.COM` 仍是 `Example.COM`。
+- 含非 ASCII 的标签按 Nameprep 折叠大小写。同一域名里的纯 ASCII 标签仍保留大小写：`Bücher.Example` 得到 `xn--bcher-kva.Example`。
+- 已经是 Punycode 的 ASCII 标签原样返回，包括 `xn--` 前缀的大小写。`XN--FIQS8S` 仍是 `XN--FIQS8S`，不会先解码再编码成小写。
+- 尾随点保留。`中国.cn.` 得到 `xn--fiqs8s.cn.`。根标签 `.` 得到 `.`。
+- 前导点或连续点是空标签，抛出 `IllegalArgumentException`。
+- 单个标签最长 63。更长时抛出 `IllegalArgumentException`。
+- `U+002E`、`U+3002`、`U+FF0E`、`U+FF61` 都当作分隔点，输出统一成 `.`。
+- `ß` 按 Nameprep 映射成 `ss`：`straße.de` 得到 `strasse.de`。
+- 未启用 STD3，所以空格、下划线和标签首尾的连字符不会仅因此被拒绝。
+- 不拆 URL。`http://中国.cn` 会把 `http://中国` 整段当成一个标签，得到 `xn--http://-m43k486d.cn`。
+
+```java
+IdnUtil.toAscii("中国.cn");       // "xn--fiqs8s.cn"
+IdnUtil.toAscii("例子.测试");     // "xn--fsqu00a.xn--0zwm56d"
+IdnUtil.toAscii("例子。测试");    // "xn--fsqu00a.xn--0zwm56d"
+IdnUtil.toAscii("Example.COM");   // "Example.COM"
+IdnUtil.toAscii("XN--FIQS8S");    // "XN--FIQS8S"
+IdnUtil.toAscii("中国.cn.");      // "xn--fiqs8s.cn."
+IdnUtil.toAscii(null);            // ""
+IdnUtil.toAscii("");              // ""
+IdnUtil.toAscii("example..com");  // 抛出 IllegalArgumentException
+IdnUtil.toAscii("straße.de");     // "strasse.de"
+```
+
+#### `String toUnicode(String domain)`
+
+反向转换。null 或空串返回 `""`。`IDN.toUnicode` 失败时会原样返回；本方法先用同样的 `IDN.toASCII` 规则检查，非法输入抛出 `IllegalArgumentException`，不静默留下原文。
+
+- ACE 前缀大小写不敏感。`XN--FIQS8S.CN` 得到 `中国.CN`，ASCII 标签 `CN` 保留大写。
+- 纯 ASCII 且不是有效 Punycode 的文本原样返回，大小写不变。
+- 已经是 Unicode、且不是 ACE 的标签也原样返回。`toUnicode("straße.de")` 仍是 `straße.de`，而 `toUnicode(toAscii("straße.de"))` 是 `strasse.de`。Nameprep 有映射时，往返不一定回到原文。
+- 尾随点保留。分隔点 `U+3002`、`U+FF0E`、`U+FF61` 会变成 `.`。
+- 空标签、超长标签，以及 `toAscii` 拒绝的其他输入，都抛出 `IllegalArgumentException`。
+- 畸形但全为 ASCII 的 `xn--` 文本（如 `xn--`、`xn--zzzz`）按普通标签原样返回，不抛异常。
+
+```java
+IdnUtil.toUnicode("xn--fiqs8s.cn");             // "中国.cn"
+IdnUtil.toUnicode("XN--FIQS8S.CN");             // "中国.CN"
+IdnUtil.toUnicode("xn--fsqu00a.xn--0zwm56d");   // "例子.测试"
+IdnUtil.toUnicode("xn--fiqs8s.cn.");            // "中国.cn."
+IdnUtil.toUnicode("Example.COM");               // "Example.COM"
+IdnUtil.toUnicode(null);                        // ""
+IdnUtil.toUnicode("");                          // ""
+IdnUtil.toUnicode("a..b");                      // 抛出 IllegalArgumentException
+IdnUtil.toUnicode(IdnUtil.toAscii("中国.cn"));  // "中国.cn"
+IdnUtil.toUnicode("straße.de");                 // "straße.de"
+IdnUtil.toUnicode(IdnUtil.toAscii("straße.de")); // "strasse.de"
+```
+
+### StringUtil 新增
+
+已有的 `indexOfIgnoreCase` 没有变化，仍然返回第一次出现的下标。
+
+#### `int lastIndexOfIgnoreCase(String text, String search)`
+
+返回 search 在 text 中最后一次出现的下标，只忽略 ASCII 大小写。规则与 `indexOfIgnoreCase` 相同。
+
+- `text` 或 `search` 为 null 时返回 -1。
+- `search` 为空串且 `text` 不是 null 时返回 `text.length()`，包括 `text` 也是空串。这与 `String.lastIndexOf("")` 一致，空串最后出现在末尾。
+- 未找到时返回 -1。多次出现时返回最后一次的起始下标。
+- 只把 `A-Z` 看成与 `a-z` 相同。`İ` 不等于 `i`，`Ω` 不等于 `ω`。
+- 不 trim。
+
+```java
+StringUtil.lastIndexOfIgnoreCase("aAaA", "aa");     // 2
+StringUtil.indexOfIgnoreCase("aAaA", "aa");         // 0
+StringUtil.lastIndexOfIgnoreCase("xxAbCxxAbC", "abc"); // 7
+StringUtil.lastIndexOfIgnoreCase("abc", "");        // 3
+StringUtil.lastIndexOfIgnoreCase(null, "a");        // -1
+StringUtil.lastIndexOfIgnoreCase("İ", "i");         // -1
+StringUtil.lastIndexOfIgnoreCase(" abc", "ab");     // 1
+```
+
+### ArrayUtil 新增
+
+已有的 `startsWith(int[], int[])` 没有变化。没有增加 `Object[]` 重载。
+
+#### `boolean endsWith(int[] data, int[] suffix)`
+
+判断 int 数组是否以后缀结尾。规则与 `startsWith(int[], int[])` 对称。
+
+- `data` 或 `suffix` 为 null 时返回 false。
+- `suffix` 为空数组且 `data` 不是 null 时返回 true，包括 `data` 也是空数组。
+- 后缀比原数组长时返回 false。不修改入参。
+- 只有 `int[]` 这一个重载，`null` 字面量不会和 `Object[]` 冲突。
+
+```java
+ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {2, 3}); // true
+ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[0]);       // true
+ArrayUtil.endsWith((int[]) null, new int[] {1});           // false
+ArrayUtil.endsWith(new int[0], new int[0]);                // true
+ArrayUtil.endsWith(new int[] {1, 2}, new int[] {1, 2, 3}); // false
+ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2}); // true
+```
+
+### BytesUtil 新增
+
+已有的 `indexOf(byte[], byte[])` 和 `lastIndexOf(byte[], byte)` 没有变化。
+
+#### `int lastIndexOf(byte[] data, byte[] pattern)`
+
+查找 pattern 在 data 中最后一次出现的起始下标。规则与 `indexOf(byte[], byte[])` 对称，从后往前找。
+
+- `data` 或 `pattern` 为 null 时返回 -1。
+- `pattern` 为空数组且 `data` 不是 null 时返回 `data.length`，包括 `data` 也是空数组。
+- 找不到时返回 -1。比较的是 8 位值，`(byte) 0xff` 与 `(byte) -1` 相同。不修改入参。
+
+```java
+byte[] data = new byte[] {1, 2, 3, 2, 3};
+BytesUtil.lastIndexOf(data, new byte[] {2, 3});                 // 3
+BytesUtil.indexOf(data, new byte[] {2, 3});                     // 1
+BytesUtil.lastIndexOf(new byte[] {1}, new byte[0]);             // 1
+BytesUtil.lastIndexOf((byte[]) null, new byte[] {1});           // -1
+BytesUtil.lastIndexOf(new byte[] {(byte) 0xff}, new byte[] {(byte) -1}); // 0
+BytesUtil.lastIndexOf(data, (byte) 2);                          // 3
+```
+
+### CollectionUtil 新增
+
+已有的 `getOrDefault(Map, Object, V)` 没有变化。`getOrDefault(null, "k", "fallback")` 的键是字符串，仍然走 Map 重载。
+
+#### `<T> T getOrDefault(List<T> list, int index, T defaultValue)`
+
+按下标读取列表元素；下标不可用时返回默认值。这是 List 重载。
+
+- `list` 为 null、`index < 0`，或 `index >= size` 时返回 `defaultValue`。`defaultValue` 允许为 null。
+- 下标合法时返回该元素。元素本身是 null 时仍返回 null，不用 `defaultValue` 代替。
+- 不修改 list。
+- 第二个参数是 int。`null` 字面量需要强制转换成 `List`，否则会和 Map 重载冲突。
+
+```java
+List<String> data = Arrays.asList("a", null);
+CollectionUtil.getOrDefault(data, 0, "fallback");              // "a"
+CollectionUtil.getOrDefault(data, 1, "fallback");              // null
+CollectionUtil.getOrDefault(data, 2, "fallback");              // "fallback"
+CollectionUtil.getOrDefault(data, -1, "fallback");             // "fallback"
+CollectionUtil.getOrDefault((List<String>) null, 0, "fallback"); // "fallback"
+CollectionUtil.getOrDefault(null, "k", "fallback");            // "fallback"，仍是 Map 重载
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcMinute` 和 `endOfUtcHour` 没有变化。
+
+#### `long endOfUtcMinute(long millis)`
+
+返回 millis 所在 UTC 分钟的最后一毫秒。等于 `startOfUtcMinute(millis) + 59999`。不使用设备时区。
+
+- 溢出检测与 `endOfUtcHour` 相同。分钟起点无法表示，或起点加 59999 溢出时，抛出 `ArithmeticException`。
+- `endOfUtcMinute(0)` 是 `59999`。`endOfUtcMinute(59999)` 是 `59999`。`endOfUtcMinute(60000)` 是 `119999`。
+- `endOfUtcMinute(-1)` 是 `-1`。`endOfUtcMinute(-60001)` 是 `-60001`。
+- `Long.MAX_VALUE` 和 `Long.MIN_VALUE` 都抛出 `ArithmeticException`。
+
+```java
+TimeUtil.endOfUtcMinute(0L);           // 59999
+TimeUtil.endOfUtcMinute(59999L);       // 59999
+TimeUtil.endOfUtcMinute(60000L);       // 119999
+TimeUtil.endOfUtcMinute(-1L);          // -1
+TimeUtil.endOfUtcMinute(-60001L);      // -60001
+TimeUtil.endOfUtcMinute(Long.MAX_VALUE); // 抛出 ArithmeticException
+TimeUtil.endOfUtcMinute(Long.MIN_VALUE); // 抛出 ArithmeticException
+TimeUtil.startOfUtcMinute(0L);         // 0
+TimeUtil.endOfUtcHour(0L);             // 3599999
+```
+
+### IpUtil 新增
+
+已有的 `isIpv4`、`isPrivate`、`isLinkLocal`、`isLoopback` 没有变化。
+
+#### `boolean isMulticast(String text)`
+
+判断文本是不是 `224.0.0.0/4` 里的 IPv4 组播地址。必须先是合法 IPv4：不 trim，不接受前导零，不接受 IPv6。然后第一段是 224 到 239。
+
+- `224.0.0.0` 和 `239.255.255.255` 返回 true。
+- `223.255.255.255`、`240.0.0.0`、非法文本、IPv6、前后空格和前导零都返回 false。不抛异常。
+
+```java
+IpUtil.isMulticast("224.0.0.0");       // true
+IpUtil.isMulticast("239.255.255.255"); // true
+IpUtil.isMulticast("223.255.255.255"); // false
+IpUtil.isMulticast("240.0.0.0");       // false
+IpUtil.isMulticast(" 224.0.0.1");      // false
+IpUtil.isMulticast("224.00.0.1");      // false
+IpUtil.isMulticast("ff02::1");         // false
+IpUtil.isMulticast(null);              // false
+IpUtil.isIpv4("224.0.0.1");            // true
+IpUtil.isPrivate("224.0.0.1");         // false
+```
+
+### UuidUtil 新增
+
+已有的 `isValid` 没有变化。无连字符的 32 位十六进制仍然不是 `isValid`。
+
+#### `String normalize(String text)`
+
+把 UUID 文本规范成与 `random()` 相同的形式：36 个字符、小写十六进制、8-4-4-4-12。
+
+- 接受两种输入：`isValid` 接受的带连字符形式（大小写不敏感），以及恰好 32 位十六进制且没有任何连字符的文本（大小写不敏感）。
+- null、空串、只含空白、长度或字符不合法、连字符位置不对，都抛出 `IllegalArgumentException`。不 trim，也不返回残缺结果。
+- 成功返回的文本可以通过 `isValid`。
+
+```java
+UuidUtil.normalize("550E8400-E29B-41D4-A716-446655440000"); // "550e8400-e29b-41d4-a716-446655440000"
+UuidUtil.normalize("550E8400E29B41D4A716446655440000");     // "550e8400-e29b-41d4-a716-446655440000"
+UuidUtil.isValid("550E8400E29B41D4A716446655440000");       // false
+UuidUtil.isValid(UuidUtil.normalize("550E8400E29B41D4A716446655440000")); // true
+UuidUtil.normalize(null);   // 抛出 IllegalArgumentException
+UuidUtil.normalize(" ");    // 抛出 IllegalArgumentException
+UuidUtil.normalize("550e8400-e29b41d4-a716-446655440000"); // 抛出 IllegalArgumentException
+```
+
+### VersionUtil 新增
+
+已有的 `compare` 没有变化。非法文本调用 `compare` 仍然抛出 `IllegalArgumentException`。
+
+#### `boolean isValid(String text)`
+
+当且仅当该文本可以被现有 `compare` 接受时返回 true。点号分段，每段是无符号十进制，无空段，无正负号、字母或空格，段不溢出 long。前导零可以。
+
+- null、空串、只含空白和非法格式返回 false，不抛异常。
+
+```java
+VersionUtil.isValid("1.0.10");              // true
+VersionUtil.isValid("1.0");                 // true
+VersionUtil.isValid("01.02");               // true
+VersionUtil.isValid("9223372036854775807"); // true
+VersionUtil.isValid(null);                  // false
+VersionUtil.isValid("");                    // false
+VersionUtil.isValid(" ");                   // false
+VersionUtil.isValid("1.");                  // false
+VersionUtil.isValid("1..2");                // false
+VersionUtil.isValid("+1");                  // false
+VersionUtil.isValid("9223372036854775808"); // false
+VersionUtil.compare("1.0", "1.0.0");        // 0
+```
 
 ## 1.0.10 新增
 

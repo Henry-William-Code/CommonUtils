@@ -346,6 +346,39 @@ public class TimeUtilTest {
         TimeUtil.startOfUtcMinute(Long.MIN_VALUE);
     }
 
+    @Test
+    public void endOfUtcMinute_isLastMillisecondOfTheSameUtcMinute() {
+        assertEquals(59999L, TimeUtil.endOfUtcMinute(0L));
+        assertEquals(59999L, TimeUtil.endOfUtcMinute(59999L));
+        assertEquals(119999L, TimeUtil.endOfUtcMinute(60000L));
+        assertEquals(119999L, TimeUtil.endOfUtcMinute(60001L));
+        assertEquals(-1L, TimeUtil.endOfUtcMinute(-1L));
+        assertEquals(-1L, TimeUtil.endOfUtcMinute(-60000L));
+        assertEquals(-60001L, TimeUtil.endOfUtcMinute(-60001L));
+        long sample = 60000L * 3 + 20L;
+        assertEquals(TimeUtil.startOfUtcMinute(sample) + 59999L, TimeUtil.endOfUtcMinute(sample));
+        long overflowStart = TimeUtil.startOfUtcMinute(Long.MAX_VALUE);
+        assertEquals(TimeUtil.startOfUtcMinute(overflowStart - 1L) + 59999L,
+                TimeUtil.endOfUtcMinute(overflowStart - 1L));
+        assertEquals(0L, TimeUtil.startOfUtcMinute(0L));
+        assertEquals(3599999L, TimeUtil.endOfUtcHour(0L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMinute_rejectsMaxValueBecauseEndDoesNotFit() {
+        TimeUtil.endOfUtcMinute(Long.MAX_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMinute_rejectsMinuteStartWhoseEndDoesNotFit() {
+        TimeUtil.endOfUtcMinute(TimeUtil.startOfUtcMinute(Long.MAX_VALUE));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMinute_rejectsMinValueBecauseStartDoesNotFit() {
+        TimeUtil.endOfUtcMinute(Long.MIN_VALUE);
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

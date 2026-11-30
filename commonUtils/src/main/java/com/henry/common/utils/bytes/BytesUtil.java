@@ -106,6 +106,43 @@ public class BytesUtil {
     }
 
     /**
+     * 查找 pattern 在 data 中最后一次出现的起始下标。
+     * 规则与 {@link #indexOf(byte[], byte[])} 对称，从后往前找。
+     * data 或 pattern 为 null 时返回 -1。pattern 为空数组且 data 不是 null 时返回 {@code data.length}，
+     * 包括 data 也是空数组。找不到时返回 -1。
+     * 比较的是 8 位值，{@code (byte) 0xff} 与 {@code (byte) -1} 相同。不修改入参。
+     * 不修改 {@link #indexOf(byte[], byte[])} 和 {@link #lastIndexOf(byte[], byte)}。
+     *
+     * @param data    原数组，允许为 null
+     * @param pattern 要查找的字节序列，允许为 null
+     * @return 最后一次出现的起始下标；未找到时返回 -1
+     */
+    public static int lastIndexOf(byte[] data, byte[] pattern) {
+        if (data == null || pattern == null) {
+            return -1;
+        }
+        if (pattern.length == 0) {
+            return data.length;
+        }
+        if (pattern.length > data.length) {
+            return -1;
+        }
+        for (int i = data.length - pattern.length; i >= 0; i--) {
+            boolean matched = true;
+            for (int j = 0; j < pattern.length; j++) {
+                if (data[i + j] != pattern[j]) {
+                    matched = false;
+                    break;
+                }
+            }
+            if (matched) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
      * 查找 byte 数组中最后一处等于 value 的下标。
      * data 为 null 或没有匹配时返回 -1。不修改 data。
      * 比较规则与 {@link #indexOf(byte[], byte)} 相同，{@code (byte) 0xff} 与 {@code (byte) -1} 相同。

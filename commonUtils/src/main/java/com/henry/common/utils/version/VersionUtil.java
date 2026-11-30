@@ -36,6 +36,26 @@ public class VersionUtil {
         return 0;
     }
 
+    /**
+     * 判断文本能否被 {@link #compare(String, String)} 接受。
+     * 当且仅当 {@code compare} 不会因该文本抛出 {@link IllegalArgumentException} 时返回 true。
+     * 规则与 {@link #compare(String, String)} 的单侧解析相同：点号分段，每段是无符号十进制，
+     * 无空段，无正负号、字母或空格，段不溢出 long。前导零可以。
+     * null、空串、只含空白和非法格式返回 false，不抛异常。
+     * 不修改 {@link #compare(String, String)}：非法文本调用 {@code compare} 仍然抛出 {@link IllegalArgumentException}。
+     *
+     * @param text 允许为 null
+     * @return 可以被 {@code compare} 接受时返回 true
+     */
+    public static boolean isValid(String text) {
+        try {
+            parse(text);
+            return true;
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

@@ -238,4 +238,27 @@ public class CollectionUtilTest {
         assertNull(CollectionUtil.lastOrDefault(data, "fallback"));
         assertEquals("a", CollectionUtil.firstOrDefault(data, "fallback"));
     }
+
+    @Test
+    public void getOrDefaultList_returnsElementOrDefaultWithoutReplacingNull() {
+        assertEquals("fallback", CollectionUtil.getOrDefault((List<String>) null, 0, "fallback"));
+        assertNull(CollectionUtil.getOrDefault((List<String>) null, 0, null));
+        assertEquals("fallback", CollectionUtil.getOrDefault(Collections.<String>emptyList(), 0, "fallback"));
+        assertEquals("fallback", CollectionUtil.getOrDefault(Collections.singletonList("a"), -1, "fallback"));
+        assertEquals("fallback", CollectionUtil.getOrDefault(Collections.singletonList("a"), 1, "fallback"));
+        assertEquals("fallback", CollectionUtil.getOrDefault(Collections.singletonList("a"), Integer.MIN_VALUE, "fallback"));
+        List<String> data = new ArrayList<String>();
+        data.add("a");
+        data.add(null);
+        assertEquals("a", CollectionUtil.getOrDefault(data, 0, "fallback"));
+        assertNull(CollectionUtil.getOrDefault(data, 1, "fallback"));
+        assertEquals("fallback", CollectionUtil.getOrDefault(data, 2, "fallback"));
+        assertNull(CollectionUtil.getOrDefault(data, 2, null));
+        assertEquals(2, data.size());
+        assertEquals("a", data.get(0));
+        assertNull(data.get(1));
+        assertNull(CollectionUtil.getOrNull(data, 1));
+        assertEquals("a", CollectionUtil.getOrNull(data, 0));
+        assertEquals("fallback", CollectionUtil.getOrDefault(null, "k", "fallback"));
+    }
 }

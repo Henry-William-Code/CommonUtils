@@ -229,4 +229,32 @@ public class StringUtilTest {
         assertTrue(StringUtil.containsIgnoreCase("AbC", "bc"));
         assertFalse(StringUtil.startsWithIgnoreCase("xAbC", "ab"));
     }
+
+    @Test
+    public void lastIndexOfIgnoreCase_returnsLastAsciiMatchWithoutTrimming() {
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase(null, "a"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("a", null));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase(null, null));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase(null, ""));
+        assertEquals(0, StringUtil.lastIndexOfIgnoreCase("", ""));
+        assertEquals(3, StringUtil.lastIndexOfIgnoreCase("abc", ""));
+        assertEquals(1, StringUtil.lastIndexOfIgnoreCase("AbC", "bc"));
+        assertEquals(1, StringUtil.lastIndexOfIgnoreCase("abc", "BC"));
+        assertEquals(2, StringUtil.lastIndexOfIgnoreCase("aAaA", "aa"));
+        assertEquals(1, StringUtil.lastIndexOfIgnoreCase("xAa", "aa"));
+        assertEquals(7, StringUtil.lastIndexOfIgnoreCase("xxAbCxxAbC", "abc"));
+        assertEquals(1, StringUtil.lastIndexOfIgnoreCase(" abc", "ab"));
+        assertEquals(0, StringUtil.lastIndexOfIgnoreCase(" abc", " ab"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("abc", "bc "));
+        assertEquals(1, StringUtil.lastIndexOfIgnoreCase("abc ", "bc"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("abc", "abcd"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("İ", "i"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("i", "İ"));
+        assertEquals(0, StringUtil.lastIndexOfIgnoreCase("I", "i"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("Ω", "ω"));
+        assertEquals(-1, StringUtil.lastIndexOfIgnoreCase("ß", "ss"));
+        assertEquals(0, StringUtil.indexOfIgnoreCase("aAaA", "aa"));
+        assertEquals(2, StringUtil.indexOfIgnoreCase("xxAbCxxAbC", "abc"));
+        assertEquals(0, StringUtil.indexOfIgnoreCase("abc", ""));
+    }
 }

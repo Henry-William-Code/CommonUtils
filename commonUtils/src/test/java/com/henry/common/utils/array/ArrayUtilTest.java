@@ -203,4 +203,29 @@ public class ArrayUtilTest {
         assertTrue(ArrayUtil.startsWith(data, new int[] {1, 2}));
         assertEquals(2, ArrayUtil.subarray(new int[] {1, 2, 3}, 0, 2)[1]);
     }
+
+    @Test
+    public void endsWith_nullEmptyAndDoesNotMutate() {
+        assertFalse(ArrayUtil.endsWith((int[]) null, new int[] {1}));
+        assertFalse(ArrayUtil.endsWith(new int[] {1}, (int[]) null));
+        assertFalse(ArrayUtil.endsWith((int[]) null, (int[]) null));
+        assertTrue(ArrayUtil.endsWith(new int[0], new int[0]));
+        assertTrue(ArrayUtil.endsWith(new int[] {1}, new int[0]));
+        assertFalse(ArrayUtil.endsWith(new int[0], new int[] {1}));
+        int[] data = new int[] {1, 2, 3};
+        int[] suffix = new int[] {2, 3};
+        assertTrue(ArrayUtil.endsWith(data, suffix));
+        assertTrue(ArrayUtil.endsWith(data, new int[] {1, 2, 3}));
+        assertFalse(ArrayUtil.endsWith(data, new int[] {1, 3}));
+        assertFalse(ArrayUtil.endsWith(data, new int[] {1, 2, 3, 4}));
+        assertFalse(ArrayUtil.endsWith(data, new int[] {2}));
+        suffix[0] = 9;
+        assertEquals(1, data[0]);
+        assertEquals(2, data[1]);
+        assertEquals(3, data[2]);
+        assertFalse(ArrayUtil.endsWith(data, suffix));
+        assertTrue(ArrayUtil.endsWith(data, new int[] {2, 3}));
+        assertTrue(ArrayUtil.startsWith(data, new int[] {1, 2}));
+        assertFalse(ArrayUtil.startsWith(data, new int[] {2, 3}));
+    }
 }

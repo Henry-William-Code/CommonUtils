@@ -3,7 +3,9 @@ package com.henry.common.utils.version;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class VersionUtilTest {
 
@@ -46,5 +48,38 @@ public class VersionUtilTest {
     @Test(expected = IllegalArgumentException.class)
     public void compare_rejectsSegmentOverflow() {
         VersionUtil.compare("9223372036854775808", "1");
+    }
+
+    @Test
+    public void isValid_matchesCompareAndDoesNotThrow() {
+        assertTrue(VersionUtil.isValid("1"));
+        assertTrue(VersionUtil.isValid("1.0"));
+        assertTrue(VersionUtil.isValid("1.0.0"));
+        assertTrue(VersionUtil.isValid("01.02"));
+        assertTrue(VersionUtil.isValid("0"));
+        assertTrue(VersionUtil.isValid("9223372036854775807"));
+        assertFalse(VersionUtil.isValid(null));
+        assertFalse(VersionUtil.isValid(""));
+        assertFalse(VersionUtil.isValid(" "));
+        assertFalse(VersionUtil.isValid(" \t"));
+        assertFalse(VersionUtil.isValid("1."));
+        assertFalse(VersionUtil.isValid(".1"));
+        assertFalse(VersionUtil.isValid("1..2"));
+        assertFalse(VersionUtil.isValid("+1"));
+        assertFalse(VersionUtil.isValid("-1"));
+        assertFalse(VersionUtil.isValid("1.a"));
+        assertFalse(VersionUtil.isValid("1.0.0-beta"));
+        assertFalse(VersionUtil.isValid(" 1"));
+        assertFalse(VersionUtil.isValid("1 "));
+        assertFalse(VersionUtil.isValid("9223372036854775808"));
+        assertFalse(VersionUtil.isValid("１"));
+        assertEquals(0, VersionUtil.compare("1.0", "1.0.0"));
+        assertTrue(VersionUtil.compare("1.0.10", "1.0.2") > 0);
+        try {
+            VersionUtil.compare("1.", "1");
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertFalse(VersionUtil.isValid("1."));
+        }
     }
 }

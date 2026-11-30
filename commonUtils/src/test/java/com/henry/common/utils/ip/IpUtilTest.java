@@ -153,4 +153,34 @@ public class IpUtilTest {
         assertTrue(IpUtil.isPrivate("192.168.0.1"));
         assertTrue(IpUtil.isPrivate("10.0.0.1"));
     }
+
+    @Test
+    public void isMulticast_acceptsOnly224Through239() {
+        assertTrue(IpUtil.isMulticast("224.0.0.0"));
+        assertTrue(IpUtil.isMulticast("224.0.0.1"));
+        assertTrue(IpUtil.isMulticast("239.255.255.255"));
+        assertTrue(IpUtil.isMulticast("230.1.2.3"));
+        assertFalse(IpUtil.isMulticast("223.255.255.255"));
+        assertFalse(IpUtil.isMulticast("240.0.0.0"));
+        assertFalse(IpUtil.isMulticast("255.255.255.255"));
+        assertFalse(IpUtil.isMulticast("127.0.0.1"));
+        assertFalse(IpUtil.isMulticast("10.0.0.1"));
+        assertFalse(IpUtil.isMulticast("192.168.0.1"));
+        assertFalse(IpUtil.isMulticast("169.254.0.1"));
+        assertFalse(IpUtil.isMulticast("::1"));
+        assertFalse(IpUtil.isMulticast("ff02::1"));
+        assertFalse(IpUtil.isMulticast(null));
+        assertFalse(IpUtil.isMulticast(""));
+        assertFalse(IpUtil.isMulticast(" \t"));
+        assertFalse(IpUtil.isMulticast(" 224.0.0.1"));
+        assertFalse(IpUtil.isMulticast("224.0.0.1 "));
+        assertFalse(IpUtil.isMulticast("224.00.0.1"));
+        assertFalse(IpUtil.isMulticast("0224.0.0.1"));
+        assertTrue(IpUtil.isIpv4("224.0.0.1"));
+        assertFalse(IpUtil.isPrivate("224.0.0.1"));
+        assertFalse(IpUtil.isLinkLocal("224.0.0.1"));
+        assertFalse(IpUtil.isLoopback("224.0.0.1"));
+        assertTrue(IpUtil.isLoopback("127.0.0.1"));
+        assertFalse(IpUtil.isMulticast("127.0.0.1"));
+    }
 }
