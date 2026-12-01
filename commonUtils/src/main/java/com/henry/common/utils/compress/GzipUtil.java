@@ -93,4 +93,21 @@ public class GzipUtil {
             throw new IllegalArgumentException("data is not valid gzip", ex);
         }
     }
+
+    /**
+     * 判断字节是否带有 gzip 魔数。
+     * 只检查长度至少为 2，且前两字节是 {@code 0x1f 0x8b}。不尝试解压，也不修改 data。
+     * data 为 null、长度不足 2，或魔数不匹配时返回 false，不抛异常。
+     * {@link #compress(byte[])} 传入 null 得到的空数组返回 false；传入非 null（包括空数组）的压缩结果返回 true。
+     * 不修改 {@link #compress(byte[])} 和 {@link #decompress(byte[], int)}。
+     *
+     * @param data 待检查的字节，允许为 null
+     * @return 前两字节是 gzip 魔数时返回 true
+     */
+    public static boolean isGzip(byte[] data) {
+        return data != null
+                && data.length >= 2
+                && data[0] == (byte) 0x1f
+                && data[1] == (byte) 0x8b;
+    }
 }

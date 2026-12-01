@@ -408,6 +408,33 @@ public class TimeUtil {
     }
 
     /**
+     * 返回 millis 所在 ISO-8601 周的起点，也就是该周周一 00:00:00.000 UTC 的毫秒值。
+     * 一周从周一开始。1970-01-01 是周四，它所在周的起点是 1969-12-29 00:00:00.000 UTC，即 -259200000。
+     * 按 86400000 毫秒为一天做 floor 对齐，不使用设备时区。
+     * 结果无法用 long 表示时抛出 {@link ArithmeticException}，与 {@link #startOfUtcDay(long)} 和 {@link #startOfUtcHour(long)} 一样，尤其靠近 {@link Long#MIN_VALUE}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 周周一 00:00:00.000 的毫秒值
+     */
+    public static long startOfUtcWeek(long millis) {
+        long day = millis / 86400000L;
+        if (millis < 0 && millis % 86400000L != 0) {
+            day--;
+        }
+        long daysAfterMonday = (day + 3L) % 7L;
+        if (daysAfterMonday < 0L) {
+            daysAfterMonday += 7L;
+        }
+        long weekStartDay = day - daysAfterMonday;
+        long start = weekStartDay * 86400000L;
+        if (weekStartDay != 0L && start / weekStartDay != 86400000L) {
+            throw new ArithmeticException("long overflow");
+        }
+        return start;
+    }
+
+    /**
      * 返回 millis 所在 UTC 日的最后一毫秒。
      * 日界与 {@link #startOfUtcDay(long)} 相同。结果等于该日起点再加 86399999 毫秒。
      * {@link Long#MIN_VALUE} 的日起点无法表示，{@link Long#MAX_VALUE} 所在日的终点大于 long 最大值，这两种情况都抛出 {@link ArithmeticException}。

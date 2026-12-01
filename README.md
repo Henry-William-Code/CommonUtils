@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.10`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.10` 调用：新类 `EmailUtil`、`IdnUtil`，以及 `StringUtil.lastIndexOfIgnoreCase`、`ArrayUtil.endsWith(int[], int[])`、`BytesUtil.lastIndexOf(byte[], byte[])`、`CollectionUtil.getOrDefault(List, int, T)`、`TimeUtil.endOfUtcMinute`、`IpUtil.isMulticast`、`UuidUtil.normalize`、`VersionUtil.isValid`。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前发布版本是 `1.0.11`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.10` 调用 | `EmailUtil`、`IdnUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
 | 已发布 `1.0.8` | JitPack `CommonUtils:1.0.8` | 包含 `1.0.7` 的全部方法，以及「1.0.8 新增」一节 |
@@ -19,9 +19,9 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.10` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.10` 的任何一个 tag 调用。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.11` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
 
-## 依赖 1.0.10
+## 依赖 1.0.11
 
 在工程的 `build.gradle` 中加入：
 
@@ -37,20 +37,30 @@ allprojects {
 
 ```gradle
 dependencies {
-    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.10'
+    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'
 }
 ```
 
-`1.0.10` 包含到「1.0.10 新增」为止的全部已发布方法。仍使用 `1.0.9` 的工程不能调用「1.0.10 新增」。
+`1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.10'`。`1.0.10` 不包含下面「main 上尚未发布」里的 `EmailUtil`、`IdnUtil` 和本批已有类新方法。
+## 1.0.11 新增
 
-## main 上尚未发布
+下面的类和方法从 `1.0.11` 起可以通过 JitPack 使用。`1.0.10` 没有它们，不能通过 `CommonUtils:1.0.10` 调用。`1.0.10` 已有方法的签名和返回值没有改。
 
-这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.10` 调用。`1.0.10` 已发布方法的签名和返回值没有改。
+这一节收录 `1.0.10` 之后的全部新 API，包括 2026-11-30 起就在 main 上的 `EmailUtil`、`IdnUtil` 和当时新增的已有类方法。这些 API 不能通过 `CommonUtils:1.0.10` 调用。
 
 这一节的目录：
 
+- 新类 `IsbnUtil`：`isValid`、`toIsbn13`
+- 新类 `HttpDateUtil`：`format`、`parse`
+- `StringUtil.padStart`
+- `ArrayUtil.endsWith(Object[], Object[])`
+- `BytesUtil.subarray`
+- `CollectionUtil.indexOf(List, Object)`
+- `TimeUtil.startOfUtcWeek`
+- `IpUtil.isBroadcast`
+- `UuidUtil.toCompact`
+- `GzipUtil.isGzip`
 - 新类 `EmailUtil`：`isValid`、`domain`
 - 新类 `IdnUtil`：`toAscii`、`toUnicode`
 - `StringUtil.lastIndexOfIgnoreCase`
@@ -61,6 +71,285 @@ dependencies {
 - `IpUtil.isMulticast`
 - `UuidUtil.normalize`
 - `VersionUtil.isValid`
+
+### 新类 IsbnUtil
+
+包名 `com.henry.common.utils.isbn`。校验 ISBN-10 和 ISBN-13，并把合法 ISBN-10 转成 ISBN-13。不加新依赖，不使用 Android API。类不能实例化。`1.0.10` 没有这个类。
+
+#### `boolean isValid(String text)`
+
+判断文本是不是合法 ISBN-10 或 ISBN-13。
+
+- 允许内嵌的 `-` 和空格。不 trim 首尾。以空格开头或结尾时返回 false，这些空格不会被删掉。
+- 去掉全部 `-` 和其余空格后再校验。制表符、换行、不间断空格都不是分隔符，出现时返回 false。
+- null、空串、去掉分隔符后长度不是 10 或 13、含非法字符时返回 false，不抛异常。
+- ISBN-10：前 9 位是数字，最后一位是数字或 `X`/`x`（值为 10）。权重从左到右是 10 到 1，加权和是 11 的倍数。
+- ISBN-13：必须是 13 位数字，前缀必须是 `978` 或 `979`。权重从左起交替为 1 和 3，加权和是 10 的倍数。
+- 不接受 9 位无校验本、前缀不是 978/979 的 13 位数字，以及错误校验位。
+
+```java
+IsbnUtil.isValid("978-0-306-40615-7"); // true
+IsbnUtil.isValid("0 306 40615 2");     // true
+IsbnUtil.isValid("0-8044-2957-x");     // true
+IsbnUtil.isValid("9791234567896");     // true
+IsbnUtil.isValid(null);                // false
+IsbnUtil.isValid("");                  // false
+IsbnUtil.isValid(" 9780306406157");    // false
+IsbnUtil.isValid("9780306406157 ");    // false
+IsbnUtil.isValid("978\t0306406157");   // false
+IsbnUtil.isValid("030640615");         // false
+IsbnUtil.isValid("9771234567898");     // false
+IsbnUtil.isValid("978-0-306-40615-6"); // false
+```
+
+#### `String toIsbn13(String text)`
+
+按与 `isValid` 相同的规则识别，返回 13 位数字。
+
+- 已经是合法 ISBN-13 时，返回去掉分隔符的 13 位数字，不加连字符。
+- 合法 ISBN-10 转成 `978` + 前 9 位数字 + 新的 ISBN-13 校验位。`X`/`x` 不进入结果。
+- 非法输入抛出 `IllegalArgumentException`。不改变 `isValid`：非法文本仍然返回 false，不抛异常。
+
+```java
+IsbnUtil.toIsbn13("0-306-40615-2");     // "9780306406157"
+IsbnUtil.toIsbn13("978-0-306-40615-7"); // "9780306406157"
+IsbnUtil.toIsbn13("0 306 40615 2");     // "9780306406157"
+IsbnUtil.toIsbn13("080442957X");        // "9780804429573"
+IsbnUtil.toIsbn13("9791234567896");     // "9791234567896"
+IsbnUtil.isValid("978-0-306-40615-6");  // false
+IsbnUtil.toIsbn13(null);                // 抛出 IllegalArgumentException
+IsbnUtil.toIsbn13("030640615");         // 抛出 IllegalArgumentException
+```
+
+### 新类 HttpDateUtil
+
+包名 `com.henry.common.utils.httpdate`。只实现 RFC 7231 的 IMF-fixdate（RFC 1123），例如 `Sun, 06 Nov 1994 08:49:37 GMT`。不实现 rfc850，也不实现 asctime。始终使用 GMT。星期和月份是固定英文缩写（`Sun` 到 `Sat`，`Jan` 到 `Dec`），不受设备默认 Locale 影响。使用 `Locale.US` 和 GMT 的 `Calendar`，不使用 `java.time`，不使用 Android API。不考虑闰秒。类不能实例化。`1.0.10` 没有这个类。
+
+#### `String format(long millis)`
+
+把 epoch 毫秒格式化成固定 29 字符 `"EEE, dd MMM yyyy HH:mm:ss GMT"`。日是两位，不足补 0。年也是四位。毫秒不写入结果，相当于落到该秒，不四舍五入进位。
+
+- 公历年不在 1 到 9999，因而不能写成这 29 个字符时，抛出 `IllegalArgumentException`。`Long.MIN_VALUE` 和 `Long.MAX_VALUE` 都属于这种情况。
+
+```java
+HttpDateUtil.format(784111777000L); // "Sun, 06 Nov 1994 08:49:37 GMT"
+HttpDateUtil.format(0L);            // "Thu, 01 Jan 1970 00:00:00 GMT"
+HttpDateUtil.format(345600000L);    // "Mon, 05 Jan 1970 00:00:00 GMT"
+HttpDateUtil.format(-1L);           // "Wed, 31 Dec 1969 23:59:59 GMT"
+HttpDateUtil.format(Long.MAX_VALUE); // 抛出 IllegalArgumentException
+```
+
+#### `long parse(String text)`
+
+只接受上面这种 IMF-fixdate。不 trim。
+
+- null、空串、格式不对、日期不存在（如 31 Feb）、星期与日期不一致、时区不是 `GMT`，以及其他非法输入，都抛出 `IllegalArgumentException`，不返回 0。
+- 不接受 `UTC`、`gmt`、小写星期或月份、rfc850 和 asctime。秒为 60 时拒绝。
+- 成功时毫秒位是 0。`parse(format(millis))` 等于该毫秒所在秒的起点。
+
+```java
+HttpDateUtil.parse("Sun, 06 Nov 1994 08:49:37 GMT"); // 784111777000
+HttpDateUtil.parse("Thu, 01 Jan 1970 00:00:00 GMT"); // 0
+HttpDateUtil.parse("Wed, 31 Dec 1969 23:59:59 GMT"); // -1000
+HttpDateUtil.parse("Tue, 29 Feb 2000 00:00:00 GMT"); // 合法闰日
+HttpDateUtil.parse(null);                            // 抛出 IllegalArgumentException
+HttpDateUtil.parse("");                              // 抛出 IllegalArgumentException
+HttpDateUtil.parse(" Sun, 06 Nov 1994 08:49:37 GMT"); // 抛出 IllegalArgumentException
+HttpDateUtil.parse("Mon, 06 Nov 1994 08:49:37 GMT");  // 抛出 IllegalArgumentException
+HttpDateUtil.parse("Sun, 31 Feb 2000 00:00:00 GMT");  // 抛出 IllegalArgumentException
+HttpDateUtil.parse("Sun, 06 Nov 1994 08:49:37 UTC");  // 抛出 IllegalArgumentException
+HttpDateUtil.parse("Sunday, 06-Nov-94 08:49:37 GMT"); // 抛出 IllegalArgumentException
+HttpDateUtil.parse("Sun Nov  6 08:49:37 1994");       // 抛出 IllegalArgumentException
+```
+
+### StringUtil 新增
+
+已有的 `lastIndexOfIgnoreCase` 没有变化。
+
+#### `String padStart(String text, int minLength, char padChar)`
+
+在 text 左侧补 `padChar`，直到长度达到 `minLength`。
+
+- `text` 为 null 时返回 null，不抛异常。`minLength` 为负数时也是这样。
+- `text` 不是 null 且 `minLength < 0` 时抛出 `IllegalArgumentException`。
+- `text.length() >= minLength` 时返回原来的字符串。
+- 否则在左侧补 `padChar`，直到长度为 `minLength`。不 trim，也不修改现有方法。
+
+```java
+StringUtil.padStart(null, 4, '0');  // null
+StringUtil.padStart(null, -1, '0'); // null
+StringUtil.padStart("abc", 5, '0'); // "00abc"
+StringUtil.padStart("abc", 3, '0'); // "abc"
+StringUtil.padStart("abc", 2, '0'); // "abc"
+StringUtil.padStart("", 2, 'x');    // "xx"
+StringUtil.padStart(" a", 4, '0');  // "00 a"
+StringUtil.padStart("abc", -1, '0'); // 抛出 IllegalArgumentException
+```
+
+### ArrayUtil 新增
+
+已有的 `endsWith(int[], int[])` 没有改行为。见本节后面的 int[] 说明。
+
+#### `boolean endsWith(Object[] data, Object[] suffix)`
+
+判断对象数组是否以后缀结尾。规则与 `endsWith(int[], int[])` 对称。
+
+- `data` 或 `suffix` 为 null 时返回 false。
+- `suffix` 为空数组且 `data` 不是 null 时返回 true，包括 `data` 也是空数组。
+- 后缀比原数组长时返回 false。不修改入参。
+- 元素比较与 `indexOf(Object[], Object)` 相同：两端都为 null 算匹配，否则用 `equals`。元素本身是数组时只按引用相等。
+- `endsWith(null, null)` 会同时匹配 `int[]` 和 `Object[]`。调用处要把 null 转成 `(int[])` 或 `(Object[])`。
+
+```java
+ArrayUtil.endsWith(new Object[] {"a", null, "b"}, new Object[] {null, "b"}); // true
+ArrayUtil.endsWith(new Object[] {"a", null}, new Object[] {null});           // true
+ArrayUtil.endsWith(new Object[] {"a"}, new Object[0]);                       // true
+ArrayUtil.endsWith(new Object[0], new Object[0]);                            // true
+ArrayUtil.endsWith((Object[]) null, new Object[] {"a"});                     // false
+ArrayUtil.endsWith((Object[]) null, (Object[]) null);                        // false
+ArrayUtil.endsWith((int[]) null, (int[]) null);                              // false
+ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {2, 3});                   // true
+ArrayUtil.endsWith(new String[] {"A", "b"}, new Object[] {"B"});             // false
+```
+
+### BytesUtil 新增
+
+已有的 `lastIndexOf(byte[], byte[])` 没有变化。
+
+#### `byte[] subarray(byte[] data, int startInclusive, int endExclusive)`
+
+返回 byte 数组的一段。语义与 `ArrayUtil.subarray(int[], int, int)` 完全一致。
+
+- `data` 为 null 时返回 null。
+- 要求 `0 <= startInclusive <= endExclusive <= data.length`，否则抛出 `IndexOutOfBoundsException`。
+- 不修改原数组，返回新数组。起止相等时返回长度为 0 的新数组。超过长度时不补 0。
+
+```java
+byte[] data = new byte[] {1, 2, 3, 4};
+BytesUtil.subarray(null, 0, 0);          // null
+BytesUtil.subarray(data, 1, 3);          // {2, 3}
+BytesUtil.subarray(data, 2, 2).length;   // 0
+BytesUtil.subarray(data, 0, 4).length;   // 4
+BytesUtil.subarray(data, 0, 5);          // 抛出 IndexOutOfBoundsException
+BytesUtil.subarray(data, -1, 1);         // 抛出 IndexOutOfBoundsException
+BytesUtil.subarray(data, 3, 2);          // 抛出 IndexOutOfBoundsException
+```
+
+### CollectionUtil 新增
+
+已有的 `getOrDefault(List, int, T)` 没有变化。
+
+#### `int indexOf(List<?> data, Object value)`
+
+返回 value 在列表中第一次出现的下标。
+
+- `data` 为 null 或未找到时返回 -1，不抛异常。
+- `value` 允许为 null。列表里的 null 元素与 `value == null` 算匹配。
+- 其他元素用 `equals`。从左往右找第一次匹配。不修改列表。
+
+```java
+List<String> data = Arrays.asList("a", null, "a");
+CollectionUtil.indexOf(data, "a");   // 0
+CollectionUtil.indexOf(data, null);  // 1
+CollectionUtil.indexOf(data, "b");   // -1
+CollectionUtil.indexOf(null, "a");   // -1
+CollectionUtil.indexOf(null, null);  // -1
+CollectionUtil.getOrDefault(data, 0, "fallback"); // "a"
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcDay`、`startOfUtcHour`、`startOfUtcMinute` 和各个 `endOf` 方法没有变化。
+
+#### `long startOfUtcWeek(long millis)`
+
+返回 millis 所在 ISO-8601 周的起点，也就是该周周一 00:00:00.000 UTC。不使用设备时区。
+
+- 1970-01-01 是周四，它所在周的起点是 1969-12-29 00:00:00.000 UTC，即 `-259200000`。
+- 已经是周一时返回该日 00:00:00.000 UTC。周日属于前一周，起点是再往前的那个周一。
+- 结果无法用 long 表示时抛出 `ArithmeticException`，检测方式和 `startOfUtcDay`、`startOfUtcHour` 一样。`Long.MIN_VALUE`，以及比 long 能表示的最早 UTC 日更早的时间，都会抛出。
+
+```java
+TimeUtil.startOfUtcWeek(0L);                  // -259200000
+TimeUtil.startOfUtcWeek(-1L);                 // -259200000
+TimeUtil.startOfUtcWeek(-259200000L);         // -259200000
+TimeUtil.startOfUtcWeek(-259200001L);         // -864000000
+TimeUtil.startOfUtcWeek(345600000L);          // 345600000，1970-01-05 周一
+TimeUtil.startOfUtcWeek(Long.MIN_VALUE);      // 抛出 ArithmeticException
+TimeUtil.startOfUtcDay(0L);                   // 0
+TimeUtil.startOfUtcHour(0L);                  // 0
+```
+
+### IpUtil 新增
+
+已有的 `isIpv4`、`isPrivate`、`isMulticast`、`isLinkLocal` 和 `isLoopback` 没有变化。
+
+#### `boolean isBroadcast(String text)`
+
+判断文本是不是有限广播地址 `255.255.255.255`。
+
+- 必须先是本类认可的合法 IPv4：不 trim，不接受前导零，不接受 IPv6。然后四段都必须是 255。
+- 其他地址、非法 IPv4、null 和空串都返回 false，不抛异常。
+- 不做网段定向广播判断。`192.168.0.255` 返回 false。
+
+```java
+IpUtil.isBroadcast("255.255.255.255");  // true
+IpUtil.isBroadcast("255.255.255.254");  // false
+IpUtil.isBroadcast("192.168.0.255");    // false
+IpUtil.isBroadcast("224.0.0.1");        // false
+IpUtil.isBroadcast(null);               // false
+IpUtil.isBroadcast("");                 // false
+IpUtil.isBroadcast(" 255.255.255.255"); // false
+IpUtil.isBroadcast("255.255.255.255 "); // false
+IpUtil.isBroadcast("0255.255.255.255"); // false
+IpUtil.isMulticast("255.255.255.255");  // false
+IpUtil.isPrivate("10.0.0.1");           // true
+IpUtil.isIpv4("255.255.255.255");       // true
+```
+
+### UuidUtil 新增
+
+已有的 `isValid` 和 `normalize` 没有变化。无连字符的 32 位十六进制仍然不是 `isValid`。`normalize` 成功时仍然返回带连字符的 36 字符文本。
+
+#### `String toCompact(String text)`
+
+把 UUID 文本收成 32 位小写十六进制，不含连字符。输入规则与 `normalize` 相同。
+
+- 接受 `isValid` 的带连字符形式（大小写不敏感），以及恰好 32 位十六进制且没有任何连字符的文本（大小写不敏感）。
+- 成功时返回 32 位小写十六进制。
+- null、空串、只含空白、长度或字符不合法、连字符位置不对，都抛出 `IllegalArgumentException`。不 trim。错误信息与 `normalize` 相同。
+
+```java
+UuidUtil.toCompact("550E8400-E29B-41D4-A716-446655440000"); // "550e8400e29b41d4a716446655440000"
+UuidUtil.toCompact("550E8400E29B41D4A716446655440000");     // "550e8400e29b41d4a716446655440000"
+UuidUtil.isValid("550E8400E29B41D4A716446655440000");       // false
+UuidUtil.normalize("550E8400E29B41D4A716446655440000");     // "550e8400-e29b-41d4-a716-446655440000"
+UuidUtil.toCompact(null); // 抛出 IllegalArgumentException
+UuidUtil.toCompact(" ");   // 抛出 IllegalArgumentException
+```
+
+### GzipUtil 新增
+
+已有的 `compress` 和 `decompress` 没有变化。
+
+#### `boolean isGzip(byte[] data)`
+
+只检查 gzip 魔数，不尝试完整解压。
+
+- 长度至少为 2，且 `data[0] == (byte) 0x1f`、`data[1] == (byte) 0x8b` 时返回 true。
+- `data` 为 null、长度不足 2，或魔数不匹配时返回 false，不抛异常。
+- `compress(null)` 得到的空数组返回 false。`compress` 传入非 null（包括空数组）的结果返回 true。
+- 不修改入参，也不修改 `compress` 和 `decompress`。
+
+```java
+GzipUtil.isGzip(null);                              // false
+GzipUtil.isGzip(new byte[0]);                       // false
+GzipUtil.isGzip(GzipUtil.compress(null));           // false
+GzipUtil.isGzip(GzipUtil.compress(new byte[0]));    // true
+GzipUtil.isGzip(GzipUtil.compress(new byte[] {1})); // true
+GzipUtil.isGzip(new byte[] {(byte) 0x1f});          // false
+GzipUtil.isGzip(new byte[] {(byte) 0x1f, (byte) 0x8b}); // true
+```
 
 ### 新类 EmailUtil
 
@@ -188,9 +477,9 @@ StringUtil.lastIndexOfIgnoreCase("İ", "i");         // -1
 StringUtil.lastIndexOfIgnoreCase(" abc", "ab");     // 1
 ```
 
-### ArrayUtil 新增
+### ArrayUtil 新增 `endsWith(int[], int[])`
 
-已有的 `startsWith(int[], int[])` 没有变化。没有增加 `Object[]` 重载。
+已有的 `startsWith(int[], int[])` 没有变化。`endsWith(Object[], Object[])` 见上面，`int[]` 方法的行为没有改。
 
 #### `boolean endsWith(int[] data, int[] suffix)`
 
@@ -199,12 +488,13 @@ StringUtil.lastIndexOfIgnoreCase(" abc", "ab");     // 1
 - `data` 或 `suffix` 为 null 时返回 false。
 - `suffix` 为空数组且 `data` 不是 null 时返回 true，包括 `data` 也是空数组。
 - 后缀比原数组长时返回 false。不修改入参。
-- 只有 `int[]` 这一个重载，`null` 字面量不会和 `Object[]` 冲突。
+- 另有 `endsWith(Object[], Object[])`。`endsWith(null, null)` 会同时匹配两个重载，调用处要把 null 转成 `(int[])` 或 `(Object[])`。本方法本身的行为不变。
 
 ```java
 ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {2, 3}); // true
 ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[0]);       // true
 ArrayUtil.endsWith((int[]) null, new int[] {1});           // false
+ArrayUtil.endsWith((int[]) null, (int[]) null);            // false
 ArrayUtil.endsWith(new int[0], new int[0]);                // true
 ArrayUtil.endsWith(new int[] {1, 2}, new int[] {1, 2, 3}); // false
 ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2}); // true

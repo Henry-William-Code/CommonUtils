@@ -183,4 +183,34 @@ public class IpUtilTest {
         assertTrue(IpUtil.isLoopback("127.0.0.1"));
         assertFalse(IpUtil.isMulticast("127.0.0.1"));
     }
+
+    @Test
+    public void isBroadcast_acceptsOnlyLimitedBroadcast() {
+        assertTrue(IpUtil.isBroadcast("255.255.255.255"));
+        assertTrue(IpUtil.isIpv4("255.255.255.255"));
+        assertFalse(IpUtil.isBroadcast("255.255.255.254"));
+        assertFalse(IpUtil.isBroadcast("255.255.255.0"));
+        assertFalse(IpUtil.isBroadcast("255.255.0.255"));
+        assertFalse(IpUtil.isBroadcast("255.0.255.255"));
+        assertFalse(IpUtil.isBroadcast("0.0.0.0"));
+        assertFalse(IpUtil.isBroadcast("192.168.0.255"));
+        assertFalse(IpUtil.isBroadcast("10.255.255.255"));
+        assertFalse(IpUtil.isBroadcast("224.0.0.1"));
+        assertFalse(IpUtil.isBroadcast("127.0.0.1"));
+        assertFalse(IpUtil.isBroadcast(null));
+        assertFalse(IpUtil.isBroadcast(""));
+        assertFalse(IpUtil.isBroadcast(" \t"));
+        assertFalse(IpUtil.isBroadcast(" 255.255.255.255"));
+        assertFalse(IpUtil.isBroadcast("255.255.255.255 "));
+        assertFalse(IpUtil.isBroadcast("255.255.255.0255"));
+        assertFalse(IpUtil.isBroadcast("0255.255.255.255"));
+        assertFalse(IpUtil.isBroadcast("255.255.255.255/32"));
+        assertFalse(IpUtil.isBroadcast("::ffff:255.255.255.255"));
+        assertFalse(IpUtil.isMulticast("255.255.255.255"));
+        assertFalse(IpUtil.isPrivate("255.255.255.255"));
+        assertFalse(IpUtil.isLinkLocal("255.255.255.255"));
+        assertFalse(IpUtil.isLoopback("255.255.255.255"));
+        assertTrue(IpUtil.isPrivate("192.168.0.1"));
+        assertTrue(IpUtil.isMulticast("224.0.0.1"));
+    }
 }

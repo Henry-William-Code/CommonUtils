@@ -261,4 +261,31 @@ public class CollectionUtilTest {
         assertEquals("a", CollectionUtil.getOrNull(data, 0));
         assertEquals("fallback", CollectionUtil.getOrDefault(null, "k", "fallback"));
     }
+
+    @Test
+    public void indexOf_returnsFirstMatchAndTreatsNullAsEqual() {
+        assertEquals(-1, CollectionUtil.indexOf(null, "a"));
+        assertEquals(-1, CollectionUtil.indexOf(null, null));
+        assertEquals(-1, CollectionUtil.indexOf(Collections.emptyList(), "a"));
+        assertEquals(-1, CollectionUtil.indexOf(Collections.emptyList(), null));
+        List<String> data = new ArrayList<String>();
+        data.add("a");
+        data.add(null);
+        data.add("b");
+        data.add("a");
+        data.add(null);
+        assertEquals(0, CollectionUtil.indexOf(data, "a"));
+        assertEquals(1, CollectionUtil.indexOf(data, null));
+        assertEquals(2, CollectionUtil.indexOf(data, "b"));
+        assertEquals(-1, CollectionUtil.indexOf(data, "c"));
+        assertEquals(-1, CollectionUtil.indexOf(data, "A"));
+        assertEquals(5, data.size());
+        assertEquals("a", data.get(0));
+        assertNull(data.get(1));
+        assertEquals("a", CollectionUtil.getOrDefault(data, 0, "fallback"));
+        assertEquals(-1, CollectionUtil.indexOf(Collections.singletonList("a"), null));
+        List<String> fixed = Arrays.asList("x", "y");
+        assertEquals(1, CollectionUtil.indexOf(fixed, "y"));
+        assertEquals("x", fixed.get(0));
+    }
 }

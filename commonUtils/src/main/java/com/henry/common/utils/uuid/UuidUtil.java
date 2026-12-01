@@ -67,6 +67,25 @@ public class UuidUtil {
         throw new IllegalArgumentException("uuid is invalid");
     }
 
+    /**
+     * 把 UUID 文本收成 32 位小写十六进制，不含连字符。
+     * 接受的输入与 {@link #normalize(String)} 相同：{@link #isValid(String)} 接受的带连字符形式（大小写不敏感），
+     * 以及恰好 32 位十六进制且没有任何连字符的文本（大小写不敏感）。
+     * null、空串、只含空白、长度或字符不合法、连字符位置不对时抛出 {@link IllegalArgumentException}。不 trim。
+     * 不修改 {@link #isValid(String)}：无连字符的 32 位文本仍然不是合法 UUID。不修改 {@link #normalize(String)}。
+     *
+     * @param text 待转换的 UUID 文本，不能为 null
+     * @return 32 位小写十六进制
+     */
+    public static String toCompact(String text) {
+        String normalized = normalize(text);
+        return normalized.substring(0, 8)
+                + normalized.substring(9, 13)
+                + normalized.substring(14, 18)
+                + normalized.substring(19, 23)
+                + normalized.substring(24, 36);
+    }
+
     private static boolean isHex(String text) {
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);

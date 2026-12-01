@@ -230,4 +230,30 @@ public class BytesUtil {
         }
         return true;
     }
+
+    /**
+     * 返回 byte 数组的一段，结果是新数组。
+     * 语义与 {@code ArrayUtil.subarray(int[], int, int)} 相同。
+     * data 为 null 时返回 null。不修改 data。
+     * 要求 {@code 0 <= startInclusive <= endExclusive <= data.length}，否则抛出 {@link IndexOutOfBoundsException}。
+     * 起止相等时返回长度为 0 的新数组。endExclusive 超过长度时不补 0。
+     *
+     * @param data           原数组，允许为 null
+     * @param startInclusive 起始下标，包含
+     * @param endExclusive   结束下标，不包含
+     * @return 新数组；data 为 null 时返回 null
+     */
+    public static byte[] subarray(byte[] data, int startInclusive, int endExclusive) {
+        if (data == null) {
+            return null;
+        }
+        if (startInclusive < 0 || endExclusive < startInclusive || endExclusive > data.length) {
+            throw new IndexOutOfBoundsException("subarray range is invalid");
+        }
+        byte[] out = new byte[endExclusive - startInclusive];
+        if (out.length > 0) {
+            System.arraycopy(data, startInclusive, out, 0, out.length);
+        }
+        return out;
+    }
 }

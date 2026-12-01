@@ -228,4 +228,34 @@ public class ArrayUtilTest {
         assertTrue(ArrayUtil.startsWith(data, new int[] {1, 2}));
         assertFalse(ArrayUtil.startsWith(data, new int[] {2, 3}));
     }
+
+    @Test
+    public void endsWithObject_matchesIndexOfEqualityAndNeedsCastForNull() {
+        assertFalse(ArrayUtil.endsWith((Object[]) null, new Object[] {"a"}));
+        assertFalse(ArrayUtil.endsWith(new Object[] {"a"}, (Object[]) null));
+        assertFalse(ArrayUtil.endsWith((Object[]) null, (Object[]) null));
+        assertFalse(ArrayUtil.endsWith((int[]) null, (int[]) null));
+        assertTrue(ArrayUtil.endsWith(new Object[0], new Object[0]));
+        assertTrue(ArrayUtil.endsWith(new Object[] {"a"}, new Object[0]));
+        assertFalse(ArrayUtil.endsWith(new Object[0], new Object[] {"a"}));
+        Object[] data = new Object[] {"a", null, "b", null};
+        Object[] suffix = new Object[] {"b", null};
+        assertTrue(ArrayUtil.endsWith(data, suffix));
+        assertTrue(ArrayUtil.endsWith(data, new Object[] {"a", null, "b", null}));
+        assertFalse(ArrayUtil.endsWith(data, new Object[] {null, "b"}));
+        assertFalse(ArrayUtil.endsWith(data, new Object[] {"b", "null"}));
+        assertFalse(ArrayUtil.endsWith(data, new Object[] {"a", null, "b", null, "c"}));
+        assertTrue(ArrayUtil.endsWith(new String[] {"A", "b"}, new Object[] {"b"}));
+        assertFalse(ArrayUtil.endsWith(new String[] {"A", "b"}, new Object[] {"B"}));
+        suffix[0] = "changed";
+        assertEquals("a", data[0]);
+        assertNull(data[1]);
+        assertEquals("b", data[2]);
+        assertNull(data[3]);
+        assertFalse(ArrayUtil.endsWith(data, suffix));
+        assertTrue(ArrayUtil.endsWith(data, new Object[] {"b", null}));
+        assertEquals(2, ArrayUtil.indexOf(data, "b"));
+        assertTrue(ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {2, 3}));
+        assertFalse(ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {1, 2}));
+    }
 }

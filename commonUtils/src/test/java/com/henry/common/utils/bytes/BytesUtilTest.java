@@ -5,7 +5,9 @@ import org.junit.Test;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class BytesUtilTest {
 
@@ -157,5 +159,45 @@ public class BytesUtilTest {
         assertEquals(1, BytesUtil.indexOf(data, new byte[] {2, 3}));
         assertEquals(3, BytesUtil.lastIndexOf(data, (byte) 2));
         assertEquals(0, BytesUtil.indexOf(data, (byte) 1));
+    }
+
+    @Test
+    public void subarray_returnsNewRangeAndRejectsOutOfBounds() {
+        assertNull(BytesUtil.subarray(null, 0, 0));
+        byte[] data = new byte[] {1, 2, (byte) 0xff, 4};
+        byte[] middle = BytesUtil.subarray(data, 1, 3);
+        assertEquals(2, middle.length);
+        assertEquals(2, middle[0]);
+        assertEquals((byte) 0xff, middle[1]);
+        assertEquals((byte) -1, middle[1]);
+        middle[0] = 9;
+        assertEquals(2, data[1]);
+        assertEquals(0, BytesUtil.subarray(data, 2, 2).length);
+        assertEquals(4, BytesUtil.subarray(data, 0, 4).length);
+        assertEquals(1, BytesUtil.subarray(data, 0, 4)[0]);
+        byte[] empty = BytesUtil.subarray(data, 4, 4);
+        assertEquals(0, empty.length);
+        empty = new byte[] {7};
+        assertEquals(4, data[3]);
+        try {
+            BytesUtil.subarray(data, 0, 5);
+            fail("expected IndexOutOfBoundsException");
+        } catch (IndexOutOfBoundsException expected) {
+            assertEquals(1, data[0]);
+        }
+        try {
+            BytesUtil.subarray(data, 3, 2);
+            fail("expected IndexOutOfBoundsException");
+        } catch (IndexOutOfBoundsException expected) {
+            // 结束不能小于开始。
+        }
+        try {
+            BytesUtil.subarray(data, -1, 1);
+            fail("expected IndexOutOfBoundsException");
+        } catch (IndexOutOfBoundsException expected) {
+            // 起始不能为负。
+        }
+        assertEquals(1, BytesUtil.indexOf(data, (byte) 2));
+        assertArrayEquals(new byte[] {1, 2}, BytesUtil.subarray(new byte[] {1, 2, 3}, 0, 2));
     }
 }

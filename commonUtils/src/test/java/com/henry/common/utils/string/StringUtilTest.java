@@ -5,7 +5,9 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class StringUtilTest {
 
@@ -256,5 +258,29 @@ public class StringUtilTest {
         assertEquals(0, StringUtil.indexOfIgnoreCase("aAaA", "aa"));
         assertEquals(2, StringUtil.indexOfIgnoreCase("xxAbCxxAbC", "abc"));
         assertEquals(0, StringUtil.indexOfIgnoreCase("abc", ""));
+    }
+
+    @Test
+    public void padStart_nullReturnsNullAndPadsOnlyWhenShorter() {
+        assertNull(StringUtil.padStart(null, 4, '0'));
+        assertNull(StringUtil.padStart(null, 0, '0'));
+        assertNull(StringUtil.padStart(null, -1, '0'));
+        String same = "abc";
+        assertSame(same, StringUtil.padStart(same, 3, '0'));
+        assertSame(same, StringUtil.padStart(same, 0, '0'));
+        assertSame(same, StringUtil.padStart(same, 2, 'x'));
+        assertEquals("00abc", StringUtil.padStart("abc", 5, '0'));
+        assertEquals("abc", StringUtil.padStart("abc", 5, '0').substring(2));
+        assertEquals("xx", StringUtil.padStart("", 2, 'x'));
+        assertSame("", StringUtil.padStart("", 0, 'x'));
+        assertEquals("00 a", StringUtil.padStart(" a", 4, '0'));
+        assertEquals("a ", StringUtil.padStart("a ", 2, '0'));
+        assertEquals("0007", StringUtil.padStart("7", 4, '0'));
+        try {
+            StringUtil.padStart("abc", -1, '0');
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertEquals("abc", StringUtil.padStart("abc", 3, '0'));
+        }
     }
 }
