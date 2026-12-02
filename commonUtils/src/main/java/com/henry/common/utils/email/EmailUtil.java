@@ -51,6 +51,22 @@ public class EmailUtil {
         return email.substring(email.indexOf('@') + 1);
     }
 
+    /**
+     * 返回邮箱里 {@code @} 之前的 local 部分。
+     * 仅当 {@link #isValid(String)} 为 true 时返回 {@code @} 左侧的原文，保留大小写。
+     * 否则返回空串。不抛异常，也不 trim。
+     * 不修改 {@link #isValid(String)} 和 {@link #domain(String)}。
+     *
+     * @param email 待解析的文本，允许为 null
+     * @return 合法邮箱的 local 部分；不合法时返回空串
+     */
+    public static String local(String email) {
+        if (!isValid(email)) {
+            return "";
+        }
+        return email.substring(0, email.indexOf('@'));
+    }
+
     private static boolean isLocal(String local) {
         if (hasEdgeOrDoubleDot(local)) {
             return false;

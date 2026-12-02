@@ -64,4 +64,23 @@ public class ObjectUtilTest {
         assertEquals(1, ObjectUtil.countNonNull(null, "a", null));
         assertEquals(2, ObjectUtil.countNonNull("a", Integer.valueOf(1)));
     }
+
+    @Test
+    public void allNonNull_isTrueForEmptyInputAndFalseWhenAnyValueIsNull() {
+        assertTrue(ObjectUtil.allNonNull());
+        assertTrue(ObjectUtil.allNonNull((Object[]) null));
+        Object[] absent = null;
+        assertTrue(ObjectUtil.allNonNull(absent));
+        assertTrue(ObjectUtil.allNonNull("a", "b"));
+        assertTrue(ObjectUtil.allNonNull(""));
+        assertTrue(ObjectUtil.allNonNull(Integer.valueOf(0), ""));
+        assertFalse(ObjectUtil.allNonNull((Object) null));
+        assertFalse(ObjectUtil.allNonNull("a", null));
+        assertFalse(ObjectUtil.allNonNull(null, "a"));
+        assertFalse(ObjectUtil.allNonNull("a", null, "b"));
+        assertEquals(0, ObjectUtil.countNonNull((Object[]) null));
+        assertEquals(0, ObjectUtil.countNonNull());
+        assertNull(ObjectUtil.firstNonNull());
+        assertEquals("a", ObjectUtil.firstNonNull(null, "a"));
+    }
 }

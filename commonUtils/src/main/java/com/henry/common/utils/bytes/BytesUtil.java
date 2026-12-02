@@ -178,6 +178,21 @@ public class BytesUtil {
     }
 
     /**
+     * 判断 data 是否包含 pattern 这一段字节。
+     * data 或 pattern 为 null 时返回 false。pattern 为空数组且 data 不是 null 时返回 true，包括 data 也是空数组。
+     * 其余情况等价于 {@code indexOf(data, pattern) >= 0}。比较的是 8 位值，{@code (byte) 0xff} 与 {@code (byte) -1} 相同。
+     * 不修改入参。不修改 {@link #contains(byte[], byte)} 和 {@link #indexOf(byte[], byte[])}。
+     * 第二个参数是数组；查找单个字节仍调用 {@link #contains(byte[], byte)}。
+     *
+     * @param data    原数组，允许为 null
+     * @param pattern 要查找的字节序列，允许为 null
+     * @return 找到该序列时返回 true
+     */
+    public static boolean contains(byte[] data, byte[] pattern) {
+        return indexOf(data, pattern) >= 0;
+    }
+
+    /**
      * 判断 data 是否以 prefix 开头。
      * data 或 prefix 为 null 时返回 false。prefix 为空数组且 data 不是 null 时返回 true，包括 data 也是空数组。
      * prefix 比 data 长时返回 false。不修改入参。

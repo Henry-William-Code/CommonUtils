@@ -14,6 +14,11 @@ public class HexUtil {
             '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'
     };
 
+    private static final char[] HEX_DIGITS_UPPER = {
+            '0', '1', '2', '3', '4', '5', '6', '7',
+            '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
+    };
+
     private HexUtil() {
     }
 
@@ -33,6 +38,29 @@ public class HexUtil {
             int value = data[i] & 0xff;
             out[i * 2] = HEX_DIGITS[value >>> 4];
             out[i * 2 + 1] = HEX_DIGITS[value & 0x0f];
+        }
+        return new String(out);
+    }
+
+    /**
+     * 把字节数组编成大写十六进制。规则与 {@link #encode(byte[])} 相同，但字母是 {@code A-F}。
+     * 每个字节写成两个字符，不带 {@code 0x} 前缀。
+     * data 为 null 或长度为 0 时返回空串。
+     * 不修改 {@link #encode(byte[])}、{@link #decode(String)} 和 {@link #isHex(String)}。
+     * {@link #decode(String)} 仍然同时接受大小写。
+     *
+     * @param data 原始字节，允许为 null
+     * @return 大写十六进制；没有字节时返回空串
+     */
+    public static String encodeUpper(byte[] data) {
+        if (data == null || data.length == 0) {
+            return "";
+        }
+        char[] out = new char[data.length * 2];
+        for (int i = 0; i < data.length; i++) {
+            int value = data[i] & 0xff;
+            out[i * 2] = HEX_DIGITS_UPPER[value >>> 4];
+            out[i * 2 + 1] = HEX_DIGITS_UPPER[value & 0x0f];
         }
         return new String(out);
     }

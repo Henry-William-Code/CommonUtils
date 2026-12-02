@@ -288,4 +288,40 @@ public class CollectionUtilTest {
         assertEquals(1, CollectionUtil.indexOf(fixed, "y"));
         assertEquals("x", fixed.get(0));
     }
+
+    @Test
+    public void lastIndexOf_returnsLastMatchAndTreatsNullAsEqual() {
+        assertEquals(-1, CollectionUtil.lastIndexOf(null, "a"));
+        assertEquals(-1, CollectionUtil.lastIndexOf(null, null));
+        assertEquals(-1, CollectionUtil.lastIndexOf(Collections.emptyList(), "a"));
+        assertEquals(-1, CollectionUtil.lastIndexOf(Collections.emptyList(), null));
+        List<String> data = new ArrayList<String>();
+        data.add("a");
+        data.add(null);
+        data.add("b");
+        data.add("a");
+        data.add(null);
+        assertEquals(3, CollectionUtil.lastIndexOf(data, "a"));
+        assertEquals(4, CollectionUtil.lastIndexOf(data, null));
+        assertEquals(2, CollectionUtil.lastIndexOf(data, "b"));
+        assertEquals(-1, CollectionUtil.lastIndexOf(data, "c"));
+        assertEquals(-1, CollectionUtil.lastIndexOf(data, "A"));
+        assertEquals(0, CollectionUtil.indexOf(data, "a"));
+        assertEquals(1, CollectionUtil.indexOf(data, null));
+        assertEquals(5, data.size());
+        assertEquals("a", data.get(0));
+        assertNull(data.get(4));
+        Object value = new Object() {
+            @Override
+            public boolean equals(Object obj) {
+                return "a".equals(obj);
+            }
+        };
+        assertEquals(3, CollectionUtil.lastIndexOf(data, value));
+        assertEquals(0, CollectionUtil.indexOf(data, value));
+        List<String> fixed = Arrays.asList("x", "y", "x");
+        assertEquals(2, CollectionUtil.lastIndexOf(fixed, "x"));
+        assertEquals(0, CollectionUtil.indexOf(fixed, "x"));
+        assertEquals("y", fixed.get(1));
+    }
 }

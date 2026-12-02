@@ -251,7 +251,7 @@ public class ArrayUtil {
      * 规则与 {@code BytesUtil.startsWith(byte[], byte[])} 对称。
      * data 或 prefix 为 null 时返回 false。prefix 为空数组且 data 不是 null 时返回 true，包括 data 也是空数组。
      * prefix 比 data 长时返回 false。不修改入参。
-     * 目前只有 {@code int[]} 这一个重载，{@code null} 字面量不会和 {@code Object[]} 冲突。
+     * 另有 {@link #startsWith(Object[], Object[])}。两个参数都是 null 字面量时需要强制转换，本方法的比较和返回值不变。
      *
      * @param data   原数组，允许为 null
      * @param prefix 前缀，允许为 null
@@ -324,6 +324,38 @@ public class ArrayUtil {
         for (int i = 0; i < suffix.length; i++) {
             Object expected = suffix[i];
             Object actual = data[offset + i];
+            if (expected == null ? actual != null : !expected.equals(actual)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 判断对象数组是否以 prefix 开头。
+     * 规则与 {@link #startsWith(int[], int[])} 以及 {@link #endsWith(Object[], Object[])} 对称。
+     * data 或 prefix 为 null 时返回 false。prefix 为空数组且 data 不是 null 时返回 true，包括 data 也是空数组。
+     * prefix 比 data 长时返回 false。不修改入参。
+     * 元素比较与 {@link #endsWith(Object[], Object[])}、{@link #indexOf(Object[], Object)} 相同：
+     * 两端都为 null 时算匹配，否则使用 {@link Object#equals(Object)}。
+     * 元素本身是数组时只按 equals 和引用规则，不做深比较。
+     * {@code startsWith(null, null)} 与 {@link #startsWith(int[], int[])}、{@link #endsWith(Object[], Object[])} 都有重载歧义，调用处需要强制转换。
+     * 不修改 {@link #startsWith(int[], int[])} 和 {@link #endsWith(Object[], Object[])}。
+     *
+     * @param data   原数组，允许为 null
+     * @param prefix 前缀，允许为 null
+     * @return 以前缀开头时返回 true
+     */
+    public static boolean startsWith(Object[] data, Object[] prefix) {
+        if (data == null || prefix == null) {
+            return false;
+        }
+        if (prefix.length > data.length) {
+            return false;
+        }
+        for (int i = 0; i < prefix.length; i++) {
+            Object expected = prefix[i];
+            Object actual = data[i];
             if (expected == null ? actual != null : !expected.equals(actual)) {
                 return false;
             }

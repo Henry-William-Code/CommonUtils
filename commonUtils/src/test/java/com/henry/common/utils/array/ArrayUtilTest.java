@@ -258,4 +258,40 @@ public class ArrayUtilTest {
         assertTrue(ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {2, 3}));
         assertFalse(ArrayUtil.endsWith(new int[] {1, 2, 3}, new int[] {1, 2}));
     }
+
+    @Test
+    public void startsWithObject_matchesEndsWithEqualityAndNeedsCastForNull() {
+        assertFalse(ArrayUtil.startsWith((Object[]) null, new Object[] {"a"}));
+        assertFalse(ArrayUtil.startsWith(new Object[] {"a"}, (Object[]) null));
+        assertFalse(ArrayUtil.startsWith((Object[]) null, (Object[]) null));
+        assertFalse(ArrayUtil.startsWith((int[]) null, (int[]) null));
+        assertTrue(ArrayUtil.startsWith(new Object[0], new Object[0]));
+        assertTrue(ArrayUtil.startsWith(new Object[] {"a"}, new Object[0]));
+        assertFalse(ArrayUtil.startsWith(new Object[0], new Object[] {"a"}));
+        Object[] data = new Object[] {null, "b", "a"};
+        Object[] prefix = new Object[] {null, "b"};
+        assertTrue(ArrayUtil.startsWith(data, prefix));
+        assertTrue(ArrayUtil.startsWith(data, new Object[] {null, "b", "a"}));
+        assertFalse(ArrayUtil.startsWith(data, new Object[] {"b", "a"}));
+        assertFalse(ArrayUtil.startsWith(data, new Object[] {null, "B"}));
+        assertFalse(ArrayUtil.startsWith(data, new Object[] {null, "b", "a", "c"}));
+        assertTrue(ArrayUtil.startsWith(new String[] {"A", "b"}, new Object[] {new String("A")}));
+        assertFalse(ArrayUtil.startsWith(new String[] {"A", "b"}, new Object[] {"a"}));
+        int[] nested = new int[] {1, 2};
+        int[] sameContents = new int[] {1, 2};
+        Object[] withArray = new Object[] {nested, "tail"};
+        assertTrue(ArrayUtil.startsWith(withArray, new Object[] {nested}));
+        assertFalse(ArrayUtil.startsWith(withArray, new Object[] {sameContents}));
+        assertFalse(ArrayUtil.startsWith(withArray, new Object[] {new int[] {1, 2}}));
+        prefix[0] = "changed";
+        assertNull(data[0]);
+        assertEquals("b", data[1]);
+        assertEquals("a", data[2]);
+        assertFalse(ArrayUtil.startsWith(data, prefix));
+        assertTrue(ArrayUtil.startsWith(data, new Object[] {null, "b"}));
+        assertEquals(2, ArrayUtil.indexOf(data, "a"));
+        assertTrue(ArrayUtil.endsWith(data, new Object[] {"a"}));
+        assertTrue(ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2}));
+        assertFalse(ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {2, 3}));
+    }
 }

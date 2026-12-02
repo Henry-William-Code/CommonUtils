@@ -283,4 +283,31 @@ public class StringUtilTest {
             assertEquals("abc", StringUtil.padStart("abc", 3, '0'));
         }
     }
+
+    @Test
+    public void padEnd_nullReturnsNullAndPadsOnlyWhenShorter() {
+        assertNull(StringUtil.padEnd(null, 4, '0'));
+        assertNull(StringUtil.padEnd(null, 0, '0'));
+        assertNull(StringUtil.padEnd(null, -1, '0'));
+        String same = "abc";
+        assertSame(same, StringUtil.padEnd(same, 3, '0'));
+        assertSame(same, StringUtil.padEnd(same, 0, '0'));
+        assertSame(same, StringUtil.padEnd(same, 2, 'x'));
+        assertEquals("abc00", StringUtil.padEnd("abc", 5, '0'));
+        assertEquals("abc", StringUtil.padEnd("abc", 5, '0').substring(0, 3));
+        assertEquals("xx", StringUtil.padEnd("", 2, 'x'));
+        assertSame("", StringUtil.padEnd("", 0, 'x'));
+        assertEquals(" a00", StringUtil.padEnd(" a", 4, '0'));
+        assertEquals("a ", StringUtil.padEnd("a ", 2, '0'));
+        assertSame("a ", StringUtil.padEnd("a ", 2, '0'));
+        assertEquals("7000", StringUtil.padEnd("7", 4, '0'));
+        assertEquals("00abc", StringUtil.padStart("abc", 5, '0'));
+        try {
+            StringUtil.padEnd("abc", -1, '0');
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertEquals("abc00", StringUtil.padEnd("abc", 5, '0'));
+            assertSame(same, StringUtil.padEnd(same, 3, '0'));
+        }
+    }
 }

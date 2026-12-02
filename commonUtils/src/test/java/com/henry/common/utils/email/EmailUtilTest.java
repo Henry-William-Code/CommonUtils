@@ -70,4 +70,26 @@ public class EmailUtilTest {
         assertEquals("", EmailUtil.domain("Name <a@b.com>"));
         assertEquals("", EmailUtil.domain("a@b.com."));
     }
+
+    @Test
+    public void local_returnsOriginalLocalPartOnlyWhenValid() {
+        assertEquals("User+tag", EmailUtil.local("User+tag@Example.COM"));
+        assertEquals("A", EmailUtil.local("A@B.C"));
+        assertEquals("a_b%c", EmailUtil.local("a_b%c@d-e.f.co"));
+        assertEquals("a", EmailUtil.local("a@b.c"));
+        assertEquals("", EmailUtil.local(null));
+        assertEquals("", EmailUtil.local(""));
+        assertEquals("", EmailUtil.local(" a@b.c"));
+        assertEquals("", EmailUtil.local("a@b.c "));
+        assertEquals("", EmailUtil.local("not-an-email"));
+        assertEquals("", EmailUtil.local("a@"));
+        assertEquals("", EmailUtil.local("@b.c"));
+        assertEquals("", EmailUtil.local("a@localhost"));
+        assertEquals("", EmailUtil.local("Name <a@b.com>"));
+        assertEquals("", EmailUtil.local("a@b.com."));
+        assertEquals("Example.COM", EmailUtil.domain("User+tag@Example.COM"));
+        assertTrue(EmailUtil.isValid("User+tag@Example.COM"));
+        assertFalse(EmailUtil.isValid(" a@b.c"));
+        assertFalse(EmailUtil.isValid(null));
+    }
 }

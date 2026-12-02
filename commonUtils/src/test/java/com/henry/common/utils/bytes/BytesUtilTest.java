@@ -200,4 +200,32 @@ public class BytesUtilTest {
         assertEquals(1, BytesUtil.indexOf(data, (byte) 2));
         assertArrayEquals(new byte[] {1, 2}, BytesUtil.subarray(new byte[] {1, 2, 3}, 0, 2));
     }
+
+    @Test
+    public void containsPattern_matchesIndexOfAndDoesNotMutate() {
+        assertFalse(BytesUtil.contains((byte[]) null, new byte[] {1}));
+        assertFalse(BytesUtil.contains(new byte[] {1}, (byte[]) null));
+        assertFalse(BytesUtil.contains((byte[]) null, (byte[]) null));
+        assertTrue(BytesUtil.contains(new byte[0], new byte[0]));
+        assertTrue(BytesUtil.contains(new byte[] {1}, new byte[0]));
+        assertFalse(BytesUtil.contains(new byte[0], new byte[] {1}));
+        byte[] data = new byte[] {1, 2, 3, 2, 3};
+        byte[] pattern = new byte[] {2, 3};
+        assertTrue(BytesUtil.contains(data, pattern));
+        assertTrue(BytesUtil.contains(data, pattern) == (BytesUtil.indexOf(data, pattern) >= 0));
+        assertEquals(1, BytesUtil.indexOf(data, pattern));
+        assertFalse(BytesUtil.contains(data, new byte[] {3, 4}));
+        assertEquals(-1, BytesUtil.indexOf(data, new byte[] {3, 4}));
+        assertFalse(BytesUtil.contains(data, new byte[] {1, 2, 3, 2, 3, 4}));
+        assertTrue(BytesUtil.contains(new byte[] {(byte) 0xff}, new byte[] {(byte) -1}));
+        assertTrue(BytesUtil.contains(new byte[] {(byte) -1, 2}, new byte[] {(byte) 0xff, 2}));
+        assertTrue(BytesUtil.contains(data, (byte) 2));
+        assertFalse(BytesUtil.contains(data, (byte) 9));
+        pattern[0] = 9;
+        assertEquals(1, data[0]);
+        assertEquals(2, data[1]);
+        assertFalse(BytesUtil.contains(data, pattern));
+        assertTrue(BytesUtil.contains(data, new byte[] {2, 3}));
+        assertEquals(3, BytesUtil.lastIndexOf(data, new byte[] {2, 3}));
+    }
 }

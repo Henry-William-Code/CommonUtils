@@ -71,4 +71,24 @@ public class HexUtilTest {
         assertTrue(HexUtil.isHex("0F"));
         assertTrue(HexUtil.isHex("00ff"));
     }
+
+    @Test
+    public void encodeUpper_usesUppercasePairsAndDecodeStillAcceptsEitherCase() {
+        assertEquals("", HexUtil.encodeUpper(null));
+        assertEquals("", HexUtil.encodeUpper(new byte[0]));
+        assertEquals("00", HexUtil.encodeUpper(new byte[] {0}));
+        assertEquals("0FFF", HexUtil.encodeUpper(new byte[] {0x0f, (byte) 0xff}));
+        assertEquals("80", HexUtil.encodeUpper(new byte[] {(byte) 0x80}));
+        assertEquals("AB", HexUtil.encodeUpper(new byte[] {(byte) 0xab}));
+        byte[] data = new byte[] {0, 1, 15, (byte) 0x80, (byte) 0xff};
+        assertEquals("00010F80FF", HexUtil.encodeUpper(data));
+        assertEquals("00010f80ff", HexUtil.encode(data));
+        assertArrayEquals(data, HexUtil.decode(HexUtil.encodeUpper(data)));
+        assertArrayEquals(data, HexUtil.decode("00010F80FF"));
+        assertArrayEquals(data, HexUtil.decode("00010f80ff"));
+        assertTrue(HexUtil.isHex("00010F80FF"));
+        assertTrue(HexUtil.isHex(HexUtil.encode(data)));
+        assertFalse(HexUtil.isHex(null));
+        assertEquals("", HexUtil.encode(null));
+    }
 }

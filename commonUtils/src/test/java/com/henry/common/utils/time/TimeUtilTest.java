@@ -413,6 +413,47 @@ public class TimeUtilTest {
         TimeUtil.startOfUtcWeek(-9223372036828800001L);
     }
 
+    @Test
+    public void endOfUtcWeek_isSundayLastMillisecondOfTheSameUtcWeek() {
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(0L));
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(-1L));
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(-259200000L));
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(345599999L));
+        assertEquals(-259200001L, TimeUtil.endOfUtcWeek(-259200001L));
+        assertEquals(-864000000L, TimeUtil.startOfUtcWeek(-259200001L));
+        assertEquals(950399999L, TimeUtil.endOfUtcWeek(345600000L));
+        assertEquals(1704067200000L + 604799999L, TimeUtil.endOfUtcWeek(1704067200000L));
+        assertEquals(1704671999999L, TimeUtil.endOfUtcWeek(1704671999000L));
+        long monday = 345600000L;
+        assertEquals(monday + 604799999L, TimeUtil.endOfUtcWeek(monday));
+        assertEquals(monday + 604799999L, TimeUtil.endOfUtcWeek(monday + 3L * 86400000L));
+        assertEquals(TimeUtil.startOfUtcWeek(monday + 7L * 86400000L) - 1L, TimeUtil.endOfUtcWeek(monday));
+        long sample = -259200000L + 86400000L;
+        assertEquals(TimeUtil.startOfUtcWeek(sample) + 604799999L, TimeUtil.endOfUtcWeek(sample));
+        long overflowStart = TimeUtil.startOfUtcWeek(Long.MAX_VALUE);
+        assertEquals(overflowStart - 1L, TimeUtil.endOfUtcWeek(overflowStart - 1L));
+        assertEquals(TimeUtil.startOfUtcWeek(overflowStart - 1L) + 604799999L,
+                TimeUtil.endOfUtcWeek(overflowStart - 1L));
+        assertEquals(-259200000L, TimeUtil.startOfUtcWeek(0L));
+        assertEquals(86399999L, TimeUtil.endOfUtcDay(0L));
+        assertEquals(3599999L, TimeUtil.endOfUtcHour(0L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcWeek_rejectsMaxValueBecauseEndDoesNotFit() {
+        TimeUtil.endOfUtcWeek(Long.MAX_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcWeek_rejectsWeekStartWhoseEndDoesNotFit() {
+        TimeUtil.endOfUtcWeek(TimeUtil.startOfUtcWeek(Long.MAX_VALUE));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcWeek_rejectsMinValueBecauseStartDoesNotFit() {
+        TimeUtil.endOfUtcWeek(Long.MIN_VALUE);
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

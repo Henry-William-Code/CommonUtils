@@ -409,6 +409,38 @@ public class StringUtil {
         return builder.toString();
     }
 
+    /**
+     * 在 text 右侧补 padChar，直到长度达到 minLength。
+     * 规则与 {@link #padStart(String, int, char)} 对称，只是补在右侧。
+     * text 为 null 时返回 null，不抛异常，包括 minLength 为负数的情况。
+     * text 不是 null 且 minLength 小于 0 时抛出 {@link IllegalArgumentException}。
+     * {@code text.length() >= minLength} 时返回原来的字符串，同一引用即可。不 trim。
+     * 不修改 {@link #padStart(String, int, char)}。
+     *
+     * @param text      原文，允许为 null
+     * @param minLength 期望的最小长度
+     * @param padChar   用来补齐的字符
+     * @return 补齐后的字符串；text 为 null 时返回 null
+     */
+    public static String padEnd(String text, int minLength, char padChar) {
+        if (text == null) {
+            return null;
+        }
+        if (minLength < 0) {
+            throw new IllegalArgumentException("minLength is negative");
+        }
+        int length = text.length();
+        if (length >= minLength) {
+            return text;
+        }
+        StringBuilder builder = new StringBuilder(minLength);
+        builder.append(text);
+        for (int i = length; i < minLength; i++) {
+            builder.append(padChar);
+        }
+        return builder.toString();
+    }
+
     private static boolean regionEqualsAsciiIgnoreCase(String text, int offset, String search) {
         for (int i = 0; i < search.length(); i++) {
             char first = text.charAt(offset + i);

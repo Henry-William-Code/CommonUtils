@@ -2,12 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.11`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -19,7 +20,7 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.11` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.11` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
 
 ## 依赖 1.0.11
 
@@ -42,6 +43,283 @@ dependencies {
 ```
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
+
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil` 和本批已有类新方法。
+
+## main 上尚未发布
+
+这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.11` 调用。`1.0.11` 已发布方法的签名和返回值没有改。
+
+这一节的目录：
+
+- 新类 `IbanUtil`：`isValid`、`normalize`
+- 新类 `MediaTypeUtil`：`parse`、`matches`
+- `StringUtil.padEnd`
+- `ArrayUtil.startsWith(Object[], Object[])`
+- `BytesUtil.contains(byte[], byte[])`
+- `CollectionUtil.lastIndexOf(List, Object)`
+- `TimeUtil.endOfUtcWeek`
+- `EmailUtil.local`
+- `ObjectUtil.allNonNull`
+- `HexUtil.encodeUpper`
+
+### 新类 IbanUtil
+
+包名 `com.henry.common.utils.iban`。按 ISO 13616 的字符结构和 ISO 7064 MOD-97-10 校验 IBAN，不登记各国长度。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。
+
+#### `boolean isValid(String text)`
+
+判断文本是不是结构合法且校验位正确的 IBAN。
+
+- 不 trim。开头或结尾是空格、制表符或其他 `Character.isWhitespace` 空白时返回 false。
+- 只忽略中间的空格 U+0020。制表符、换行、不间断空格 U+00A0 都不是分隔符。
+- 去掉中间空格后转成大写再校验。长度必须是 15 到 34。前 2 位是 `A-Z`，接着 2 位是 `0-9`，其余是 `A-Z` 或 `0-9`。
+- 校验时把前 4 个字符移到末尾，`A=10` 到 `Z=35`，按 MOD-97-10 逐位取模，余数为 1 才算合法。
+- null、空串、只含空白、非法字符、长度不对或校验失败时返回 false，不抛异常。
+- 大小写不敏感。不解析 BIC，不访问网络。
+
+```java
+IbanUtil.isValid("GB82WEST12345698765432");           // true
+IbanUtil.isValid("GB82 WEST 1234 5698 7654 32");      // true
+IbanUtil.isValid("gb82west12345698765432");           // true
+IbanUtil.isValid("NO9386011117947");                  // true，15 位
+IbanUtil.isValid("ZZ64AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"); // true，34 位
+IbanUtil.isValid(null);                               // false
+IbanUtil.isValid("");                                 // false
+IbanUtil.isValid("   ");                              // false
+IbanUtil.isValid(" GB82WEST12345698765432");          // false
+IbanUtil.isValid("GB82WEST12345698765432 ");          // false
+IbanUtil.isValid("GB82\tWEST12345698765432");         // false
+IbanUtil.isValid("GB82WEST12345698765433");           // false，校验失败
+IbanUtil.isValid("GB82WEST123456");                   // false，长度不够
+```
+
+#### `String normalize(String text)`
+
+仅当 `isValid` 为 true 时，返回去掉空格后的大写 IBAN。否则抛出 `IllegalArgumentException`，不返回残缺结果。不改变 `isValid`。
+
+```java
+IbanUtil.normalize("gb82 west 1234 5698 7654 32"); // "GB82WEST12345698765432"
+IbanUtil.normalize("NO93 8601 1117 947");          // "NO9386011117947"
+IbanUtil.isValid("GB82WEST12345698765433");        // false
+IbanUtil.normalize("GB82WEST12345698765433");      // 抛出 IllegalArgumentException
+IbanUtil.normalize(null);                          // 抛出 IllegalArgumentException
+```
+
+### 新类 MediaTypeUtil
+
+包名 `com.henry.common.utils.mediatype`。解析 HTTP Content-Type / media type 的 type/subtype。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。
+
+#### `String parse(String header)`
+
+从类似 `application/json; charset=UTF-8` 的文本取出 type/subtype，返回小写 `type/subtype`，去掉参数。
+
+- type 和 subtype 必须是非空的 RFC 7230 token：ASCII 字母、数字，以及 `! # $ % & ' * + - . ^ _ | ~` 和反引号。`*` 也是 token，所以 `*/*` 和 `application/*` 可以解析。本类不做通配匹配。
+- type 与 subtype 之间必须是单个 `/`，斜杠两侧不能有空白。
+- subtype 之后可以结束，也可以先写可选空白再写 `;`。`;` 之后的参数不校验，直接忽略。
+- 空白按 `Character.isWhitespace` 判断，与 `StringUtil.isBlank` 相同。不间断空格 U+00A0 不是空白。
+- 不 trim。整个 header 以空白开头或结尾时返回 `""`。type 或 subtype 内部的空白不删除，直接判为非法。
+- null、空串、只含空白、缺少斜杠、空 type/subtype、非法字符、斜杠两侧有空白、只有参数时返回 `""`，不抛异常，也不返回残缺结果。
+- 字母大小写不敏感，返回值一律小写。
+
+```java
+MediaTypeUtil.parse("application/json; charset=UTF-8"); // "application/json"
+MediaTypeUtil.parse("Application/JSON");                // "application/json"
+MediaTypeUtil.parse("application/vnd.api+json");        // "application/vnd.api+json"
+MediaTypeUtil.parse("*/*");                             // "*/*"
+MediaTypeUtil.parse("application/*");                   // "application/*"
+MediaTypeUtil.parse(null);                              // ""
+MediaTypeUtil.parse("");                                // ""
+MediaTypeUtil.parse(" ");                               // ""
+MediaTypeUtil.parse(" application/json");               // ""
+MediaTypeUtil.parse("application/json ");               // ""
+MediaTypeUtil.parse("application /json");               // ""
+MediaTypeUtil.parse("application/ json");               // ""
+MediaTypeUtil.parse("application/json/extra");          // ""
+MediaTypeUtil.parse("; charset=utf-8");                 // ""
+```
+
+#### `boolean matches(String header, String expected)`
+
+两侧都调用 `parse`。任一侧结果是空串时返回 false。解析后的 type/subtype 完全相等才返回 true。不做通配符匹配，`text/*` 不等于 `text/plain`。不改变 `parse`。
+
+```java
+MediaTypeUtil.matches("Application/JSON; charset=UTF-8", "application/json"); // true
+MediaTypeUtil.matches("text/*", "TEXT/*");                                    // true
+MediaTypeUtil.matches("text/*", "text/plain");                                // false
+MediaTypeUtil.matches("application/*", "application/json");                   // false
+MediaTypeUtil.matches(null, "text/plain");                                    // false
+MediaTypeUtil.matches("text/plain", "text/plain ");                           // false
+```
+
+### StringUtil 新增
+
+已有的 `padStart` 没有变化。
+
+#### `String padEnd(String text, int minLength, char padChar)`
+
+在 text 右侧补 `padChar`，直到长度达到 `minLength`。规则与 `padStart` 对称。
+
+- `text` 为 null 时返回 null，不抛异常。`minLength` 为负数时也是这样。
+- `text` 不是 null 且 `minLength < 0` 时抛出 `IllegalArgumentException`。
+- `text.length() >= minLength` 时返回原来的字符串。不 trim，也不修改 `padStart`。
+
+```java
+StringUtil.padEnd(null, 4, '0');   // null
+StringUtil.padEnd(null, -1, '0');  // null
+StringUtil.padEnd("abc", 5, '0');  // "abc00"
+StringUtil.padEnd("abc", 3, '0');  // "abc"
+StringUtil.padEnd("abc", 2, '0');  // "abc"
+StringUtil.padEnd("", 2, 'x');     // "xx"
+StringUtil.padEnd(" a", 4, '0');   // " a00"
+StringUtil.padEnd("abc", -1, '0'); // 抛出 IllegalArgumentException
+StringUtil.padStart("abc", 5, '0'); // "00abc"
+```
+
+### ArrayUtil 新增
+
+已有的 `startsWith(int[], int[])` 和 `endsWith(Object[], Object[])` 没有改行为。
+
+#### `boolean startsWith(Object[] data, Object[] prefix)`
+
+判断对象数组是否以前缀开头。补上 `startsWith(int[], int[])` 和 `endsWith(Object[], Object[])` 之间的缺口。
+
+- `data` 或 `prefix` 为 null 时返回 false。
+- `prefix` 为空数组且 `data` 不是 null 时返回 true，包括 `data` 也是空数组。
+- 前缀比原数组长时返回 false。不修改入参。
+- 元素比较与 `endsWith(Object[], Object[])`、`indexOf(Object[], Object)` 相同：两端都为 null 算匹配，否则用 `equals`。元素本身是数组时只按引用相等，不做深比较。
+- `startsWith(null, null)` 会同时匹配 `int[]` 和 `Object[]`。调用处要把 null 转成 `(int[])` 或 `(Object[])`。
+
+```java
+ArrayUtil.startsWith(new Object[] {null, "b", "a"}, new Object[] {null, "b"}); // true
+ArrayUtil.startsWith(new Object[] {"a"}, new Object[0]);                       // true
+ArrayUtil.startsWith(new Object[0], new Object[0]);                            // true
+ArrayUtil.startsWith((Object[]) null, (Object[]) null);                        // false
+ArrayUtil.startsWith((int[]) null, (int[]) null);                              // false
+ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2});                   // true
+ArrayUtil.startsWith(new String[] {"A", "b"}, new Object[] {"a"});             // false
+```
+
+### BytesUtil 新增
+
+已有的 `contains(byte[], byte)` 和 `indexOf(byte[], byte[])` 没有变化。
+
+#### `boolean contains(byte[] data, byte[] pattern)`
+
+判断 byte 数组是否包含一段字节。
+
+- `data` 或 `pattern` 为 null 时返回 false。
+- `pattern` 为空数组且 `data` 不是 null 时返回 true，包括 `data` 也是空数组。
+- 其余情况等价于 `indexOf(data, pattern) >= 0`。`(byte) 0xff` 与 `(byte) -1` 相同。不修改入参。
+
+```java
+byte[] data = new byte[] {1, 2, 3, 2, 3};
+BytesUtil.contains(data, new byte[] {2, 3});                 // true
+BytesUtil.contains(data, new byte[] {3, 4});                 // false
+BytesUtil.contains(new byte[] {1}, new byte[0]);             // true
+BytesUtil.contains((byte[]) null, new byte[] {1});           // false
+BytesUtil.contains(new byte[] {(byte) 0xff}, new byte[] {(byte) -1}); // true
+BytesUtil.contains(data, (byte) 2);                          // true
+```
+
+### CollectionUtil 新增
+
+已有的 `indexOf(List, Object)` 没有变化。
+
+#### `int lastIndexOf(List<?> data, Object value)`
+
+返回 value 在列表中最后一次出现的下标。规则与 `indexOf(List, Object)` 对称，从末尾往前找。
+
+- `data` 为 null 或未找到时返回 -1，不抛异常。
+- `value` 允许为 null。列表里的 null 元素与 `value == null` 算匹配。
+- 其他元素用 `value.equals(item)`。不修改列表，也不修改 `indexOf`。
+
+```java
+List<String> data = Arrays.asList("a", null, "b", "a", null);
+CollectionUtil.lastIndexOf(data, "a");  // 3
+CollectionUtil.lastIndexOf(data, null); // 4
+CollectionUtil.indexOf(data, "a");      // 0
+CollectionUtil.lastIndexOf(null, "a");  // -1
+CollectionUtil.lastIndexOf(data, "c");  // -1
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcWeek`、`endOfUtcDay` 和 `endOfUtcHour` 没有变化。
+
+#### `long endOfUtcWeek(long millis)`
+
+返回 millis 所在 ISO 周的周日 23:59:59.999 UTC。一周从周一开始。结果等于 `startOfUtcWeek(millis) + 604799999`。不使用设备时区。
+
+- `startOfUtcWeek` 溢出，或终点无法用 long 表示时，抛出 `ArithmeticException`。溢出检测与 `endOfUtcDay`、`endOfUtcHour` 相同。
+- 1970-01-01 属于从 1969-12-29 开始的那一周，该周终点是 1970-01-04 23:59:59.999 UTC，也就是 `345599999`。
+
+```java
+TimeUtil.endOfUtcWeek(0L);             // 345599999
+TimeUtil.endOfUtcWeek(-1L);            // 345599999
+TimeUtil.endOfUtcWeek(-259200000L);    // 345599999
+TimeUtil.endOfUtcWeek(-259200001L);    // -259200001
+TimeUtil.endOfUtcWeek(345600000L);     // 950399999，1970-01-05 那一周的周日终点
+TimeUtil.endOfUtcWeek(Long.MAX_VALUE); // 抛出 ArithmeticException
+TimeUtil.endOfUtcWeek(Long.MIN_VALUE); // 抛出 ArithmeticException
+TimeUtil.startOfUtcWeek(0L);           // -259200000，原方法不变
+```
+
+### EmailUtil 新增
+
+已有的 `isValid` 和 `domain` 没有变化。
+
+#### `String local(String email)`
+
+仅当 `isValid` 为 true 时，返回 `@` 之前的原文，保留大小写。否则返回 `""`。不抛异常，也不 trim。不修改 `isValid` 和 `domain`。
+
+```java
+EmailUtil.local("User+tag@Example.COM"); // "User+tag"
+EmailUtil.local("A@B.C");                // "A"
+EmailUtil.domain("User+tag@Example.COM"); // "Example.COM"
+EmailUtil.local(null);                   // ""
+EmailUtil.local(" a@b.c");               // ""
+EmailUtil.local("not-an-email");         // ""
+EmailUtil.local("a@localhost");          // ""
+```
+
+### ObjectUtil 新增
+
+已有的 `countNonNull` 和 `firstNonNull` 没有变化。
+
+#### `boolean allNonNull(Object... values)`
+
+全部元素都不是 null 时返回 true。任一元素为 null 时返回 false。
+
+- `values` 本身为 null，或没有参数时返回 true。空集合上每个元素都不是 null。
+- `allNonNull(null)` 里的 null 是数组本身，返回 true。要表示单个 null 元素，写成 `allNonNull((Object) null)`，返回 false。
+
+```java
+ObjectUtil.allNonNull("a", "b");        // true
+ObjectUtil.allNonNull();                // true
+ObjectUtil.allNonNull((Object[]) null); // true
+ObjectUtil.allNonNull((Object) null);   // false
+ObjectUtil.allNonNull("a", null);       // false
+ObjectUtil.allNonNull("");              // true
+```
+
+### HexUtil 新增
+
+已有的 `encode`、`decode` 和 `isHex` 没有变化。`decode` 仍然同时接受大小写。
+
+#### `String encodeUpper(byte[] data)`
+
+把字节数组编成大写十六进制。规则与 `encode` 相同，但字母是 `A-F`。每个字节两个字符，不带 `0x` 前缀。
+
+- `data` 为 null 或长度为 0 时返回空串。
+
+```java
+HexUtil.encodeUpper(null);                              // ""
+HexUtil.encodeUpper(new byte[0]);                       // ""
+HexUtil.encodeUpper(new byte[] {0x0f, (byte) 0xff});    // "0FFF"
+HexUtil.encode(new byte[] {0x0f, (byte) 0xff});         // "0fff"
+HexUtil.decode("0FFF");                                 // {0x0f, (byte) 0xff}
+```
 
 ## 1.0.11 新增
 

@@ -251,6 +251,31 @@ public class CollectionUtil {
     }
 
     /**
+     * 返回 value 在列表中最后一次出现的下标。
+     * 规则与 {@link #indexOf(java.util.List, Object)} 对称，从末尾往前找。
+     * data 为 null 或没有匹配时返回 -1，不抛异常。
+     * value 允许为 null；列表中的 null 元素与 value 为 null 时算匹配。
+     * 其他元素用 {@code value.equals(item)} 比较，与 {@link #indexOf(java.util.List, Object)} 相同。不修改列表。
+     * 不修改 {@link #indexOf(java.util.List, Object)}。
+     *
+     * @param data  列表，允许为 null
+     * @param value 要查找的元素，允许为 null
+     * @return 最后一次匹配的下标；未找到时返回 -1
+     */
+    public static int lastIndexOf(List<?> data, Object value) {
+        if (data == null) {
+            return -1;
+        }
+        for (int i = data.size() - 1; i >= 0; i--) {
+            Object item = data.get(i);
+            if (value == null ? item == null : value.equals(item)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
      * 判断集合是否包含指定元素。
      * data 为 null 时返回 false，不抛异常。value 允许为 null。
      * 其余情况调用 {@code data.contains(value)}，不吞掉集合自己抛出的异常。

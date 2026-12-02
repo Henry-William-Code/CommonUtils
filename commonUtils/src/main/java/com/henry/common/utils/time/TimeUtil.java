@@ -435,6 +435,28 @@ public class TimeUtil {
     }
 
     /**
+     * 返回 millis 所在 ISO-8601 周的最后一毫秒，也就是该周周日 23:59:59.999 UTC。
+     * 一周从周一开始。结果等于 {@link #startOfUtcWeek(long)} 再加 604799999 毫秒。
+     * 不使用设备时区。
+     * {@link #startOfUtcWeek(long)} 无法表示周起点时抛出 {@link ArithmeticException}；
+     * 周终点无法用 long 表示时同样抛出 {@link ArithmeticException}。
+     * 溢出检测与 {@link #endOfUtcDay(long)}、{@link #endOfUtcHour(long)} 相同。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 周周日 23:59:59.999 的毫秒值
+     */
+    public static long endOfUtcWeek(long millis) {
+        long start = startOfUtcWeek(millis);
+        long delta = 604799999L;
+        long end = start + delta;
+        if (((start ^ end) & (delta ^ end)) < 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return end;
+    }
+
+    /**
      * 返回 millis 所在 UTC 日的最后一毫秒。
      * 日界与 {@link #startOfUtcDay(long)} 相同。结果等于该日起点再加 86399999 毫秒。
      * {@link Long#MIN_VALUE} 的日起点无法表示，{@link Long#MAX_VALUE} 所在日的终点大于 long 最大值，这两种情况都抛出 {@link ArithmeticException}。

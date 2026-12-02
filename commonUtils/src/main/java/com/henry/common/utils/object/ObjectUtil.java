@@ -111,4 +111,27 @@ public class ObjectUtil {
         }
         return count;
     }
+
+    /**
+     * 判断参数是否全部不是 null。
+     * 任一元素为 null 时返回 false。全部元素都不是 null 时返回 true。
+     * values 本身为 null，或没有参数（空数组）时返回 true。这是空集合上的全称命题。
+     * 调用 {@code allNonNull(null)} 时，这个 null 会作为数组本身传入，因此返回 true。
+     * 若要传入一个值为 null 的元素，需要写成 {@code allNonNull((Object) null)}，此时返回 false。
+     * 不调用元素的方法。不修改 {@link #countNonNull(Object[])} 和 {@link #firstNonNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 没有 null 元素时返回 true
+     */
+    public static boolean allNonNull(Object... values) {
+        if (values == null || values.length == 0) {
+            return true;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == null) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
