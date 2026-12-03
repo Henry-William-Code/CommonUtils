@@ -454,6 +454,102 @@ public class TimeUtilTest {
         TimeUtil.endOfUtcWeek(Long.MIN_VALUE);
     }
 
+    @Test
+    public void startOfUtcMonth_usesProlepticGregorianMonthStart() {
+        assertEquals(0L, TimeUtil.startOfUtcMonth(0L));
+        assertEquals(0L, TimeUtil.startOfUtcMonth(1252800000L));
+        assertEquals(0L, TimeUtil.startOfUtcMonth(2678399999L));
+        assertEquals(2678400000L, TimeUtil.startOfUtcMonth(2678400000L));
+        assertEquals(2678400000L, TimeUtil.startOfUtcMonth(5097599999L));
+        assertEquals(5097600000L, TimeUtil.startOfUtcMonth(5097600000L));
+        assertEquals(65750400000L, TimeUtil.startOfUtcMonth(65750400000L));
+        assertEquals(65750400000L, TimeUtil.startOfUtcMonth(68169600000L));
+        assertEquals(-2678400000L, TimeUtil.startOfUtcMonth(-1L));
+        assertEquals(-2678400000L, TimeUtil.startOfUtcMonth(-86400000L));
+        assertEquals(-2678400000L, TimeUtil.startOfUtcMonth(-2678400000L));
+        assertEquals(-2206310400000L, TimeUtil.startOfUtcMonth(-2203977600000L));
+        assertEquals(-2203891200000L, TimeUtil.startOfUtcMonth(-2203891200000L));
+        assertEquals(949363200000L, TimeUtil.startOfUtcMonth(951782400000L));
+        assertEquals(951868800000L, TimeUtil.startOfUtcMonth(951868800000L));
+        assertEquals(1706745600000L, TimeUtil.startOfUtcMonth(1709164800000L));
+        assertEquals(1711929600000L, TimeUtil.startOfUtcMonth(1713139200000L));
+        assertEquals(1701388800000L, TimeUtil.startOfUtcMonth(1703980800000L));
+        assertEquals(1704067200000L, TimeUtil.startOfUtcMonth(1704067200000L));
+        assertEquals(-12212553600000L, TimeUtil.startOfUtcMonth(-12212553600000L));
+        assertEquals(-11673417600000L, TimeUtil.startOfUtcMonth(-11670998400000L));
+        assertEquals(-62135596800000L, TimeUtil.startOfUtcMonth(-62135596800000L));
+        assertEquals(-9223372035532800000L, TimeUtil.startOfUtcMonth(-9223372035532800000L));
+        assertEquals(-9223372035532800000L, TimeUtil.startOfUtcMonth(-9223372033027200000L));
+        assertEquals(9223372032768000000L, TimeUtil.startOfUtcMonth(9223372035360000000L));
+        assertEquals(9223372035446400000L, TimeUtil.startOfUtcMonth(9223372036828800000L));
+        assertEquals(9223372035446400000L, TimeUtil.startOfUtcMonth(Long.MAX_VALUE));
+        assertEquals(-259200000L, TimeUtil.startOfUtcWeek(0L));
+        assertEquals(0L, TimeUtil.startOfUtcDay(0L));
+    }
+
+    @Test
+    public void endOfUtcMonth_isLastMillisecondAndKeepsExistingEnds() {
+        assertEquals(2678399999L, TimeUtil.endOfUtcMonth(0L));
+        assertEquals(2678399999L, TimeUtil.endOfUtcMonth(1252800000L));
+        assertEquals(2678399999L, TimeUtil.endOfUtcMonth(2678399999L));
+        assertEquals(5097599999L, TimeUtil.endOfUtcMonth(2678400000L));
+        assertEquals(5097599999L, TimeUtil.endOfUtcMonth(5011200000L));
+        assertEquals(68255999999L, TimeUtil.endOfUtcMonth(65750400000L));
+        assertEquals(68255999999L, TimeUtil.endOfUtcMonth(68169600000L));
+        assertEquals(-1L, TimeUtil.endOfUtcMonth(-1L));
+        assertEquals(-1L, TimeUtil.endOfUtcMonth(-86400000L));
+        assertEquals(-1L, TimeUtil.endOfUtcMonth(-2678400000L));
+        assertEquals(-2203891200001L, TimeUtil.endOfUtcMonth(-2206310400000L));
+        assertEquals(-2203891200001L, TimeUtil.endOfUtcMonth(-2203977600000L));
+        assertEquals(951868799999L, TimeUtil.endOfUtcMonth(949363200000L));
+        assertEquals(951868799999L, TimeUtil.endOfUtcMonth(951782400000L));
+        assertEquals(1709251199999L, TimeUtil.endOfUtcMonth(1709164800000L));
+        assertEquals(1714521599999L, TimeUtil.endOfUtcMonth(1713139200000L));
+        assertEquals(1704067199999L, TimeUtil.endOfUtcMonth(1703980800000L));
+        assertEquals(-12209875200001L, TimeUtil.endOfUtcMonth(-12212553600000L));
+        assertEquals(-11670912000001L, TimeUtil.endOfUtcMonth(-11670998400000L));
+        assertEquals(-62132918400001L, TimeUtil.endOfUtcMonth(-62135596800000L));
+        assertEquals(-9223372032940800001L, TimeUtil.endOfUtcMonth(-9223372035532800000L));
+        assertEquals(-9223372032940800001L, TimeUtil.endOfUtcMonth(-9223372033027200000L));
+        assertEquals(9223372035446399999L, TimeUtil.endOfUtcMonth(9223372032768000000L));
+        assertEquals(9223372035446399999L, TimeUtil.endOfUtcMonth(9223372035360000000L));
+        assertEquals(TimeUtil.startOfUtcMonth(0L) + 31L * 86400000L - 1L, TimeUtil.endOfUtcMonth(0L));
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(0L));
+        assertEquals(86399999L, TimeUtil.endOfUtcDay(0L));
+        assertEquals(3599999L, TimeUtil.endOfUtcHour(0L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void startOfUtcMonth_rejectsMinValueBecauseMonthStartDoesNotFit() {
+        TimeUtil.startOfUtcMonth(Long.MIN_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void startOfUtcMonth_rejectsMonthWhoseStartDoesNotFit() {
+        TimeUtil.startOfUtcMonth(-9223372035619200000L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMonth_rejectsMaxValueBecauseEndDoesNotFit() {
+        TimeUtil.endOfUtcMonth(Long.MAX_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMonth_rejectsMonthWhoseNextStartDoesNotFit() {
+        TimeUtil.endOfUtcMonth(9223372035446400000L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMonth_rejectsWhenMonthStartDoesNotFitEvenIfEndWould() {
+        assertTrue(-9223372035532800001L > Long.MIN_VALUE);
+        TimeUtil.endOfUtcMonth(-9223372035619200000L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcMonth_rejectsMinValueBecauseStartDoesNotFit() {
+        TimeUtil.endOfUtcMonth(Long.MIN_VALUE);
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

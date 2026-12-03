@@ -200,4 +200,30 @@ public class MathematicsUtil {
         }
         return (int) result;
     }
+
+    /**
+     * 返回大于等于 value 的最小 2 的幂。
+     * value 本身已经是 2 的幂时返回 value，因此 {@code nextPowerOfTwo(1L)} 为 1，{@code nextPowerOfTwo(8L)} 为 8。
+     * value 小于或等于 0 时抛出 {@link IllegalArgumentException}，不把 0 提升成 1。
+     * {@link Long#MIN_VALUE} 同样抛出 {@link IllegalArgumentException}。
+     * 结果必须是正的 long。大于 {@code 2^62} 且不是 {@code 2^62} 本身时，下一个 2 的幂是 {@code 2^63}，无法用正 long 表示，
+     * 抛出 {@link IllegalArgumentException}。{@code 2^62} 本身返回原值。
+     * 不修改 {@link #isPowerOfTwo(long)}、{@link #clamp(int, int, int)}、{@link #gcd(int, int)} 和 {@link #lcm(int, int)}。
+     *
+     * @param value 正整数
+     * @return 大于等于 value 的最小 2 的幂
+     */
+    public static long nextPowerOfTwo(long value) {
+        if (value <= 0L) {
+            throw new IllegalArgumentException("value must be positive");
+        }
+        if ((value & (value - 1L)) == 0L) {
+            return value;
+        }
+        int shift = 64 - Long.numberOfLeadingZeros(value);
+        if (shift >= 63) {
+            throw new IllegalArgumentException("next power of two overflows");
+        }
+        return 1L << shift;
+    }
 }

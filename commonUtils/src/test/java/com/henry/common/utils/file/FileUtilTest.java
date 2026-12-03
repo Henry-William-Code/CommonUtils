@@ -241,6 +241,37 @@ public class FileUtilTest {
         assertTrue(FileUtil.hasExtension("dir/a.TXT"));
     }
 
+    @Test
+    public void stripTrailingSeparators_dropsOnlyTheTrailingRunAndKeepsRoot() {
+        assertEquals("", FileUtil.stripTrailingSeparators(null));
+        assertEquals("", FileUtil.stripTrailingSeparators(""));
+        assertEquals("", FileUtil.stripTrailingSeparators(" \t"));
+        assertEquals("foo/bar", FileUtil.stripTrailingSeparators("foo/bar/"));
+        assertEquals("foo/bar", FileUtil.stripTrailingSeparators("foo/bar\\"));
+        assertEquals("foo/bar", FileUtil.stripTrailingSeparators("foo/bar//"));
+        assertEquals("foo/bar", FileUtil.stripTrailingSeparators("foo/bar/\\/"));
+        assertEquals("foo\\bar", FileUtil.stripTrailingSeparators("foo\\bar/"));
+        assertEquals("foo/bar", FileUtil.stripTrailingSeparators("foo/bar"));
+        assertEquals("/foo", FileUtil.stripTrailingSeparators("/foo/"));
+        assertEquals("/", FileUtil.stripTrailingSeparators("/"));
+        assertEquals("/", FileUtil.stripTrailingSeparators("///"));
+        assertEquals("/", FileUtil.stripTrailingSeparators("/\\/"));
+        assertEquals("\\", FileUtil.stripTrailingSeparators("\\"));
+        assertEquals("\\", FileUtil.stripTrailingSeparators("\\\\"));
+        assertEquals("\\", FileUtil.stripTrailingSeparators("\\/\\"));
+        assertEquals("foo/ ", FileUtil.stripTrailingSeparators("foo/ "));
+        assertEquals(" foo", FileUtil.stripTrailingSeparators(" foo/"));
+        assertEquals(" foo/ ", FileUtil.stripTrailingSeparators(" foo/ "));
+        String unchanged = "foo/bar";
+        assertTrue(FileUtil.stripTrailingSeparators(unchanged) == unchanged);
+        assertEquals("bar", FileUtil.join("/", "bar"));
+        assertEquals("foo", FileUtil.getParent("foo/bar/"));
+        assertTrue(FileUtil.isAbsolute("/"));
+        assertFalse(FileUtil.isAbsolute("foo/bar/"));
+        assertEquals("", FileUtil.getName("foo/bar/"));
+        assertEquals("bar", FileUtil.getName("foo/bar"));
+    }
+
     private static File newTempDir() {
         File dir = new File(System.getProperty("java.io.tmpdir"), "fileutil-" + System.nanoTime());
         assertTrue(dir.mkdir());

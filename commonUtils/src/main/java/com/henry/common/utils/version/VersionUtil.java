@@ -56,6 +56,21 @@ public class VersionUtil {
         }
     }
 
+    /**
+     * 判断 version 是否不低于 minimum。
+     * 等价于 {@code compare(version, minimum) >= 0}。相等时返回 true，缺少的段仍按 0 处理。
+     * 参数顺序是待判断的版本在前，下界在后。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时，抛出 {@link IllegalArgumentException}，规则与 {@link #compare(String, String)} 相同。
+     * 不 trim。不修改 {@link #compare(String, String)} 和 {@link #isValid(String)}：非法文本调用 {@code compare} 仍然抛异常，调用 {@code isValid} 仍然返回 false。
+     *
+     * @param version 待判断的版本，不能为 null
+     * @param minimum 下界版本，不能为 null
+     * @return version 大于或等于 minimum 时返回 true
+     */
+    public static boolean isAtLeast(String version, String minimum) {
+        return compare(version, minimum) >= 0;
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

@@ -108,4 +108,35 @@ public class RegexUtil {
         }
         return Pattern.compile(regex).split(text, -1);
     }
+
+    /**
+     * 统计非重叠匹配的次数。
+     * text 或 regex 为 null 时返回 0，不编译正则。这与 {@link #matches(String, String)} 把 null 当成不匹配一致。
+     * 计数使用 {@link Matcher#find()}：从左到右，下一次搜索从上一处匹配的结尾开始，不统计重叠匹配。
+     * 因此 {@code "aaa"} 对 {@code "aa"} 计数为 1，对 {@code "a"} 计数为 3。
+     * 零长度匹配也计数。{@link Matcher} 遇到零长度匹配后会向前推进一位，不会死循环。
+     * 空正则是合法模式：长度为 n 的文本计数为 n + 1，空串配空正则计数为 1。
+     * {@code "aa"} 对 {@code "a*"} 计数为 2，因为贪婪匹配先吃掉两个 a，末尾还有一处空匹配。
+     * 正则语法错误时抛出 {@link PatternSyntaxException}。
+     * 匹配次数超过 {@link Integer#MAX_VALUE} 时抛出 {@link ArithmeticException}。普通文本的非空匹配不会到这个上限。
+     * 不修改 {@link #findFirst(String, String)}、{@link #matches(String, String)} 和 {@link #split(String, String)}。
+     *
+     * @param text  待查找文本，允许为 null
+     * @param regex 正则，允许为 null
+     * @return 非重叠匹配次数；任一参数为 null 时返回 0
+     */
+    public static int countMatches(String text, String regex) {
+        if (text == null || regex == null) {
+            return 0;
+        }
+        Matcher matcher = Pattern.compile(regex).matcher(text);
+        int count = 0;
+        while (matcher.find()) {
+            if (count == Integer.MAX_VALUE) {
+                throw new ArithmeticException("match count overflow");
+            }
+            count++;
+        }
+        return count;
+    }
 }

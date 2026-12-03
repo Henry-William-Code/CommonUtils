@@ -82,4 +82,42 @@ public class VersionUtilTest {
             assertFalse(VersionUtil.isValid("1."));
         }
     }
+
+    @Test
+    public void isAtLeast_usesCompareAndRejectsTheSameInvalidText() {
+        assertTrue(VersionUtil.isAtLeast("1.0.10", "1.0.2"));
+        assertTrue(VersionUtil.isAtLeast("1.0", "1.0.0"));
+        assertTrue(VersionUtil.isAtLeast("1.0.0", "1.0"));
+        assertTrue(VersionUtil.isAtLeast("01", "1"));
+        assertTrue(VersionUtil.isAtLeast("1.2.0", "1.2"));
+        assertFalse(VersionUtil.isAtLeast("1.0", "1.0.1"));
+        assertFalse(VersionUtil.isAtLeast("1.0.2", "1.0.10"));
+        assertFalse(VersionUtil.isAtLeast("1.2", "1.10"));
+        assertTrue(VersionUtil.compare("1.0.10", "1.0.2") > 0);
+        assertEquals(0, VersionUtil.compare("1.0", "1.0.0"));
+        assertTrue(VersionUtil.isValid("1.0.10"));
+        assertFalse(VersionUtil.isValid(" 1"));
+        assertFalse(VersionUtil.isValid(null));
+        assertIllegal(" 1", "1");
+        assertIllegal("1", "1 ");
+        assertIllegal(null, "1");
+        assertIllegal("1", null);
+        assertIllegal(null, null);
+        assertIllegal("", "1");
+        assertIllegal("1.", "1");
+        assertIllegal("1", "1.a");
+        assertIllegal("1.0.0-beta", "1");
+        assertIllegal("9223372036854775808", "1");
+        assertIllegal("+1", "1");
+    }
+
+    private static void assertIllegal(String version, String minimum) {
+        try {
+            VersionUtil.isAtLeast(version, minimum);
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(version == null || minimum == null
+                    || !VersionUtil.isValid(version) || !VersionUtil.isValid(minimum));
+        }
+    }
 }

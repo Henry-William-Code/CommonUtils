@@ -213,4 +213,49 @@ public class IpUtilTest {
         assertTrue(IpUtil.isPrivate("192.168.0.1"));
         assertTrue(IpUtil.isMulticast("224.0.0.1"));
     }
+
+    @Test
+    public void isDocumentation_acceptsOnlyRfc5737Ranges() {
+        assertTrue(IpUtil.isDocumentation("192.0.2.0"));
+        assertTrue(IpUtil.isDocumentation("192.0.2.1"));
+        assertTrue(IpUtil.isDocumentation("192.0.2.255"));
+        assertTrue(IpUtil.isDocumentation("198.51.100.0"));
+        assertTrue(IpUtil.isDocumentation("198.51.100.10"));
+        assertTrue(IpUtil.isDocumentation("198.51.100.255"));
+        assertTrue(IpUtil.isDocumentation("203.0.113.0"));
+        assertTrue(IpUtil.isDocumentation("203.0.113.255"));
+        assertFalse(IpUtil.isDocumentation("192.0.1.255"));
+        assertFalse(IpUtil.isDocumentation("192.0.3.1"));
+        assertFalse(IpUtil.isDocumentation("192.1.2.1"));
+        assertFalse(IpUtil.isDocumentation("198.51.99.255"));
+        assertFalse(IpUtil.isDocumentation("198.51.101.0"));
+        assertFalse(IpUtil.isDocumentation("198.50.100.1"));
+        assertFalse(IpUtil.isDocumentation("203.0.112.255"));
+        assertFalse(IpUtil.isDocumentation("203.0.114.1"));
+        assertFalse(IpUtil.isDocumentation("203.1.113.1"));
+        assertFalse(IpUtil.isDocumentation("192.168.0.1"));
+        assertFalse(IpUtil.isDocumentation("10.0.0.1"));
+        assertFalse(IpUtil.isDocumentation("172.16.0.1"));
+        assertFalse(IpUtil.isDocumentation("127.0.0.1"));
+        assertFalse(IpUtil.isDocumentation("169.254.0.1"));
+        assertFalse(IpUtil.isDocumentation("224.0.0.1"));
+        assertFalse(IpUtil.isDocumentation("255.255.255.255"));
+        assertFalse(IpUtil.isDocumentation(null));
+        assertFalse(IpUtil.isDocumentation(""));
+        assertFalse(IpUtil.isDocumentation(" \t"));
+        assertFalse(IpUtil.isDocumentation(" 192.0.2.1"));
+        assertFalse(IpUtil.isDocumentation("192.0.2.1 "));
+        assertFalse(IpUtil.isDocumentation("192.00.2.1"));
+        assertFalse(IpUtil.isDocumentation("192.0.2.01"));
+        assertFalse(IpUtil.isDocumentation("192.0.2.1/24"));
+        assertFalse(IpUtil.isDocumentation("::ffff:192.0.2.1"));
+        assertFalse(IpUtil.isPrivate("192.0.2.1"));
+        assertFalse(IpUtil.isLoopback("192.0.2.1"));
+        assertFalse(IpUtil.isLinkLocal("192.0.2.1"));
+        assertFalse(IpUtil.isMulticast("192.0.2.1"));
+        assertFalse(IpUtil.isBroadcast("192.0.2.1"));
+        assertTrue(IpUtil.isIpv4("192.0.2.1"));
+        assertTrue(IpUtil.isPrivate("192.168.0.1"));
+        assertEquals(0xC0000201L, IpUtil.toLong("192.0.2.1"));
+    }
 }

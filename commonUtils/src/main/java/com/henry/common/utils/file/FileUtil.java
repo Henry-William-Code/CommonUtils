@@ -340,6 +340,35 @@ public class FileUtil {
         return left + "/" + right;
     }
 
+    /**
+     * 去掉路径末尾连续的 {@code /} 和 {@code \}。不访问磁盘，也不解析 {@code .} 和 {@code ..}。
+     * null、空串或只含空白时返回空串。空白规则与 {@link #getExtension(String)} 相同，其余文本不 trim。
+     * 开头的分隔符保留，因此 {@code /foo/} 得到 {@code /foo}。
+     * 整个文本都是分隔符时保留第一个字符：{@code /} 和 {@code ///} 得到 {@code /}，{@code \\} 得到 {@code \}。
+     * 末尾不是分隔符时返回原字符串，包括末尾空格。中间的分隔符不改，{@code /} 和 {@code \} 可以混用。
+     * 不修改 {@link #getParent(String)}、{@link #join(String, String)} 和 {@link #isAbsolute(String)}。
+     * {@code join("/", "bar")} 仍然得到 {@code bar}。
+     *
+     * @param pathOrName 路径或文件名，允许为 null
+     * @return 去掉末尾分隔符后的路径；空白文本返回空串
+     */
+    public static String stripTrailingSeparators(String pathOrName) {
+        if (StringUtil.isBlank(pathOrName)) {
+            return "";
+        }
+        int end = pathOrName.length();
+        while (end > 0 && isSeparator(pathOrName.charAt(end - 1))) {
+            end--;
+        }
+        if (end == 0) {
+            return pathOrName.substring(0, 1);
+        }
+        if (end == pathOrName.length()) {
+            return pathOrName;
+        }
+        return pathOrName.substring(0, end);
+    }
+
     private static String stripSeparators(String path, boolean leading) {
         if (StringUtil.isBlank(path)) {
             return "";

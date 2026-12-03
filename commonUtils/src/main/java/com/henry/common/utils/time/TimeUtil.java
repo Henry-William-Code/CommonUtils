@@ -516,11 +516,94 @@ public class TimeUtil {
         return end;
     }
 
+    /**
+     * 返回 millis 所在 UTC 月的起始毫秒，也就是该月 1 日 00:00:00.000 UTC。
+     * 日历是 proleptic Gregorian：按 400 年置闰规则向两侧延伸，没有 1582 年的儒略历切换。
+     * 一天固定 86400000 毫秒，使用与 {@link #startOfUtcDay(long)} 相同的 floor 日界，不使用设备时区，不考虑闰秒，也不使用 {@code java.time}。
+     * 月起点的毫秒值无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 月 1 日 00:00:00.000 的毫秒值
+     */
+    public static long startOfUtcMonth(long millis) {
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        return utcDayMillis(unixDayFromCivil(date[0], (int) date[1], 1));
+    }
+
+    /**
+     * 返回 millis 所在 UTC 月的最后一毫秒。
+     * 月界与 {@link #startOfUtcMonth(long)} 相同：proleptic Gregorian，一天 86400000 毫秒，不使用设备时区，不考虑闰秒。
+     * 先求月起点。起点无法用 long 表示时抛出 {@link ArithmeticException}，即使该月终点本身落在 long 范围内也是这样。
+     * 这与 {@link #endOfUtcDay(long)}、{@link #endOfUtcWeek(long)} 先求起点再得到终点的做法一致。
+     * 终点是下月 1 日 00:00:00.000 UTC 的前一毫秒。下月起点或终点无法用 long 表示时同样抛出 {@link ArithmeticException}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 月最后一毫秒
+     */
+    public static long endOfUtcMonth(long millis) {
+        long start = startOfUtcMonth(millis);
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        long nextYear = date[1] == 12L ? date[0] + 1L : date[0];
+        int nextMonth = date[1] == 12L ? 1 : (int) date[1] + 1;
+        long nextStart = utcDayMillis(unixDayFromCivil(nextYear, nextMonth, 1));
+        if (nextStart == Long.MIN_VALUE) {
+            throw new ArithmeticException("long overflow");
+        }
+        long end = nextStart - 1L;
+        if (end < start) {
+            throw new ArithmeticException("long overflow");
+        }
+        return end;
+    }
+
     private static long utcDayIndex(long millis) {
         long day = millis / 86400000L;
         if (millis < 0 && millis % 86400000L != 0) {
             day--;
         }
         return day;
+    }
+
+    private static long utcDayMillis(long day) {
+        long start = day * 86400000L;
+        if (day != 0L && start / day != 86400000L) {
+            throw new ArithmeticException("long overflow");
+        }
+        return start;
+    }
+
+    /**
+     * Unix 日序号转公历年月日。返回值依次是年、月、日。月和日从 1 开始。
+     * 算法是 Howard Hinnant 的 civil_from_days，除法向 0 截断，与 Java long 除法一致。
+     */
+    private static long[] civilFromUnixDay(long unixDay) {
+        long shifted = unixDay + 719468L;
+        long era = shifted >= 0L ? shifted / 146097L : (shifted - 146096L) / 146097L;
+        long dayOfEra = shifted - era * 146097L;
+        long yearOfEra = (dayOfEra - dayOfEra / 1460L + dayOfEra / 36524L - dayOfEra / 146096L) / 365L;
+        long year = yearOfEra + era * 400L;
+        long dayOfYear = dayOfEra - (365L * yearOfEra + yearOfEra / 4L - yearOfEra / 100L);
+        long monthPart = (5L * dayOfYear + 2L) / 153L;
+        long day = dayOfYear - (153L * monthPart + 2L) / 5L + 1L;
+        long month = monthPart < 10L ? monthPart + 3L : monthPart - 9L;
+        if (month <= 2L) {
+            year++;
+        }
+        return new long[] {year, month, day};
+    }
+
+    /**
+     * 公历年月日转 Unix 日序号。month 和 day 从 1 开始。
+     */
+    private static long unixDayFromCivil(long year, int month, int day) {
+        long shiftedYear = year - (month <= 2 ? 1L : 0L);
+        long era = shiftedYear >= 0L ? shiftedYear / 400L : (shiftedYear - 399L) / 400L;
+        long yearOfEra = shiftedYear - era * 400L;
+        int monthIndex = month + (month > 2 ? -3 : 9);
+        long dayOfYear = (153L * monthIndex + 2L) / 5L + day - 1L;
+        long dayOfEra = yearOfEra * 365L + yearOfEra / 4L - yearOfEra / 100L + dayOfYear;
+        return era * 146097L + dayOfEra - 719468L;
     }
 }

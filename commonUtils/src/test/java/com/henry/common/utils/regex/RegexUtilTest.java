@@ -101,4 +101,30 @@ public class RegexUtilTest {
     public void split_rejectsIllegalPattern() {
         RegexUtil.split("abc", "[");
     }
+
+    @Test
+    public void countMatches_countsNonOverlappingMatchesIncludingEmptyOnes() {
+        assertEquals(0, RegexUtil.countMatches(null, "a"));
+        assertEquals(0, RegexUtil.countMatches("a", null));
+        assertEquals(0, RegexUtil.countMatches(null, null));
+        assertEquals(0, RegexUtil.countMatches(null, "["));
+        assertEquals(0, RegexUtil.countMatches("aaa", "b"));
+        assertEquals(3, RegexUtil.countMatches("aaa", "a"));
+        assertEquals(1, RegexUtil.countMatches("aaa", "aa"));
+        assertEquals(1, RegexUtil.countMatches("ababa", "aba"));
+        assertEquals(2, RegexUtil.countMatches("你你", "你"));
+        assertEquals(1, RegexUtil.countMatches("", ""));
+        assertEquals(3, RegexUtil.countMatches("ab", ""));
+        assertEquals(2, RegexUtil.countMatches("aa", "a*"));
+        assertEquals(2, RegexUtil.countMatches("b", "a*"));
+        assertEquals(0, RegexUtil.countMatches("", "a"));
+        assertEquals("", RegexUtil.findFirst("abc", ""));
+        assertTrue(RegexUtil.matches("abc", "a.c"));
+        assertArrayEquals(new String[] {"a", ""}, RegexUtil.split("a,", ","));
+    }
+
+    @Test(expected = PatternSyntaxException.class)
+    public void countMatches_rejectsIllegalPattern() {
+        RegexUtil.countMatches("abc", "[");
+    }
 }

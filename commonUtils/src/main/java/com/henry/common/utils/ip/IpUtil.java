@@ -109,6 +109,31 @@ public class IpUtil {
     }
 
     /**
+     * 判断文本是不是 RFC 5737 文档用 IPv4。
+     * 只认三段 {@code /24}：{@code 192.0.2.0/24}、{@code 198.51.100.0/24} 和 {@code 203.0.113.0/24}。
+     * 含每段的网络地址和广播地址，例如 {@code 192.0.2.0} 和 {@code 192.0.2.255}。
+     * 必须先通过 {@link #isIpv4(String)} 的规则：无前导零，不 trim，不接受 IPv6，非法文本返回 false，不抛异常。
+     * {@code 192.168.0.1}、{@code 10.0.0.1}、{@code 192.0.3.1} 和 {@code 203.0.114.1} 都返回 false。
+     * 不修改 {@link #isIpv4(String)}、{@link #isPrivate(String)}、{@link #isLoopback(String)}、{@link #isLinkLocal(String)}、{@link #isMulticast(String)} 和 {@link #isBroadcast(String)}。
+     *
+     * @param text 允许为 null
+     * @return RFC 5737 文档地址时返回 true
+     */
+    public static boolean isDocumentation(String text) {
+        int[] parts = parse(text);
+        if (parts == null) {
+            return false;
+        }
+        if (parts[0] == 192 && parts[1] == 0 && parts[2] == 2) {
+            return true;
+        }
+        if (parts[0] == 198 && parts[1] == 51 && parts[2] == 100) {
+            return true;
+        }
+        return parts[0] == 203 && parts[1] == 0 && parts[2] == 113;
+    }
+
+    /**
      * 把合法 IPv4 转成无符号 32 位整数，用 long 返回。
      * 结果范围是 0 到 4294967295。{@code 0.0.0.0} 为 0，{@code 255.255.255.255} 为 4294967295。
      * {@link #isIpv4(String)} 为 false 时抛出 {@link IllegalArgumentException}。

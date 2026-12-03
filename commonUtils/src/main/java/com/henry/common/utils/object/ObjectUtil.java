@@ -134,4 +134,31 @@ public class ObjectUtil {
         }
         return true;
     }
+
+    /**
+     * 判断参数中是否至少有一个不是 null。
+     * 任一元素不是 null 时返回 true。全部元素都是 null 时返回 false。
+     * values 本身为 null，或没有参数（空数组）时返回 false。这是空集合上的存在命题。
+     * 调用 {@code anyNonNull(null)} 时，这个 null 会作为数组本身传入，因此返回 false。
+     * 这和 {@link #allNonNull(Object[])} 不同：{@code allNonNull(null)} 返回 true。
+     * 若要传入一个值为 null 的元素，需要写成 {@code anyNonNull((Object) null)}，此时返回 false。
+     * 空串和数值 0 都不是 null，会返回 true。
+     * 与 {@link #countNonNull(Object[])} 的关系是：数组本身为 null 时两者都按 0 个非 null 元素处理，
+     * {@code anyNonNull} 为 true 当且仅当 {@code countNonNull} 大于 0。
+     * 不调用元素的方法。不修改 {@link #allNonNull(Object[])}、{@link #countNonNull(Object[])} 和 {@link #firstNonNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 至少有一个非 null 元素时返回 true
+     */
+    public static boolean anyNonNull(Object... values) {
+        if (values == null || values.length == 0) {
+            return false;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] != null) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

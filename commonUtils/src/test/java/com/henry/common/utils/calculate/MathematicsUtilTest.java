@@ -155,4 +155,57 @@ public class MathematicsUtilTest {
         assertFalse(MathematicsUtil.isPowerOfTwo(Long.MAX_VALUE));
         assertFalse(MathematicsUtil.isPowerOfTwo(Long.MIN_VALUE));
     }
+
+    @Test
+    public void nextPowerOfTwo_roundsUpAndKeepsExistingPowers() {
+        assertEquals(1L, MathematicsUtil.nextPowerOfTwo(1L));
+        assertEquals(2L, MathematicsUtil.nextPowerOfTwo(2L));
+        assertEquals(4L, MathematicsUtil.nextPowerOfTwo(3L));
+        assertEquals(8L, MathematicsUtil.nextPowerOfTwo(6L));
+        assertEquals(8L, MathematicsUtil.nextPowerOfTwo(8L));
+        assertEquals(16L, MathematicsUtil.nextPowerOfTwo(9L));
+        assertEquals(1L << 62, MathematicsUtil.nextPowerOfTwo(1L << 62));
+        assertEquals(1L << 62, MathematicsUtil.nextPowerOfTwo((1L << 62) - 1L));
+        for (int value = 1; value <= 1024; value++) {
+            long result = MathematicsUtil.nextPowerOfTwo(value);
+            assertTrue(result >= value);
+            assertTrue(MathematicsUtil.isPowerOfTwo(result));
+            if (MathematicsUtil.isPowerOfTwo(value)) {
+                assertEquals(value, result);
+            } else {
+                assertTrue(result / 2L < value);
+            }
+        }
+        assertTrue(MathematicsUtil.isPowerOfTwo(8L));
+        assertFalse(MathematicsUtil.isPowerOfTwo(3L));
+        assertFalse(MathematicsUtil.isPowerOfTwo(0L));
+        assertEquals(2, MathematicsUtil.gcd(4, 6));
+        assertEquals(5, MathematicsUtil.clamp(5, 0, 10));
+        assertEquals(12, MathematicsUtil.lcm(4, 6));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nextPowerOfTwo_rejectsNonPositive() {
+        MathematicsUtil.nextPowerOfTwo(0L);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nextPowerOfTwo_rejectsNegative() {
+        MathematicsUtil.nextPowerOfTwo(-1L);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nextPowerOfTwo_rejectsMinValue() {
+        MathematicsUtil.nextPowerOfTwo(Long.MIN_VALUE);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nextPowerOfTwo_rejectsValueAboveTwoToThe62() {
+        MathematicsUtil.nextPowerOfTwo((1L << 62) + 1L);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nextPowerOfTwo_rejectsMaxValue() {
+        MathematicsUtil.nextPowerOfTwo(Long.MAX_VALUE);
+    }
 }

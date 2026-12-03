@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -44,7 +44,7 @@ dependencies {
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil` 和本批已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -62,6 +62,15 @@ dependencies {
 - `EmailUtil.local`
 - `ObjectUtil.allNonNull`
 - `HexUtil.encodeUpper`
+- 新类 `BicUtil`：`isValid`、`normalize`
+- 新类 `GeoUtil`：`isValid`、`distanceMeters`
+- `ObjectUtil.anyNonNull`
+- `TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`
+- `FileUtil.stripTrailingSeparators`
+- `IpUtil.isDocumentation`
+- `RegexUtil.countMatches`
+- `VersionUtil.isAtLeast`
+- `MathematicsUtil.nextPowerOfTwo`
 
 ### 新类 IbanUtil
 
@@ -319,6 +328,291 @@ HexUtil.encodeUpper(new byte[0]);                       // ""
 HexUtil.encodeUpper(new byte[] {0x0f, (byte) 0xff});    // "0FFF"
 HexUtil.encode(new byte[] {0x0f, (byte) 0xff});         // "0fff"
 HexUtil.decode("0FFF");                                 // {0x0f, (byte) 0xff}
+```
+
+### 新类 BicUtil
+
+包名 `com.henry.common.utils.bic`。按 ISO 9362 的 8 位或 11 位字符布局校验 SWIFT BIC，并采用 SWIFT 对地点码的限制。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。不解析 IBAN，也不调用 `IbanUtil`。
+
+#### `boolean isValid(String text)`
+
+判断文本是不是结构合法的 SWIFT BIC。
+
+- 不 trim。开头或结尾是空格、制表符或其他 `Character.isWhitespace` 空白时返回 false。
+- 只忽略中间的空格 U+0020。制表符、换行、不间断空格 U+00A0 都不是分隔符。
+- 去掉中间空格后转成大写。长度必须是 8 或 11。
+- 前 4 位是机构码 `A-Z`，接着 2 位是国家码 `A-Z`，再 2 位是地点码。地点码是字母或数字，但第一位不能是 `0` 或 `1`。
+- 地点码第二位是 `0`（测试 BIC）或 `1`（未连接 SWIFT）仍然合法。
+- 11 位时末 3 位是分行码，字母或数字均可。`XXX` 不会被单独拒绝。8 位形式不会自动补成 `XXX`。
+- 国家码只检查是两个字母，不查 ISO 3166 代码表，也不访问 SWIFT 名册。
+- null、空串、只含空白、非法字符或结构不对时返回 false，不抛异常。大小写不敏感。
+
+```java
+BicUtil.isValid("DEUTDEFF");                 // true
+BicUtil.isValid("deut de ff");               // true
+BicUtil.isValid("DEUTDEFF500");              // true
+BicUtil.isValid("DEUTDEFFXXX");              // true
+BicUtil.isValid("CHASUS33");                 // true
+BicUtil.isValid("DEUTDEA0");                 // true，测试 BIC 仍算结构合法
+BicUtil.isValid("DEUTDEA1");                 // true，未连接 SWIFT 仍算结构合法
+BicUtil.isValid("DEUTDFFF");                 // true，不查 ISO 3166
+BicUtil.isValid("DEUTDE0F");                 // false，地点码以 0 开头
+BicUtil.isValid("DEUTDE1F");                 // false，地点码以 1 开头
+BicUtil.isValid("GB82WEST12345698765432");   // false，这不是 BIC
+BicUtil.isValid(null);                       // false
+BicUtil.isValid("");                         // false
+BicUtil.isValid(" DEUTDEFF");                // false
+BicUtil.isValid("DEUTDEFF ");                // false
+BicUtil.isValid("DEUT\tDEFF");               // false
+```
+
+#### `String normalize(String text)`
+
+仅当 `isValid` 为 true 时，返回去掉空格后的大写 BIC。8 位保持 8 位，不补 `XXX`。否则抛出 `IllegalArgumentException`，不返回残缺结果。不改变 `isValid`。
+
+```java
+BicUtil.normalize("deut de ff");       // "DEUTDEFF"
+BicUtil.normalize("deut de ff xxx");   // "DEUTDEFFXXX"
+BicUtil.normalize("DEUTDEFF");         // "DEUTDEFF"
+BicUtil.isValid("DEUTDE0F");           // false
+BicUtil.normalize("DEUTDE0F");         // 抛出 IllegalArgumentException
+BicUtil.normalize(null);               // 抛出 IllegalArgumentException
+```
+
+### 新类 GeoUtil
+
+包名 `com.henry.common.utils.geo`。判断纬度、经度是否在闭区间内，并用固定平均地球半径计算大圆距离。半径是 6371000 米，不是 WGS84 椭球半径 6378137。不加新依赖，不使用 Android API，也不使用 `java.time`。类不能实例化。`1.0.11` 没有这个类。
+
+#### `boolean isValid(double latitude, double longitude)`
+
+纬度必须在 -90 到 90，经度必须在 -180 到 180，端点都合法。
+
+- `NaN`、正无穷和负无穷都不合法。`-0.0` 与 `0.0` 都合法。
+- 不抛异常。
+
+```java
+GeoUtil.isValid(0.0, 0.0);             // true
+GeoUtil.isValid(90.0, 180.0);          // true
+GeoUtil.isValid(-90.0, -180.0);        // true
+GeoUtil.isValid(-0.0, -0.0);           // true
+GeoUtil.isValid(90.0000001, 0.0);      // false
+GeoUtil.isValid(0.0, 180.0000001);     // false
+GeoUtil.isValid(0.0, Double.NaN);      // false
+GeoUtil.isValid(Double.POSITIVE_INFINITY, 0.0); // false
+```
+
+#### `double distanceMeters(double latitude1, double longitude1, double latitude2, double longitude2)`
+
+返回两点的大圆距离，单位米。使用 haversine 公式和半径 6371000 米。结果是平均球面上的最短弧长，不是路面距离，也不考虑海拔。
+
+- 合法输入的结果在 0 到 π×6371000（约 20015086.796 米）之间，不会变成 `NaN` 或无穷。
+- 同一坐标返回精确的 `0.0`。纬度恰好同为 90，或恰好同为 -90 时，忽略经度并返回精确的 `0.0`。
+- 经度差先折进 [-180, 180]。经度 180 与 -180 在相同纬度上的距离是精确的 `0.0`。
+- 其他结果是 double，可能有舍入误差。赤道上 1 度大约是 111194.927 米。
+- 任一坐标不能通过 `isValid` 时抛出 `IllegalArgumentException`。不改变 `isValid`。
+
+```java
+GeoUtil.distanceMeters(0.0, 0.0, 0.0, 0.0);           // 0.0
+GeoUtil.distanceMeters(90.0, 0.0, 90.0, 180.0);       // 0.0，同一北极点
+GeoUtil.distanceMeters(0.0, 180.0, 0.0, -180.0);      // 0.0
+GeoUtil.distanceMeters(0.0, 0.0, 0.0, 1.0);           // 约 111194.927
+GeoUtil.distanceMeters(0.0, 0.0, 0.0, 180.0);         // 约 20015086.796
+GeoUtil.distanceMeters(39.9042, 116.4074, 31.2304, 121.4737); // 约 1067310.171
+GeoUtil.distanceMeters(91.0, 0.0, 0.0, 0.0);          // 抛出 IllegalArgumentException
+GeoUtil.isValid(91.0, 0.0);                           // false
+```
+
+### ObjectUtil 新增
+
+已有的 `allNonNull`、`countNonNull` 和 `firstNonNull` 没有变化。
+
+#### `boolean anyNonNull(Object... values)`
+
+至少有一个元素不是 null 时返回 true。这是存在判断，和 `allNonNull` 的全称判断相反。
+
+- `values` 本身为 null，或没有参数时返回 false。空集合上不存在非 null 元素。
+- `anyNonNull(null)` 里的 null 是数组本身，返回 false。`allNonNull(null)` 仍然返回 true。
+- 要表示单个 null 元素，写成 `anyNonNull((Object) null)`，返回 false。
+- 空串和数值 0 都不是 null，返回 true。
+- 数组本身为 null 时，`anyNonNull` 为 true 当且仅当 `countNonNull` 大于 0。
+
+```java
+ObjectUtil.anyNonNull("a", null);        // true
+ObjectUtil.anyNonNull("");               // true
+ObjectUtil.anyNonNull();                 // false
+ObjectUtil.anyNonNull((Object[]) null);  // false
+ObjectUtil.anyNonNull((Object) null);    // false
+ObjectUtil.anyNonNull(null, null);       // false
+ObjectUtil.allNonNull((Object[]) null);  // true，全称与存在不同
+ObjectUtil.countNonNull(null, "a");      // 1
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcDay`、`endOfUtcDay`、`startOfUtcWeek` 和 `endOfUtcWeek` 没有变化。
+
+#### `long startOfUtcMonth(long millis)`
+
+返回 millis 所在 UTC 月 1 日 00:00:00.000 的毫秒值。
+
+- 日历是 proleptic Gregorian，按 400 年置闰规则向两侧延伸，没有 1582 年的儒略历切换。
+- 一天固定 86400000 毫秒，日界与 `startOfUtcDay` 相同，是 floor 而不是向 0 截断。不使用设备时区，不考虑闰秒，也不使用 `java.time`。
+- 月起点无法用 long 表示时抛出 `ArithmeticException`。
+
+#### `long endOfUtcMonth(long millis)`
+
+返回该 UTC 月的最后一毫秒，也就是下月 1 日 00:00:00.000 的前一毫秒。
+
+- 先调用 `startOfUtcMonth`。月起点溢出时，本方法也抛出 `ArithmeticException`，即使该月终点本身落在 long 范围内。这与 `endOfUtcDay`、`endOfUtcWeek` 先求起点的做法一致。
+- 下月起点无法用 long 表示时同样抛出 `ArithmeticException`。
+- 1970-02 有 28 天，1972-02 有 29 天，1900-02 有 28 天。
+
+```java
+TimeUtil.startOfUtcMonth(0L);                 // 0
+TimeUtil.endOfUtcMonth(0L);                   // 2678399999，1970-01-31 23:59:59.999 UTC
+TimeUtil.startOfUtcMonth(2678400000L);        // 2678400000，1970-02-01
+TimeUtil.endOfUtcMonth(2678400000L);          // 5097599999，1970-02 不是闰月
+TimeUtil.endOfUtcMonth(68169600000L);         // 68255999999，1972-02-29 仍在该闰月
+TimeUtil.startOfUtcMonth(-1L);                // -2678400000，1969-12-01
+TimeUtil.endOfUtcMonth(-1L);                  // -1
+TimeUtil.startOfUtcMonth(-2203977600000L);    // -2206310400000，1900-02 不是闰月
+TimeUtil.endOfUtcMonth(951782400000L);        // 951868799999，2000-02 是闰月
+TimeUtil.startOfUtcMonth(Long.MAX_VALUE);     // 9223372035446400000
+TimeUtil.endOfUtcMonth(Long.MAX_VALUE);       // 抛出 ArithmeticException
+TimeUtil.startOfUtcMonth(-9223372035619200000L); // 抛出 ArithmeticException，该月起点放不进 long
+TimeUtil.endOfUtcMonth(-9223372035619200000L);   // 抛出 ArithmeticException
+TimeUtil.startOfUtcMonth(Long.MIN_VALUE);     // 抛出 ArithmeticException
+TimeUtil.endOfUtcWeek(0L);                    // 345599999，原方法不变
+```
+
+### FileUtil 新增
+
+已有的 `getParent`、`join` 和 `isAbsolute` 没有变化。
+
+#### `String stripTrailingSeparators(String pathOrName)`
+
+去掉路径末尾连续的 `/` 和 `\`。不访问磁盘，也不解析 `.` 和 `..`。
+
+- null、空串或只含空白时返回空串。空白规则与 `getExtension` 相同，其余文本不 trim。
+- 开头的分隔符保留。`/foo/` 得到 `/foo`。
+- 整个文本都是分隔符时保留第一个字符。`/` 和 `///` 得到 `/`，`\\` 得到 `\`。
+- 末尾不是分隔符时返回原字符串，包括末尾空格。
+- `join("/", "bar")` 仍然得到 `bar`。
+
+```java
+FileUtil.stripTrailingSeparators(null);        // ""
+FileUtil.stripTrailingSeparators(" \t");       // ""
+FileUtil.stripTrailingSeparators("foo/bar/");  // "foo/bar"
+FileUtil.stripTrailingSeparators("foo/bar\\"); // "foo/bar"
+FileUtil.stripTrailingSeparators("/foo/");     // "/foo"
+FileUtil.stripTrailingSeparators("/");         // "/"
+FileUtil.stripTrailingSeparators("///");       // "/"
+FileUtil.stripTrailingSeparators("\\\\");      // "\\"
+FileUtil.stripTrailingSeparators("foo/ ");     // "foo/ "
+FileUtil.stripTrailingSeparators(" foo/");     // " foo"
+FileUtil.join("/", "bar");                     // "bar"
+FileUtil.getParent("foo/bar/");                // "foo"
+FileUtil.isAbsolute("/");                      // true
+```
+
+### IpUtil 新增
+
+已有的 `isIpv4`、`isPrivate`、`isLoopback`、`toLong` 和 `fromLong` 没有变化。
+
+#### `boolean isDocumentation(String text)`
+
+判断文本是不是 RFC 5737 文档用 IPv4。只认 `192.0.2.0/24`、`198.51.100.0/24` 和 `203.0.113.0/24`，含每段的网络地址和广播地址。
+
+- 必须先通过 `isIpv4`：无前导零，不 trim，不接受 IPv6。非法文本返回 false，不抛异常。
+- `192.168.0.1` 仍由 `isPrivate` 判断，不是文档地址。`192.0.2.1` 不是私网地址。
+
+```java
+IpUtil.isDocumentation("192.0.2.0");      // true
+IpUtil.isDocumentation("192.0.2.1");      // true
+IpUtil.isDocumentation("192.0.2.255");    // true
+IpUtil.isDocumentation("198.51.100.10");  // true
+IpUtil.isDocumentation("203.0.113.255");  // true
+IpUtil.isDocumentation("192.0.3.1");      // false
+IpUtil.isDocumentation("192.168.0.1");    // false
+IpUtil.isDocumentation("10.0.0.1");       // false
+IpUtil.isDocumentation("192.00.2.1");     // false
+IpUtil.isDocumentation(" 192.0.2.1");     // false
+IpUtil.isDocumentation(null);             // false
+IpUtil.isPrivate("192.0.2.1");            // false
+IpUtil.isIpv4("192.0.2.1");               // true
+```
+
+### RegexUtil 新增
+
+已有的 `matches`、`findFirst`、`replaceAll` 和 `split` 没有变化。
+
+#### `int countMatches(String text, String regex)`
+
+统计非重叠匹配的次数。
+
+- `text` 或 `regex` 为 null 时返回 0，不编译正则。
+- 使用 `Matcher.find()`。下一次搜索从上一处匹配的结尾开始，不统计重叠匹配。`"aaa"` 对 `"aa"` 计数为 1，对 `"a"` 计数为 3。
+- 零长度匹配也计数。`Matcher` 遇到零长度匹配后会向前推进一位，不会死循环。空正则在长度为 n 的文本上计数为 n + 1，空串配空正则计数为 1。
+- `"aa"` 对 `"a*"` 计数为 2：贪婪匹配先吃掉两个 a，末尾还有一处空匹配。
+- 正则语法错误时抛出 `PatternSyntaxException`。匹配次数超过 `Integer.MAX_VALUE` 时抛出 `ArithmeticException`。
+
+```java
+RegexUtil.countMatches("aaa", "a");    // 3
+RegexUtil.countMatches("aaa", "aa");   // 1
+RegexUtil.countMatches("ababa", "aba"); // 1
+RegexUtil.countMatches("ab", "");      // 3
+RegexUtil.countMatches("", "");        // 1
+RegexUtil.countMatches("aa", "a*");    // 2
+RegexUtil.countMatches(null, "a");     // 0
+RegexUtil.countMatches(null, "[");     // 0
+RegexUtil.countMatches("abc", "[");    // 抛出 PatternSyntaxException
+RegexUtil.findFirst("abc", "");        // ""，原方法不变
+```
+
+### VersionUtil 新增
+
+已有的 `compare` 和 `isValid` 没有变化。
+
+#### `boolean isAtLeast(String version, String minimum)`
+
+判断 version 是否不低于 minimum。等价于 `compare(version, minimum) >= 0`。相等时返回 true，缺少的段仍按 0 处理。
+
+- 参数顺序是待判断的版本在前，下界在后。
+- null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 `IllegalArgumentException`，规则与 `compare` 相同。不 trim。
+- 非法文本调用 `isValid` 仍然返回 false，调用 `compare` 仍然抛异常。
+
+```java
+VersionUtil.isAtLeast("1.0.10", "1.0.2"); // true
+VersionUtil.isAtLeast("1.0", "1.0.0");    // true
+VersionUtil.isAtLeast("1.0", "1.0.1");    // false
+VersionUtil.isAtLeast("1.2", "1.10");     // false
+VersionUtil.isAtLeast("01", "1");         // true
+VersionUtil.isAtLeast(" 1", "1");         // 抛出 IllegalArgumentException
+VersionUtil.compare("1.0", "1.0.0");      // 0
+VersionUtil.isValid(" 1");                // false
+```
+
+### MathematicsUtil 新增
+
+已有的 `clamp`、`isPowerOfTwo`、`gcd` 和 `lcm` 没有变化。
+
+#### `long nextPowerOfTwo(long value)`
+
+返回大于等于 value 的最小 2 的幂。value 本身已经是 2 的幂时返回 value。
+
+- value 小于或等于 0 时抛出 `IllegalArgumentException`，不把 0 提升成 1。`Long.MIN_VALUE` 同样抛出。
+- 结果必须是正的 long。大于 `2^62` 且不是 `2^62` 本身时，下一个 2 的幂无法用正 long 表示，抛出 `IllegalArgumentException`。`2^62` 本身返回原值。
+- 不修改 `isPowerOfTwo`：0 和负数仍然返回 false，不抛异常。
+
+```java
+MathematicsUtil.nextPowerOfTwo(1L);             // 1
+MathematicsUtil.nextPowerOfTwo(3L);             // 4
+MathematicsUtil.nextPowerOfTwo(8L);             // 8
+MathematicsUtil.nextPowerOfTwo(1L << 62);       // 4611686018427387904
+MathematicsUtil.nextPowerOfTwo(0L);             // 抛出 IllegalArgumentException
+MathematicsUtil.nextPowerOfTwo((1L << 62) + 1L); // 抛出 IllegalArgumentException
+MathematicsUtil.isPowerOfTwo(8L);               // true
+MathematicsUtil.isPowerOfTwo(0L);               // false
 ```
 
 ## 1.0.11 新增
