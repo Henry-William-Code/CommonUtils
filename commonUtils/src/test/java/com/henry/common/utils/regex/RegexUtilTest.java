@@ -127,4 +127,42 @@ public class RegexUtilTest {
     public void countMatches_rejectsIllegalPattern() {
         RegexUtil.countMatches("abc", "[");
     }
+
+    @Test
+    public void findAll_collectsNonOverlappingMatchesIncludingEmptyOnes() {
+        assertArrayEquals(new String[0], RegexUtil.findAll(null, "a"));
+        assertArrayEquals(new String[0], RegexUtil.findAll("a", null));
+        assertArrayEquals(new String[0], RegexUtil.findAll(null, null));
+        assertArrayEquals(new String[0], RegexUtil.findAll(null, "["));
+        assertTrue(RegexUtil.findAll(null, "[") != RegexUtil.findAll(null, "["));
+        assertArrayEquals(new String[0], RegexUtil.findAll("abc", "z"));
+        assertTrue(RegexUtil.findAll("abc", "z") != RegexUtil.findAll("abc", "z"));
+        assertArrayEquals(new String[] {"a", "a", "a"}, RegexUtil.findAll("aaa", "a"));
+        assertArrayEquals(new String[] {"aa"}, RegexUtil.findAll("aaa", "aa"));
+        assertArrayEquals(new String[] {"aba"}, RegexUtil.findAll("ababa", "aba"));
+        assertArrayEquals(new String[] {"你", "你"}, RegexUtil.findAll("你你", "你"));
+        assertArrayEquals(new String[] {""}, RegexUtil.findAll("", ""));
+        assertArrayEquals(new String[] {"", "", ""}, RegexUtil.findAll("ab", ""));
+        assertArrayEquals(new String[] {"aa", ""}, RegexUtil.findAll("aa", "a*"));
+        assertArrayEquals(new String[] {"", ""}, RegexUtil.findAll("b", "a*"));
+        assertArrayEquals(new String[0], RegexUtil.findAll("", "a"));
+        assertArrayEquals(new String[] {"ab"}, RegexUtil.findAll("ab", "(a)(b)"));
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < 100; i++) {
+            builder.append('x');
+        }
+        String text = builder.toString();
+        assertEquals(101, RegexUtil.findAll(text, "").length);
+        assertEquals(RegexUtil.countMatches("aaa", "a"), RegexUtil.findAll("aaa", "a").length);
+        assertEquals(RegexUtil.countMatches("aaa", "aa"), RegexUtil.findAll("aaa", "aa").length);
+        assertEquals(RegexUtil.countMatches("aa", "a*"), RegexUtil.findAll("aa", "a*").length);
+        assertEquals(RegexUtil.countMatches(text, ""), RegexUtil.findAll(text, "").length);
+        assertEquals("", RegexUtil.findFirst("abc", ""));
+        assertEquals(3, RegexUtil.countMatches("aaa", "a"));
+    }
+
+    @Test(expected = PatternSyntaxException.class)
+    public void findAll_rejectsIllegalPattern() {
+        RegexUtil.findAll("abc", "[");
+    }
 }

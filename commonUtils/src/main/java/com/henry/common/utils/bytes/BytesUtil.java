@@ -271,4 +271,33 @@ public class BytesUtil {
         }
         return out;
     }
+
+    /**
+     * 判断两个 byte 数组的内容是否相同。
+     * 两边都为 null 时返回 true。只有一边为 null 时返回 false。同一引用返回 true。
+     * 长度不同返回 false。长度相同后按每个字节比较，{@code (byte) 0xff} 与 {@code (byte) -1} 相同。
+     * 这是普通相等，不是密码学比较。不修改入参。
+     * 不修改 {@link #contains(byte[], byte[])} 和 {@link #indexOf(byte[], byte)}。
+     *
+     * @param left  左数组，允许为 null
+     * @param right 右数组，允许为 null
+     * @return 内容相同或同为 null 时返回 true
+     */
+    public static boolean equals(byte[] left, byte[] right) {
+        if (left == right) {
+            return true;
+        }
+        if (left == null || right == null) {
+            return false;
+        }
+        if (left.length != right.length) {
+            return false;
+        }
+        for (int i = 0; i < left.length; i++) {
+            if (left[i] != right[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

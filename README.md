@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -44,7 +44,7 @@ dependencies {
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -71,6 +71,15 @@ dependencies {
 - `RegexUtil.countMatches`
 - `VersionUtil.isAtLeast`
 - `MathematicsUtil.nextPowerOfTwo`
+- 新类 `CidrUtil`：`isValid`、`contains`
+- 新类 `DurationUtil`：`format`、`parse`
+- `TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`
+- `ArrayUtil.reverse`
+- `BytesUtil.equals`
+- `ObjectUtil.anyNull`
+- `VersionUtil.isAtMost`
+- `IpUtil.isCarrierGradeNat`
+- `RegexUtil.findAll`
 
 ### 新类 IbanUtil
 
@@ -613,6 +622,265 @@ MathematicsUtil.nextPowerOfTwo(0L);             // 抛出 IllegalArgumentExcepti
 MathematicsUtil.nextPowerOfTwo((1L << 62) + 1L); // 抛出 IllegalArgumentException
 MathematicsUtil.isPowerOfTwo(8L);               // true
 MathematicsUtil.isPowerOfTwo(0L);               // false
+```
+
+### 新类 CidrUtil
+
+包名 `com.henry.common.utils.cidr`。校验 IPv4 CIDR，并判断一个 IPv4 地址是否落在该网段内。只支持 IPv4，不支持 IPv6。地址规则复用 `IpUtil.isIpv4` 和 `IpUtil.toLong`，不修改 `IpUtil`。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。不能通过 JitPack `CommonUtils:1.0.11` 或 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
+
+#### `boolean isValid(String cidr)`
+
+判断文本是不是语法合法的 IPv4 CIDR。
+
+- 不 trim。合法形式严格是 `address/prefix`，有且只有一个 `/`。
+- `address` 必须能通过 `IpUtil.isIpv4`。前导零、前后空格和 IPv6 都不合法。
+- `prefix` 是 0 到 32 的十进制整数，只允许数字。不允许正负号、空格或小数。`0` 合法；`00`、`01`、`032` 因前导零非法。
+- 主机位可以不为 0。`192.168.1.10/24` 仍然语法合法。
+- null、空串、缺少 `/`、多个 `/`、非法地址或非法前缀返回 false，不抛异常。
+
+#### `boolean contains(String cidr, String ipv4)`
+
+判断 IPv4 地址是否落在 CIDR 网段内。
+
+- 仅当 `cidr` 能通过 `isValid`，且 `ipv4` 能通过 `IpUtil.isIpv4` 时才比较。任一非法返回 false，不抛异常。
+- 按前缀掩码比较，不要求主机位已经清零。`192.168.1.10/24` 包含 `192.168.1.0` 到 `192.168.1.255`。
+- `/0` 包含全部合法 IPv4，`/32` 只包含这一个地址。`0.0.0.0/0` 包含 `0.0.0.0` 和 `255.255.255.255`。
+
+```java
+CidrUtil.isValid("192.168.1.10/24");                 // true
+CidrUtil.isValid("0.0.0.0/0");                       // true
+CidrUtil.isValid("192.168.1.1/00");                  // false，前导零
+CidrUtil.isValid("192.168.1.1/33");                  // false
+CidrUtil.isValid(" 192.168.1.1/24");                 // false，不 trim
+CidrUtil.isValid(null);                              // false
+CidrUtil.contains("192.168.1.10/24", "192.168.1.0"); // true
+CidrUtil.contains("192.168.1.10/24", "192.168.1.255"); // true
+CidrUtil.contains("192.168.1.10/24", "192.168.2.0"); // false
+CidrUtil.contains("0.0.0.0/0", "255.255.255.255");   // true
+CidrUtil.contains("10.0.0.1/32", "10.0.0.1");        // true
+CidrUtil.contains("10.0.0.1/32", "10.0.0.2");        // false
+CidrUtil.contains("10.0.0.0/33", "10.0.0.1");        // false
+CidrUtil.contains(null, "1.2.3.4");                  // false
+IpUtil.isIpv4("192.168.1.10");                       // true，原方法不变
+```
+
+### 新类 DurationUtil
+
+包名 `com.henry.common.utils.duration`。把毫秒格式化或解析成固定单位的紧凑时长文本。一天按 86400000 毫秒，不考虑闰秒，也不考虑月和年。`m` 是分钟，不是月。不使用 `java.time`，不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。不能通过 JitPack `CommonUtils:1.0.11` 或 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
+
+#### `String format(long millis)`
+
+把毫秒格式化成紧凑时长。单位从大到小是 `d`、`h`、`m`、`s`、`ms`。只输出非零单位，单位之间没有空格，也没有加号。
+
+- `90061001` 得到 `1d1h1m1s1ms`，`3600000` 得到 `1h`，`0` 得到 `0ms`。
+- 负数先写 `-`，再格式化绝对值。`-1500` 得到 `-1s500ms`。
+- `Long.MIN_VALUE` 无法取绝对值，抛出 `ArithmeticException`，不返回残缺结果。
+- 除 `Long.MIN_VALUE` 外，对任意 long n，`parse(format(n))` 等于 n。
+
+#### `long parse(String text)`
+
+把紧凑时长文本解析成毫秒。
+
+- 可去掉两端空白。空白按 `Character.isWhitespace` 判断，不间断空格 U+00A0 会保留。数字和单位之间、段和段之间都不允许空白。
+- 允许开头一个 `+` 或 `-`，符号在 trim 之后、数字之前。
+- 单位不区分大小写。`MS` 和 `Ms` 都是毫秒；单独的 `m` 或 `M` 是分钟。
+- 至少一段「非负整数 + 单位」。单位必须是 d、h、m、s、ms 之一，每种最多一次，并且必须从大到小。
+- 允许中间的零单位。`1h0m` 等于 `1h`。单独的 `0ms`、`0s`、`0d` 都等于 0。
+- 数字不得有前导零，除非该数字就是 `0`。`01h` 非法，`0h1m` 合法。不允许小数，也不允许没有单位的裸数字。
+- null、空串、只含空白、符号后没有段、未知单位、单位重复或乱序、前导零，以及结果超出 long 范围，都抛出 `IllegalArgumentException`，不返回部分结果。
+- 负数先按绝对值累加再取负。`Long.MIN_VALUE` 的绝对值大于 `Long.MAX_VALUE`，不能这样得到，因此抛出 `IllegalArgumentException`。
+
+```java
+DurationUtil.format(90061001L);                         // "1d1h1m1s1ms"
+DurationUtil.format(3600000L);                          // "1h"
+DurationUtil.format(0L);                                // "0ms"
+DurationUtil.format(-1500L);                            // "-1s500ms"
+DurationUtil.format(Long.MIN_VALUE);                    // 抛出 ArithmeticException
+DurationUtil.parse("1d1h1m1s1ms");                      // 90061001
+DurationUtil.parse(" 1h0m ");                           // 3600000
+DurationUtil.parse("1MS");                              // 1
+DurationUtil.parse("1M");                               // 60000
+DurationUtil.parse("-0ms");                             // 0
+DurationUtil.parse("0h1m");                             // 60000
+DurationUtil.parse(DurationUtil.format(-1500L));        // -1500
+DurationUtil.parse(null);                               // 抛出 IllegalArgumentException
+DurationUtil.parse("01h");                              // 抛出 IllegalArgumentException
+DurationUtil.parse("1s1m");                             // 抛出 IllegalArgumentException
+DurationUtil.parse("-9223372036854775808ms");           // 抛出 IllegalArgumentException
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcMonth`、`endOfUtcMonth`、`startOfUtcDay` 和 `endOfUtcWeek` 没有变化。
+
+#### `long startOfUtcYear(long millis)`
+
+返回 millis 所在 UTC 年 1 月 1 日 00:00:00.000 的毫秒值。
+
+- 日历与 `startOfUtcMonth` 相同：proleptic Gregorian，一天固定 86400000 毫秒，日界是 floor。不使用设备时区，不考虑闰秒，也不使用 `java.time`。
+- 年起点无法用 long 表示时抛出 `ArithmeticException`。
+
+#### `long endOfUtcYear(long millis)`
+
+返回该 UTC 年的最后一毫秒，也就是下一年 1 月 1 日 00:00:00.000 的前一毫秒。
+
+- 先调用 `startOfUtcYear`。年起点溢出时，本方法也抛出 `ArithmeticException`，即使该年终点本身落在 long 范围内。这与 `endOfUtcMonth` 先求起点的做法一致。
+- 下一年起点无法用 long 表示时同样抛出 `ArithmeticException`。`Long.MAX_VALUE` 所在年的起点可以表示，终点超出 long。
+- 1970 和 1900 有 365 天，1972 和 2000 有 366 天。
+
+```java
+TimeUtil.startOfUtcYear(0L);                    // 0，1970-01-01
+TimeUtil.endOfUtcYear(0L);                      // 31535999999，1970-12-31 23:59:59.999 UTC
+TimeUtil.startOfUtcYear(31536000000L);          // 31536000000，1971-01-01
+TimeUtil.startOfUtcYear(-1L);                   // -31536000000，1969-01-01
+TimeUtil.endOfUtcYear(-1L);                     // -1
+TimeUtil.endOfUtcYear(68169600000L);            // 94694399999，1972 是闰年
+TimeUtil.startOfUtcYear(-2208988800000L);       // -2208988800000，1900-01-01
+TimeUtil.endOfUtcYear(-2203977600000L);         // -2177452800001，1900 不是闰年
+TimeUtil.endOfUtcYear(951782400000L);           // 978307199999，2000 是闰年
+TimeUtil.startOfUtcYear(Long.MAX_VALUE);        // 9223372017129600000
+TimeUtil.endOfUtcYear(Long.MAX_VALUE);          // 抛出 ArithmeticException
+TimeUtil.startOfUtcYear(-9223372035532800000L); // 抛出 ArithmeticException，年起点放不进 long
+TimeUtil.endOfUtcYear(-9223372035532800000L);   // 抛出 ArithmeticException
+TimeUtil.startOfUtcMonth(-9223372035532800000L); // -9223372035532800000，原方法不变
+TimeUtil.endOfUtcMonth(0L);                     // 2678399999，原方法不变
+```
+
+### ArrayUtil 新增
+
+已有的 `startsWith`、`endsWith`、`subarray` 和 `concat` 没有变化。
+
+#### `int[] reverse(int[] data)`
+
+返回 int 数组的逆序副本。不修改入参。
+
+- `data` 为 null 时返回 null。
+- 空数组返回新的空数组，不是传入的那个引用。
+- 单元素返回只含该元素的新数组。
+
+```java
+ArrayUtil.reverse(null);                 // null
+ArrayUtil.reverse(new int[] {});         // 新的空数组
+ArrayUtil.reverse(new int[] {1});        // {1}，新数组
+ArrayUtil.reverse(new int[] {1, 2, 3});  // {3, 2, 1}
+ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2}); // true，原方法不变
+```
+
+### BytesUtil 新增
+
+已有的 `contains`、`indexOf` 和 `subarray` 没有变化。
+
+#### `boolean equals(byte[] left, byte[] right)`
+
+判断两个 byte 数组的内容是否相同。这是普通相等，不是密码学比较。
+
+- 两边都为 null 时返回 true。只有一边为 null 时返回 false。同一引用返回 true。
+- 长度不同返回 false。长度相同后按每个字节比较，`(byte) 0xff` 与 `(byte) -1` 相同。
+- 不修改入参。
+
+```java
+BytesUtil.equals(null, null);                              // true
+BytesUtil.equals(null, new byte[] {1});                    // false
+BytesUtil.equals(new byte[] {1, (byte) 0xff}, new byte[] {1, (byte) -1}); // true
+BytesUtil.equals(new byte[] {1, 2}, new byte[] {1});       // false
+BytesUtil.contains(new byte[] {(byte) 0xff}, (byte) -1);   // true，原方法不变
+```
+
+### ObjectUtil 新增
+
+已有的 `allNonNull` 和 `anyNonNull` 没有变化。
+
+#### `boolean anyNull(Object... values)`
+
+判断参数中是否至少有一个 null。这是存在判断。
+
+- 任一元素为 null 时返回 true。全部元素都不是 null 时返回 false。
+- `values` 本身为 null，或没有参数时返回 false。没有元素可以是 null。
+- `anyNull(null)` 里的 null 是数组本身，返回 false。`allNonNull(null)` 仍然返回 true。
+- 要表示单个 null 元素，写成 `anyNull((Object) null)`，返回 true。
+- `anyNull(1, null)` 为 true，`anyNull(1, 2)` 为 false。
+
+```java
+ObjectUtil.anyNull(Integer.valueOf(1), null); // true
+ObjectUtil.anyNull(Integer.valueOf(1), Integer.valueOf(2)); // false
+ObjectUtil.anyNull();                         // false
+ObjectUtil.anyNull((Object[]) null);          // false
+ObjectUtil.anyNull((Object) null);            // true
+ObjectUtil.allNonNull((Object[]) null);       // true，原方法不变
+ObjectUtil.anyNonNull((Object[]) null);       // false，原方法不变
+```
+
+### VersionUtil 新增
+
+已有的 `compare`、`isValid` 和 `isAtLeast` 没有变化。
+
+#### `boolean isAtMost(String version, String maximum)`
+
+判断 version 是否不高于 maximum。等价于 `compare(version, maximum) <= 0`。相等时返回 true，缺少的段仍按 0 处理。
+
+- 参数顺序是待判断的版本在前，上界在后。
+- null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 `IllegalArgumentException`，规则与 `compare` 相同。不 trim。
+- 非法文本调用 `isValid` 仍然返回 false，调用 `compare` 仍然抛异常。
+
+```java
+VersionUtil.isAtMost("1.0.2", "1.0.10"); // true
+VersionUtil.isAtMost("1.0", "1.0.0");    // true
+VersionUtil.isAtMost("1.0.10", "1.0.2"); // false
+VersionUtil.isAtMost("1.10", "1.2");     // false
+VersionUtil.isAtMost("01", "1");         // true
+VersionUtil.isAtMost(" 1", "1");         // 抛出 IllegalArgumentException
+VersionUtil.isAtLeast("1.0.10", "1.0.2"); // true，原方法不变
+VersionUtil.compare("1.0", "1.0.0");     // 0
+```
+
+### IpUtil 新增
+
+已有的 `isIpv4`、`isPrivate`、`isLoopback` 和 `isDocumentation` 没有变化。
+
+#### `boolean isCarrierGradeNat(String text)`
+
+判断文本是不是 RFC 6598 运营商级 NAT 共享地址。只认 `100.64.0.0/10`，也就是 `100.64.0.0` 到 `100.127.255.255`。
+
+- 必须先通过 `isIpv4`：无前导零，不 trim，不接受 IPv6。非法文本返回 false，不抛异常。
+- `100.63.255.255` 和 `100.128.0.0` 不在这段里。`10.64.0.1` 仍由 `isPrivate` 判断。
+
+```java
+IpUtil.isCarrierGradeNat("100.64.0.0");       // true
+IpUtil.isCarrierGradeNat("100.127.255.255");  // true
+IpUtil.isCarrierGradeNat("100.63.255.255");   // false
+IpUtil.isCarrierGradeNat("100.128.0.0");      // false
+IpUtil.isCarrierGradeNat("100.064.0.1");      // false
+IpUtil.isCarrierGradeNat(" 100.64.0.1");      // false
+IpUtil.isCarrierGradeNat(null);               // false
+IpUtil.isPrivate("100.64.0.1");               // false
+IpUtil.isIpv4("100.64.0.1");                  // true
+IpUtil.isDocumentation("192.0.2.1");          // true，原方法不变
+```
+
+### RegexUtil 新增
+
+已有的 `countMatches`、`findFirst`、`matches` 和 `split` 没有变化。
+
+#### `String[] findAll(String text, String regex)`
+
+收集全部非重叠匹配，返回新数组。元素是每次匹配的 `group()` 文本，也就是整段匹配，不是某个捕获组。
+
+- 匹配方式与 `countMatches` 相同，使用 `Matcher.find()`。下一次搜索从上一处匹配的结尾开始，不收集重叠匹配。
+- 零长度匹配也收集。`Matcher` 遇到零长度匹配后会把下一次搜索起点向前推进一位，不会死循环。空正则在长度为 n 的文本上得到 n + 1 个空串。
+- `text` 或 `regex` 为 null 时返回长度为 0 的新数组，并且不编译正则。没有匹配时同样返回长度为 0 的新数组。
+- 正则语法错误时抛出 `PatternSyntaxException`。
+
+```java
+RegexUtil.findAll("aaa", "a");     // {"a", "a", "a"}
+RegexUtil.findAll("aaa", "aa");    // {"aa"}
+RegexUtil.findAll("ababa", "aba"); // {"aba"}
+RegexUtil.findAll("ab", "");       // {"", "", ""}
+RegexUtil.findAll("", "");         // {""}
+RegexUtil.findAll("aa", "a*");     // {"aa", ""}
+RegexUtil.findAll(null, "a");      // {}
+RegexUtil.findAll(null, "[");      // {}，不编译
+RegexUtil.findAll("abc", "[");     // 抛出 PatternSyntaxException
+RegexUtil.countMatches("aaa", "aa"); // 1，原方法不变
 ```
 
 ## 1.0.11 新增

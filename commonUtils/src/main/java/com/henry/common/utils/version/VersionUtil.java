@@ -71,6 +71,22 @@ public class VersionUtil {
         return compare(version, minimum) >= 0;
     }
 
+    /**
+     * 判断 version 是否不高于 maximum。
+     * 等价于 {@code compare(version, maximum) <= 0}。相等时返回 true，缺少的段仍按 0 处理。
+     * 参数顺序是待判断的版本在前，上界在后。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时，抛出 {@link IllegalArgumentException}，规则与 {@link #compare(String, String)} 相同。
+     * 不 trim。不修改 {@link #compare(String, String)}、{@link #isValid(String)} 和 {@link #isAtLeast(String, String)}：
+     * 非法文本调用 {@code compare} 仍然抛异常，调用 {@code isValid} 仍然返回 false。
+     *
+     * @param version 待判断的版本，不能为 null
+     * @param maximum 上界版本，不能为 null
+     * @return version 小于或等于 maximum 时返回 true
+     */
+    public static boolean isAtMost(String version, String maximum) {
+        return compare(version, maximum) <= 0;
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

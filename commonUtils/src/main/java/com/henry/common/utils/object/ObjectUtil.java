@@ -161,4 +161,29 @@ public class ObjectUtil {
         }
         return false;
     }
+
+    /**
+     * 判断参数中是否至少有一个 null。
+     * 任一元素为 null 时返回 true。全部元素都不是 null 时返回 false。
+     * values 本身为 null，或没有参数（空数组）时返回 false。没有元素可以是 null。
+     * 调用 {@code anyNull(null)} 时，这个 null 会作为数组本身传入，因此返回 false。
+     * 这和 {@link #allNonNull(Object[])} 对齐：{@code allNonNull(null)} 返回 true，所以 {@code anyNull(null)} 返回 false。
+     * 若要传入一个值为 null 的元素，需要写成 {@code anyNull((Object) null)}，此时返回 true。
+     * {@code anyNull(1, null)} 为 true，{@code anyNull(1, 2)} 为 false。
+     * 不调用元素的方法。不修改 {@link #allNonNull(Object[])} 和 {@link #anyNonNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 至少有一个 null 元素时返回 true
+     */
+    public static boolean anyNull(Object... values) {
+        if (values == null || values.length == 0) {
+            return false;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == null) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

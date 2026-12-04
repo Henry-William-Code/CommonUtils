@@ -550,6 +550,100 @@ public class TimeUtilTest {
         TimeUtil.endOfUtcMonth(Long.MIN_VALUE);
     }
 
+    @Test
+    public void startOfUtcYear_usesProlepticGregorianYearStart() {
+        assertEquals(0L, TimeUtil.startOfUtcYear(0L));
+        assertEquals(0L, TimeUtil.startOfUtcYear(1252800000L));
+        assertEquals(0L, TimeUtil.startOfUtcYear(31535999999L));
+        assertEquals(31536000000L, TimeUtil.startOfUtcYear(31536000000L));
+        assertEquals(-31536000000L, TimeUtil.startOfUtcYear(-1L));
+        assertEquals(-31536000000L, TimeUtil.startOfUtcYear(-86400000L));
+        assertEquals(-31536000000L, TimeUtil.startOfUtcYear(-31536000000L));
+        assertEquals(-63158400000L, TimeUtil.startOfUtcYear(-63158400000L));
+        assertEquals(63072000000L, TimeUtil.startOfUtcYear(63072000000L));
+        assertEquals(63072000000L, TimeUtil.startOfUtcYear(68169600000L));
+        assertEquals(-2208988800000L, TimeUtil.startOfUtcYear(-2208988800000L));
+        assertEquals(-2208988800000L, TimeUtil.startOfUtcYear(-2203977600000L));
+        assertEquals(946684800000L, TimeUtil.startOfUtcYear(946684800000L));
+        assertEquals(946684800000L, TimeUtil.startOfUtcYear(951782400000L));
+        assertEquals(9223372017129600000L, TimeUtil.startOfUtcYear(Long.MAX_VALUE));
+        assertEquals(9223372017129600000L, TimeUtil.startOfUtcYear(9223372017129600000L));
+        assertEquals(-9223372017043200000L, TimeUtil.startOfUtcYear(-9223372017043200000L));
+        assertEquals(0L, TimeUtil.startOfUtcMonth(0L));
+        assertEquals(9223372035446400000L, TimeUtil.startOfUtcMonth(Long.MAX_VALUE));
+        assertYearLength(0L, 365);
+        assertYearLength(31536000000L, 365);
+        assertYearLength(-1L, 365);
+        assertYearLength(63072000000L, 366);
+        assertYearLength(68169600000L, 366);
+        assertYearLength(-2208988800000L, 365);
+        assertYearLength(-2203977600000L, 365);
+        assertYearLength(946684800000L, 366);
+        assertYearLength(951782400000L, 366);
+        assertYearLength(-63158400000L, 366);
+        assertYearLength(-9223372017043200000L, 365);
+    }
+
+    @Test
+    public void endOfUtcYear_isLastMillisecondAndKeepsExistingEnds() {
+        assertEquals(31535999999L, TimeUtil.endOfUtcYear(0L));
+        assertEquals(31535999999L, TimeUtil.endOfUtcYear(1252800000L));
+        assertEquals(31535999999L, TimeUtil.endOfUtcYear(31535999999L));
+        assertEquals(-1L, TimeUtil.endOfUtcYear(-1L));
+        assertEquals(-1L, TimeUtil.endOfUtcYear(-31536000000L));
+        assertEquals(-31536000001L, TimeUtil.endOfUtcYear(-63158400000L));
+        assertEquals(94694399999L, TimeUtil.endOfUtcYear(63072000000L));
+        assertEquals(94694399999L, TimeUtil.endOfUtcYear(68169600000L));
+        assertEquals(-2177452800001L, TimeUtil.endOfUtcYear(-2208988800000L));
+        assertEquals(-2177452800001L, TimeUtil.endOfUtcYear(-2203977600000L));
+        assertEquals(978307199999L, TimeUtil.endOfUtcYear(946684800000L));
+        assertEquals(978307199999L, TimeUtil.endOfUtcYear(951782400000L));
+        assertEquals(-9223371985507200001L, TimeUtil.endOfUtcYear(-9223372017043200000L));
+        assertEquals(31535999999L, TimeUtil.endOfUtcMonth(31535999999L));
+        assertEquals(2678399999L, TimeUtil.endOfUtcMonth(0L));
+        assertEquals(345599999L, TimeUtil.endOfUtcWeek(0L));
+        assertEquals(86399999L, TimeUtil.endOfUtcDay(0L));
+        assertEquals(-9223372035532800000L, TimeUtil.startOfUtcMonth(-9223372035532800000L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void startOfUtcYear_rejectsMinValueBecauseYearStartDoesNotFit() {
+        TimeUtil.startOfUtcYear(Long.MIN_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void startOfUtcYear_rejectsYearWhoseStartDoesNotFit() {
+        TimeUtil.startOfUtcYear(-9223372035532800000L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcYear_rejectsMaxValueBecauseEndDoesNotFit() {
+        TimeUtil.endOfUtcYear(Long.MAX_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcYear_rejectsWhenYearStartDoesNotFitEvenIfEndWould() {
+        assertEquals(-9223372035532800000L, TimeUtil.startOfUtcMonth(-9223372035532800000L));
+        TimeUtil.endOfUtcYear(-9223372035532800000L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void endOfUtcYear_rejectsMinValueBecauseStartDoesNotFit() {
+        TimeUtil.endOfUtcYear(Long.MIN_VALUE);
+    }
+
+    private static void assertYearLength(long millis, int days) {
+        long start = TimeUtil.startOfUtcYear(millis);
+        long end = TimeUtil.endOfUtcYear(millis);
+        assertEquals((long) days * 86400000L, end - start + 1L);
+        assertEquals(start, TimeUtil.startOfUtcYear(start));
+        assertEquals(start, TimeUtil.startOfUtcYear(end));
+        assertEquals(end, TimeUtil.endOfUtcYear(start));
+        assertEquals(end, TimeUtil.endOfUtcYear(end));
+        assertEquals(start, TimeUtil.startOfUtcMonth(start));
+        assertEquals(end, TimeUtil.endOfUtcMonth(end));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

@@ -362,4 +362,24 @@ public class ArrayUtil {
         }
         return true;
     }
+
+    /**
+     * 返回 int 数组的逆序副本。
+     * 不修改 data。data 为 null 时返回 null。
+     * 空数组返回新的空数组，不是传入的那个引用。单元素返回只含该元素的新数组。
+     * 不修改 {@link #subarray(int[], int, int)} 和 {@link #concat(int[], int[])}。
+     *
+     * @param data 原数组，允许为 null
+     * @return 逆序后的新数组；data 为 null 时返回 null
+     */
+    public static int[] reverse(int[] data) {
+        if (data == null) {
+            return null;
+        }
+        int[] out = new int[data.length];
+        for (int i = 0; i < data.length; i++) {
+            out[i] = data[data.length - 1 - i];
+        }
+        return out;
+    }
 }

@@ -110,4 +110,27 @@ public class ObjectUtilTest {
         assertFalse(ObjectUtil.anyNonNull());
         assertEquals("a", ObjectUtil.firstNonNull(null, "a"));
     }
+
+    @Test
+    public void anyNull_isTrueOnlyWhenAnElementIsNull() {
+        assertFalse(ObjectUtil.anyNull());
+        assertFalse(ObjectUtil.anyNull((Object[]) null));
+        Object[] absent = null;
+        assertFalse(ObjectUtil.anyNull(absent));
+        assertTrue(ObjectUtil.allNonNull((Object[]) null));
+        assertTrue(ObjectUtil.allNonNull());
+        assertFalse(ObjectUtil.anyNonNull((Object[]) null));
+        assertTrue(ObjectUtil.anyNull((Object) null));
+        assertTrue(ObjectUtil.anyNull(Integer.valueOf(1), null));
+        assertTrue(ObjectUtil.anyNull(null, Integer.valueOf(2)));
+        assertFalse(ObjectUtil.anyNull(Integer.valueOf(1), Integer.valueOf(2)));
+        assertFalse(ObjectUtil.anyNull(""));
+        assertFalse(ObjectUtil.anyNull(Integer.valueOf(0)));
+        assertTrue(ObjectUtil.anyNull("a", null, "b"));
+        assertFalse(ObjectUtil.anyNull("a", "b"));
+        assertTrue(ObjectUtil.anyNull(new Object[] {null}));
+        assertFalse(ObjectUtil.anyNull(new Object[] {"a", ""}));
+        assertEquals("a", ObjectUtil.firstNonNull(null, "a"));
+        assertTrue(ObjectUtil.anyNonNull("a", null));
+    }
 }

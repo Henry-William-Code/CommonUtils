@@ -558,6 +558,47 @@ public class TimeUtil {
         return end;
     }
 
+    /**
+     * 返回 millis 所在 UTC 年的起始毫秒，也就是该年 1 月 1 日 00:00:00.000 UTC。
+     * 日历与 {@link #startOfUtcMonth(long)} 相同：proleptic Gregorian，一天 86400000 毫秒，
+     * 日界是 floor，不使用设备时区，不考虑闰秒，也不使用 {@code java.time}。
+     * 年起点无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 年 1 月 1 日 00:00:00.000 的毫秒值
+     */
+    public static long startOfUtcYear(long millis) {
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        return utcDayMillis(unixDayFromCivil(date[0], 1, 1));
+    }
+
+    /**
+     * 返回 millis 所在 UTC 年的最后一毫秒。
+     * 年界与 {@link #startOfUtcYear(long)} 相同：proleptic Gregorian，一天 86400000 毫秒，不使用设备时区，不考虑闰秒。
+     * 先求年起点。起点无法用 long 表示时抛出 {@link ArithmeticException}，即使该年终点本身落在 long 范围内也是这样。
+     * 这与 {@link #endOfUtcMonth(long)} 先求起点再得到终点的做法一致。
+     * 终点是下一年 1 月 1 日 00:00:00.000 UTC 的前一毫秒。下一年起点或终点无法用 long 表示时同样抛出 {@link ArithmeticException}。
+     * {@link Long#MAX_VALUE} 所在年的起点可以表示，终点超出 long，因此抛出 {@link ArithmeticException}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 年最后一毫秒
+     */
+    public static long endOfUtcYear(long millis) {
+        long start = startOfUtcYear(millis);
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        long nextStart = utcDayMillis(unixDayFromCivil(date[0] + 1L, 1, 1));
+        if (nextStart == Long.MIN_VALUE) {
+            throw new ArithmeticException("long overflow");
+        }
+        long end = nextStart - 1L;
+        if (end < start) {
+            throw new ArithmeticException("long overflow");
+        }
+        return end;
+    }
+
     private static long utcDayIndex(long millis) {
         long day = millis / 86400000L;
         if (millis < 0 && millis % 86400000L != 0) {

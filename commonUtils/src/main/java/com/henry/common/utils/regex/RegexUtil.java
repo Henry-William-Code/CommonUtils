@@ -1,5 +1,7 @@
 package com.henry.common.utils.regex;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -138,5 +140,32 @@ public class RegexUtil {
             count++;
         }
         return count;
+    }
+
+    /**
+     * 收集全部非重叠匹配的文本。
+     * 匹配方式与 {@link #countMatches(String, String)} 相同，使用 {@link Matcher#find()}。
+     * 下一次搜索从上一处匹配的结尾开始，不收集重叠匹配。
+     * 零长度匹配也收集。{@link Matcher} 遇到零长度匹配后会把下一次搜索起点向前推进一位，因此不会死循环。
+     * 空正则是合法模式：长度为 n 的文本得到 n + 1 个空串，空串配空正则得到一个空串。
+     * 返回新数组，元素是每次匹配的 {@link Matcher#group()}，也就是整段匹配文本，不是某个捕获组。
+     * text 或 regex 为 null 时返回长度为 0 的新数组，并且不编译正则。没有匹配时同样返回长度为 0 的新数组。
+     * 正则语法错误时抛出 {@link PatternSyntaxException}。
+     * 不修改 {@link #countMatches(String, String)}、{@link #findFirst(String, String)} 和 {@link #split(String, String)}。
+     *
+     * @param text  待查找文本，允许为 null
+     * @param regex 正则，允许为 null
+     * @return 全部非重叠匹配；没有匹配或任一参数为 null 时返回长度为 0 的新数组
+     */
+    public static String[] findAll(String text, String regex) {
+        if (text == null || regex == null) {
+            return new String[0];
+        }
+        Matcher matcher = Pattern.compile(regex).matcher(text);
+        List<String> matches = new ArrayList<String>();
+        while (matcher.find()) {
+            matches.add(matcher.group());
+        }
+        return matches.toArray(new String[matches.size()]);
     }
 }

@@ -111,6 +111,43 @@ public class VersionUtilTest {
         assertIllegal("+1", "1");
     }
 
+    @Test
+    public void isAtMost_usesCompareAndRejectsTheSameInvalidText() {
+        assertTrue(VersionUtil.isAtMost("1.0.2", "1.0.10"));
+        assertTrue(VersionUtil.isAtMost("1.0", "1.0.0"));
+        assertTrue(VersionUtil.isAtMost("1.0.0", "1.0"));
+        assertTrue(VersionUtil.isAtMost("1", "01"));
+        assertFalse(VersionUtil.isAtMost("1.0.10", "1.0.2"));
+        assertFalse(VersionUtil.isAtMost("1.10", "1.2"));
+        assertFalse(VersionUtil.isAtMost("1.0.1", "1.0"));
+        assertEquals(0, VersionUtil.compare("1.0", "1.0.0"));
+        assertTrue(VersionUtil.compare("1.0.2", "1.0.10") < 0);
+        assertTrue(VersionUtil.isAtLeast("1.0.10", "1.0.2"));
+        assertTrue(VersionUtil.isValid("1.0.2"));
+        assertFalse(VersionUtil.isValid(" 1"));
+        assertFalse(VersionUtil.isValid(null));
+        assertAtMostIllegal(" 1", "1");
+        assertAtMostIllegal("1", "1 ");
+        assertAtMostIllegal(null, "1");
+        assertAtMostIllegal("1", null);
+        assertAtMostIllegal(null, null);
+        assertAtMostIllegal("", "1");
+        assertAtMostIllegal("1.", "1");
+        assertAtMostIllegal("1", "1.a");
+        assertAtMostIllegal("9223372036854775808", "1");
+        assertAtMostIllegal("+1", "1");
+    }
+
+    private static void assertAtMostIllegal(String version, String maximum) {
+        try {
+            VersionUtil.isAtMost(version, maximum);
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(version == null || maximum == null
+                    || !VersionUtil.isValid(version) || !VersionUtil.isValid(maximum));
+        }
+    }
+
     private static void assertIllegal(String version, String minimum) {
         try {
             VersionUtil.isAtLeast(version, minimum);

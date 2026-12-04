@@ -134,6 +134,21 @@ public class IpUtil {
     }
 
     /**
+     * 判断文本是不是 RFC 6598 运营商级 NAT 共享地址。
+     * 只认 {@code 100.64.0.0/10}，也就是 {@code 100.64.0.0} 到 {@code 100.127.255.255}。
+     * 必须先通过 {@link #isIpv4(String)} 的规则：无前导零，不 trim，不接受 IPv6，非法文本返回 false，不抛异常。
+     * {@code 100.63.255.255}、{@code 100.128.0.0}、{@code 10.64.0.1} 和 {@code 192.168.0.1} 都返回 false。
+     * 不修改 {@link #isIpv4(String)}、{@link #isPrivate(String)}、{@link #isLoopback(String)}、{@link #isLinkLocal(String)}、{@link #isMulticast(String)}、{@link #isBroadcast(String)} 和 {@link #isDocumentation(String)}。
+     *
+     * @param text 允许为 null
+     * @return RFC 6598 共享地址时返回 true
+     */
+    public static boolean isCarrierGradeNat(String text) {
+        int[] parts = parse(text);
+        return parts != null && parts[0] == 100 && parts[1] >= 64 && parts[1] <= 127;
+    }
+
+    /**
      * 把合法 IPv4 转成无符号 32 位整数，用 long 返回。
      * 结果范围是 0 到 4294967295。{@code 0.0.0.0} 为 0，{@code 255.255.255.255} 为 4294967295。
      * {@link #isIpv4(String)} 为 false 时抛出 {@link IllegalArgumentException}。

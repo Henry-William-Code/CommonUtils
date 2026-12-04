@@ -258,4 +258,38 @@ public class IpUtilTest {
         assertTrue(IpUtil.isPrivate("192.168.0.1"));
         assertEquals(0xC0000201L, IpUtil.toLong("192.0.2.1"));
     }
+
+    @Test
+    public void isCarrierGradeNat_acceptsOnlyRfc6598Range() {
+        assertTrue(IpUtil.isCarrierGradeNat("100.64.0.0"));
+        assertTrue(IpUtil.isCarrierGradeNat("100.64.0.1"));
+        assertTrue(IpUtil.isCarrierGradeNat("100.127.0.0"));
+        assertTrue(IpUtil.isCarrierGradeNat("100.127.255.255"));
+        assertTrue(IpUtil.isCarrierGradeNat("100.100.1.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.63.255.255"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.63.0.0"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.0.0.0"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.128.0.0"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.255.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("101.64.0.0"));
+        assertFalse(IpUtil.isCarrierGradeNat("99.127.255.255"));
+        assertFalse(IpUtil.isCarrierGradeNat("10.64.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("192.168.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("172.16.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("127.0.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat(null));
+        assertFalse(IpUtil.isCarrierGradeNat(""));
+        assertFalse(IpUtil.isCarrierGradeNat(" \t"));
+        assertFalse(IpUtil.isCarrierGradeNat(" 100.64.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.64.0.1 "));
+        assertFalse(IpUtil.isCarrierGradeNat("100.064.0.1"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.64.0.01"));
+        assertFalse(IpUtil.isCarrierGradeNat("100.64.0.0/10"));
+        assertFalse(IpUtil.isCarrierGradeNat("::ffff:100.64.0.1"));
+        assertFalse(IpUtil.isPrivate("100.64.0.1"));
+        assertFalse(IpUtil.isLoopback("100.64.0.1"));
+        assertFalse(IpUtil.isDocumentation("100.64.0.1"));
+        assertTrue(IpUtil.isIpv4("100.64.0.1"));
+        assertTrue(IpUtil.isPrivate("10.64.0.1"));
+    }
 }

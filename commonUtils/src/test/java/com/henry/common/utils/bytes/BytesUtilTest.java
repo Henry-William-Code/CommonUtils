@@ -228,4 +228,26 @@ public class BytesUtilTest {
         assertTrue(BytesUtil.contains(data, new byte[] {2, 3}));
         assertEquals(3, BytesUtil.lastIndexOf(data, new byte[] {2, 3}));
     }
+
+    @Test
+    public void equals_comparesBytesAndTreatsBothNullAsEqual() {
+        assertTrue(BytesUtil.equals(null, null));
+        assertFalse(BytesUtil.equals(null, new byte[0]));
+        assertFalse(BytesUtil.equals(new byte[0], null));
+        byte[] data = new byte[] {1, (byte) 0xff, 2};
+        assertTrue(BytesUtil.equals(data, data));
+        assertTrue(BytesUtil.equals(new byte[0], new byte[0]));
+        assertTrue(BytesUtil.equals(new byte[] {1, (byte) 0xff}, new byte[] {1, (byte) -1}));
+        assertTrue(BytesUtil.equals(new byte[] {(byte) -1}, new byte[] {(byte) 0xff}));
+        assertFalse(BytesUtil.equals(new byte[] {1, 2}, new byte[] {1}));
+        assertFalse(BytesUtil.equals(new byte[] {1, 2}, new byte[] {1, 3}));
+        assertFalse(BytesUtil.equals(new byte[] {1}, new byte[] {1, 0}));
+        byte[] copy = new byte[] {1, (byte) 0xff, 2};
+        assertTrue(BytesUtil.equals(data, copy));
+        copy[1] = 0;
+        assertEquals((byte) 0xff, data[1]);
+        assertFalse(BytesUtil.equals(data, copy));
+        assertTrue(BytesUtil.contains(data, (byte) 0xff));
+        assertEquals(1, BytesUtil.indexOf(data, (byte) -1));
+    }
 }

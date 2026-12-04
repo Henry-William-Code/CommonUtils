@@ -4,6 +4,7 @@ import com.henry.common.utils.collection.CollectionUtil;
 
 import org.junit.Test;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -293,5 +294,27 @@ public class ArrayUtilTest {
         assertTrue(ArrayUtil.endsWith(data, new Object[] {"a"}));
         assertTrue(ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {1, 2}));
         assertFalse(ArrayUtil.startsWith(new int[] {1, 2, 3}, new int[] {2, 3}));
+    }
+
+    @Test
+    public void reverse_returnsNewArrayAndDoesNotMutate() {
+        assertNull(ArrayUtil.reverse(null));
+        int[] empty = new int[0];
+        int[] reversedEmpty = ArrayUtil.reverse(empty);
+        assertArrayEquals(new int[0], reversedEmpty);
+        assertTrue(empty != reversedEmpty);
+        int[] single = new int[] {7};
+        int[] reversedSingle = ArrayUtil.reverse(single);
+        assertArrayEquals(new int[] {7}, reversedSingle);
+        assertTrue(single != reversedSingle);
+        assertEquals(7, single[0]);
+        int[] data = new int[] {1, 2, 3, 4};
+        int[] reversed = ArrayUtil.reverse(data);
+        assertArrayEquals(new int[] {4, 3, 2, 1}, reversed);
+        assertArrayEquals(new int[] {1, 2, 3, 4}, data);
+        assertArrayEquals(data, ArrayUtil.reverse(reversed));
+        assertTrue(ArrayUtil.startsWith(data, new int[] {1, 2}));
+        reversed[0] = 9;
+        assertEquals(1, data[0]);
     }
 }
