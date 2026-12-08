@@ -86,4 +86,46 @@ public class MediaTypeUtilTest {
         assertEquals("application/json", MediaTypeUtil.parse("application/json; charset=UTF-8"));
         assertEquals("", MediaTypeUtil.parse("text/* "));
     }
+
+    @Test
+    public void parameter_readsTheFirstWellFormedValue() {
+        assertEquals("UTF-8", MediaTypeUtil.parameter("application/json; charset=UTF-8", "charset"));
+        assertEquals("UTF-8", MediaTypeUtil.parameter("application/json;charset=UTF-8", "CHARSET"));
+        assertEquals("utf-8", MediaTypeUtil.parameter("text/plain; CharSet=utf-8", "charset"));
+        assertEquals("utf-8", MediaTypeUtil.parameter("application/json ; charset=utf-8", "charset"));
+        assertEquals("utf-8", MediaTypeUtil.parameter("application/json\t;charset=utf-8", "charset"));
+        assertEquals("utf-8", MediaTypeUtil.parameter("text/plain; charset=\"utf-8\"", "charset"));
+        assertEquals("a\"b", MediaTypeUtil.parameter("text/plain; charset=\"a\\\"b\"", "charset"));
+        assertEquals("a\\b", MediaTypeUtil.parameter("text/plain; charset=\"a\\\\b\"", "charset"));
+        assertEquals("a/b", MediaTypeUtil.parameter("multipart/form-data; boundary=\"a/b\"", "boundary"));
+        assertEquals("abc", MediaTypeUtil.parameter(
+                "multipart/form-data; boundary=abc; charset=utf-8", "boundary"));
+        assertEquals("utf-8", MediaTypeUtil.parameter(
+                "text/plain; boundary=abc; charset=utf-8", "charset"));
+        assertEquals("utf-8", MediaTypeUtil.parameter(
+                "text/plain; charset=utf-8; charset=iso-8859-1", "charset"));
+        assertEquals("1", MediaTypeUtil.parameter("*/*; q=1", "q"));
+        assertEquals("", MediaTypeUtil.parameter("application/json", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json;", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset=\"\"", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("text/plain; boundary=abc", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset=utf-8; boundary", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset =utf-8", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset= utf-8", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset=", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("multipart/form-data; boundary=a/b", "boundary"));
+        assertEquals("", MediaTypeUtil.parameter("application/json; charset=utf-8 ", "charset"));
+        assertEquals("", MediaTypeUtil.parameter(" application/json; charset=utf-8", "charset"));
+        assertEquals("", MediaTypeUtil.parameter("application /json; charset=utf-8", "charset"));
+        assertEquals("", MediaTypeUtil.parameter(null, "charset"));
+        assertEquals("", MediaTypeUtil.parameter("text/plain; charset=utf-8", null));
+        assertEquals("", MediaTypeUtil.parameter(null, null));
+        assertEquals("", MediaTypeUtil.parameter("text/plain; charset=utf-8", ""));
+        assertEquals("", MediaTypeUtil.parameter("text/plain; charset=utf-8", "char set"));
+        assertEquals("", MediaTypeUtil.parameter("text/plain; charset=utf-8", "charset "));
+        assertEquals("application/json", MediaTypeUtil.parse("application/json; charset=UTF-8"));
+        assertEquals("multipart/form-data", MediaTypeUtil.parse("multipart/form-data; boundary=a/b"));
+        assertTrue(MediaTypeUtil.matches("text/plain; charset=UTF-8", "text/plain"));
+        assertFalse(MediaTypeUtil.matches("text/*; charset=utf-8", "text/plain"));
+    }
 }

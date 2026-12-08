@@ -644,6 +644,58 @@ public class TimeUtilTest {
         assertEquals(end, TimeUtil.endOfUtcMonth(end));
     }
 
+    @Test
+    public void lengthOfUtcMonth_countsProlepticGregorianDays() {
+        assertMonthDays(0L, 31);
+        assertMonthDays(2678400000L, 28);
+        assertMonthDays(5097600000L, 31);
+        assertMonthDays(7776000000L, 30);
+        assertMonthDays(65750400000L, 29);
+        assertMonthDays(68169600000L, 29);
+        assertMonthDays(-1L, 31);
+        assertMonthDays(-2206310400000L, 28);
+        assertMonthDays(-2208988800000L, 31);
+        assertMonthDays(949363200000L, 29);
+        assertMonthDays(951782400000L, 29);
+        assertMonthDays(-62164540800000L, 29);
+        assertMonthDays(-62162121600000L, 29);
+        assertMonthDays(-62162035200000L, 31);
+        assertMonthDays(-65320214400000L, 28);
+        assertMonthDays(-65317881600000L, 28);
+        assertMonthDays(-65317795200000L, 31);
+        assertMonthDays(-74787321600000L, 29);
+        assertMonthDays(-74784902400000L, 29);
+        assertMonthDays(-62288352000000L, 29);
+        assertMonthDays(-9223372035532800000L, 30);
+        assertEquals(31, TimeUtil.lengthOfUtcMonth(Long.MIN_VALUE));
+        assertEquals(31, TimeUtil.lengthOfUtcMonth(-9223372035619200000L));
+        assertEquals(31, TimeUtil.lengthOfUtcMonth(9223372035446400000L));
+        assertEquals(31, TimeUtil.lengthOfUtcMonth(Long.MAX_VALUE));
+        assertEquals(0L, TimeUtil.startOfUtcMonth(0L));
+        assertEquals(2678399999L, TimeUtil.endOfUtcMonth(0L));
+        assertEquals(-9223372035532800000L, TimeUtil.startOfUtcMonth(-9223372035532800000L));
+        assertEquals(9223372035446400000L, TimeUtil.startOfUtcMonth(Long.MAX_VALUE));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void lengthOfUtcMonth_doesNotChangeOverflowOfMonthStart() {
+        TimeUtil.startOfUtcMonth(Long.MIN_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void lengthOfUtcMonth_doesNotChangeOverflowOfMonthEnd() {
+        TimeUtil.endOfUtcMonth(Long.MAX_VALUE);
+    }
+
+    private static void assertMonthDays(long millis, int days) {
+        long start = TimeUtil.startOfUtcMonth(millis);
+        long end = TimeUtil.endOfUtcMonth(millis);
+        assertEquals(days, TimeUtil.lengthOfUtcMonth(millis));
+        assertEquals(days, TimeUtil.lengthOfUtcMonth(start));
+        assertEquals(days, TimeUtil.lengthOfUtcMonth(end));
+        assertEquals((long) days, (end - start + 1L) / 86400000L);
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

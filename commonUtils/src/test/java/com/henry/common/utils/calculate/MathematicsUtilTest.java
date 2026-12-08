@@ -208,4 +208,31 @@ public class MathematicsUtilTest {
     public void nextPowerOfTwo_rejectsMaxValue() {
         MathematicsUtil.nextPowerOfTwo(Long.MAX_VALUE);
     }
+
+    @Test
+    public void isPrime_rejectsNonPrimesAndAcceptsPrimes() {
+        assertFalse(MathematicsUtil.isPrime(Integer.MIN_VALUE));
+        assertFalse(MathematicsUtil.isPrime(-11));
+        assertFalse(MathematicsUtil.isPrime(-1));
+        assertFalse(MathematicsUtil.isPrime(0));
+        assertFalse(MathematicsUtil.isPrime(1));
+        assertTrue(MathematicsUtil.isPrime(2));
+        assertTrue(MathematicsUtil.isPrime(3));
+        assertFalse(MathematicsUtil.isPrime(4));
+        assertTrue(MathematicsUtil.isPrime(5));
+        assertFalse(MathematicsUtil.isPrime(9));
+        assertFalse(MathematicsUtil.isPrime(25));
+        assertFalse(MathematicsUtil.isPrime(35));
+        assertFalse(MathematicsUtil.isPrime(49));
+        assertFalse(MathematicsUtil.isPrime(121));
+        assertTrue(MathematicsUtil.isPrime(97));
+        assertFalse(MathematicsUtil.isPrime(100));
+        assertTrue(MathematicsUtil.isPrime(2147483647));
+        assertFalse(MathematicsUtil.isPrime(2147483646));
+        assertFalse(MathematicsUtil.isPrime(2147483645));
+        assertTrue(MathematicsUtil.isPowerOfTwo(8L));
+        assertFalse(MathematicsUtil.isPowerOfTwo(0L));
+        assertEquals(8L, MathematicsUtil.nextPowerOfTwo(8L));
+        assertEquals(1, MathematicsUtil.gcd(1, 1));
+    }
 }

@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -44,7 +44,7 @@ dependencies {
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -80,6 +80,16 @@ dependencies {
 - `VersionUtil.isAtMost`
 - `IpUtil.isCarrierGradeNat`
 - `RegexUtil.findAll`
+- 新类 `RomanUtil`：`toRoman`、`parse`
+- 新类 `GtinUtil`：`isValid`、`checkDigit`
+- `NamingUtil.toDotCase`
+- `ColorUtil.toRgbHex`
+- `MacUtil.isMulticast`
+- `UuidUtil.version`
+- `IsbnUtil.toIsbn10`
+- `TimeUtil.lengthOfUtcMonth`
+- `MathematicsUtil.isPrime`
+- `MediaTypeUtil.parameter`
 
 ### 新类 IbanUtil
 
@@ -881,6 +891,282 @@ RegexUtil.findAll(null, "a");      // {}
 RegexUtil.findAll(null, "[");      // {}，不编译
 RegexUtil.findAll("abc", "[");     // 抛出 PatternSyntaxException
 RegexUtil.countMatches("aaa", "aa"); // 1，原方法不变
+```
+
+### 新类 RomanUtil
+
+包名 `com.henry.common.utils.roman`。把 1 到 3999 写成标准大写罗马数字，或把这种写法解析回整数。减法组合只有 `IV`、`IX`、`XL`、`XC`、`CD`、`CM`。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。不能通过 JitPack `CommonUtils:1.0.11` 或 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
+
+#### `String toRoman(int value)`
+
+把 1 到 3999 的整数写成唯一的标准大写罗马数字。
+
+- 按 `M`、`CM`、`D`、`CD`、`C`、`XC`、`L`、`XL`、`X`、`IX`、`V`、`IV`、`I` 从大到小贪心。`4` 是 `IV`，不是 `IIII`。`1994` 是 `MCMXCIV`。
+- 小于 1、大于 3999，以及 `Integer.MIN_VALUE`、`Integer.MAX_VALUE`，抛出 `IllegalArgumentException`，消息是 `roman is out of range`。
+- 对 1 到 3999 的每个整数 n，`parse(toRoman(n))` 等于 n。
+
+#### `int parse(String text)`
+
+只接受 `toRoman` 会生成的大写形式。
+
+- 千位最多 3 个 `M`。百位是 `CM`、`CD`，或可选的一个 `D` 再加最多 3 个 `C`。十位和个位同样只接受一组标准组合。
+- `IIII`、`VV`、`IL`、`IC`、`IM`、`VX`、`LC`、`DM`，以及 `DCD`、`CDC`、`XCX`、`IXI` 都非法。
+- 不接受小写或大小写混合。不 trim。空格和其他空白都非法。
+- null 或空串抛出 `IllegalArgumentException`，消息是 `roman is empty`。其他非法文本的消息是 `roman is invalid`，不返回部分结果。
+- 成功时结果在 1 到 3999，并且 `toRoman(parse(text))` 等于 text。
+
+```java
+RomanUtil.toRoman(4);            // "IV"
+RomanUtil.toRoman(1994);         // "MCMXCIV"
+RomanUtil.toRoman(3999);         // "MMMCMXCIX"
+RomanUtil.toRoman(0);            // 抛出 IllegalArgumentException
+RomanUtil.toRoman(4000);         // 抛出 IllegalArgumentException
+RomanUtil.parse("MCMXCIV");      // 1994
+RomanUtil.parse("XIV");          // 14
+RomanUtil.parse("III");          // 3
+RomanUtil.parse(null);           // 抛出 IllegalArgumentException，roman is empty
+RomanUtil.parse("");             // 抛出 IllegalArgumentException，roman is empty
+RomanUtil.parse("xiv");          // 抛出 IllegalArgumentException，roman is invalid
+RomanUtil.parse("IIII");         // 抛出 IllegalArgumentException，roman is invalid
+RomanUtil.parse(" III");         // 抛出 IllegalArgumentException，不 trim
+RomanUtil.parse(RomanUtil.toRoman(44)); // 44
+```
+
+### 新类 GtinUtil
+
+包名 `com.henry.common.utils.gtin`。校验 GS1 GTIN-8（EAN-8）、GTIN-12（UPC-A）、GTIN-13（EAN-13）和 GTIN-14。从右往左，校验位权重是 1，其左侧一位权重是 3，再交替为 1 和 3。这不是 Luhn，也不调用 `LuhnUtil`。长度 13 时权重和 ISBN-13 相同，但不要求 978 或 979，也不去掉连字符，因此不调用 `IsbnUtil`。不加新依赖，不使用 Android API。类不能实例化。`1.0.11` 没有这个类。不能通过 JitPack `CommonUtils:1.0.11` 或 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
+
+#### `boolean isValid(String text)`
+
+判断文本是不是合法的 GTIN-8、GTIN-12、GTIN-13 或 GTIN-14。
+
+- 必须整段都是 `0-9`，长度恰好是 8、12、13 或 14。前导零有意义，`00000000` 和 `0000000000000` 合法。
+- 不 trim。空格、连字符、字母和全角数字都非法。带连字符的 ISBN 在这里返回 false。
+- null、空串、长度不对或校验位错误时返回 false，不抛异常。
+
+#### `int checkDigit(String payload)`
+
+计算校验位。payload 只能是数字，长度恰好是 7、11、12 或 13。
+
+- 对任意合法 payload，`isValid(payload + checkDigit(payload))` 为 true。返回值是 0 到 9。
+- null、空串、含非数字，或长度不是这四档（包括已经带校验位的完整号码）抛出 `IllegalArgumentException`，消息是 `gtin payload is invalid`。不 trim。
+
+```java
+GtinUtil.isValid("96385074");                 // true，GTIN-8
+GtinUtil.isValid("036000291452");             // true，GTIN-12
+GtinUtil.isValid("4006381333931");            // true，GTIN-13
+GtinUtil.isValid("00012345678905");           // true，GTIN-14
+GtinUtil.isValid("9780306406157");            // true，同时是 ISBN-13
+GtinUtil.isValid("978-0-306-40615-7");        // false，不去掉连字符
+GtinUtil.isValid("0000000000000");            // true，但不是合法 ISBN
+GtinUtil.isValid("96385075");                 // false，校验位错误
+GtinUtil.isValid(null);                       // false
+GtinUtil.isValid(" 96385074");                // false，不 trim
+GtinUtil.checkDigit("9638507");               // 4
+GtinUtil.checkDigit("978030640615");          // 7
+GtinUtil.checkDigit("96385074");              // 抛出 IllegalArgumentException
+IsbnUtil.isValid("978-0-306-40615-7");        // true，原方法不变
+LuhnUtil.isValid("96385074");                 // false，算法不同
+```
+
+### NamingUtil 新增
+
+已有的 `toSnakeCase`、`toCamelCase`、`toKebabCase`、`toPascalCase` 和 `toConstantCase` 没有变化。点没有被加入分隔符。
+
+#### `String toDotCase(String text)`
+
+按与 `toKebabCase` 相同的分段，用 `.` 连接成小写点分形式。
+
+- `HelloWorld`、`hello_world` 和 `hello-world` 都得到 `hello.world`。
+- 输入里的点不是分隔符。`hello.world` 仍是 `hello.world`，`a..b` 仍是 `a..b`。
+- 连续大写不拆开。`XMLParser` 得到 `xmlparser`，`getHTTPResponse` 得到 `get.httpresponse`。
+- null，或去掉分隔后没有内容时返回空串。
+
+```java
+NamingUtil.toDotCase("HelloWorld");       // "hello.world"
+NamingUtil.toDotCase("hello_world");      // "hello.world"
+NamingUtil.toDotCase("hello-world");      // "hello.world"
+NamingUtil.toDotCase("getHTTPResponse");  // "get.httpresponse"
+NamingUtil.toDotCase("a..b");             // "a..b"
+NamingUtil.toDotCase(null);               // ""
+NamingUtil.toKebabCase("HelloWorld");     // "hello-world"，原方法不变
+NamingUtil.toSnakeCase("hello.world");    // "hello.world"，点仍然不是分隔符
+```
+
+### ColorUtil 新增
+
+已有的 `parse` 和 `toHex` 没有变化。
+
+#### `String toRgbHex(int color)`
+
+把 ARGB int 写成大写 `#RRGGBB`，共 7 个字符，丢掉 alpha。
+
+- `toRgbHex(0)` 和 `toRgbHex(0xFF000000)` 都是 `#000000`。`toRgbHex(0x80FF00AA)` 是 `#FF00AA`。
+- 对任意 int n，`parse(toRgbHex(n))` 等于把 n 的 alpha 改成 `FF`。
+- `toHex` 仍然返回 9 个字符的 `#AARRGGBB`。
+
+```java
+ColorUtil.toRgbHex(0x80FF00AA);                 // "#FF00AA"
+ColorUtil.toRgbHex(0);                          // "#000000"
+ColorUtil.toRgbHex(0xFF000000);                 // "#000000"
+ColorUtil.parse(ColorUtil.toRgbHex(0x80FF00AA)); // 0xFFFF00AA
+ColorUtil.toHex(0x80FF00AA);                    // "#80FF00AA"，原方法不变
+ColorUtil.parse("#0F8");                        // 0xFF00FF88，原方法不变
+```
+
+### MacUtil 新增
+
+已有的 `isValid` 和 `normalize` 没有变化。这不是 `IpUtil.isMulticast`。
+
+#### `boolean isMulticast(String text)`
+
+判断合法 MAC 的 I/G 位是否为组地址。首字节最低位是 1 时返回 true，包括广播 `ff:ff:ff:ff:ff:ff`。
+
+- `01:00:5e:00:00:01` 和 `33:33:00:00:00:01` 返回 true。`02:00:00:00:00:00` 是本地管理单播，返回 false。
+- 文本必须先通过 `isValid`。null、空串、空白、长度不对或非法字符返回 false，不抛异常，也不 trim。
+
+```java
+MacUtil.isMulticast("ff:ff:ff:ff:ff:ff");     // true
+MacUtil.isMulticast("01:00:5e:00:00:01");     // true
+MacUtil.isMulticast("33:33:00:00:00:01");     // true
+MacUtil.isMulticast("02:00:00:00:00:00");     // false
+MacUtil.isMulticast("aa:bb:cc:dd:ee:ff");     // false
+MacUtil.isMulticast(null);                    // false
+MacUtil.isMulticast(" ff:ff:ff:ff:ff:ff");    // false
+MacUtil.isValid("ff:ff:ff:ff:ff:ff");         // true，原方法不变
+MacUtil.normalize("01-00-5E-00-00-01");       // "01:00:5e:00:00:01"
+IpUtil.isMulticast("224.0.0.1");              // true，这是 IPv4，不是 MAC
+```
+
+### UuidUtil 新增
+
+已有的 `random`、`isValid`、`normalize` 和 `toCompact` 没有变化。
+
+#### `int version(String text)`
+
+返回第三组的高 4 位，范围 0 到 15。
+
+- 接受的输入与 `normalize` 相同：带连字符的标准形式，或恰好 32 位十六进制且没有连字符。大小写不敏感。
+- nil UUID 返回 0。半字节是 `f` 时返回 15。不检查 variant，也不限制版本必须是 1 到 5。
+- null、空串、空白、长度或字符不合法时抛出 `IllegalArgumentException`。不 trim。
+- 无连字符的 32 位文本调用 `isValid` 仍然返回 false。
+
+```java
+UuidUtil.version("00000000-0000-4000-8000-000000000000"); // 4
+UuidUtil.version("00000000-0000-0000-0000-000000000000"); // 0
+UuidUtil.version("00000000-0000-F000-0000-000000000000"); // 15
+UuidUtil.version("00000000000040008000000000000000");     // 4
+UuidUtil.isValid("00000000000040008000000000000000");     // false，原方法不变
+UuidUtil.version(null);                                   // 抛出 IllegalArgumentException
+UuidUtil.version("00000000-0000-4000-8000-000000000000 "); // 抛出 IllegalArgumentException
+UuidUtil.normalize("00000000-0000-4000-8000-000000000000"); // 原样小写
+```
+
+### IsbnUtil 新增
+
+已有的 `isValid` 和 `toIsbn13` 没有变化。
+
+#### `String toIsbn10(String text)`
+
+把可转换的 ISBN 收成 10 位，不含连字符。校验位为 10 时写成大写 `X`。
+
+- 合法 ISBN-10 去掉分隔符后重算校验位。`080442957x` 得到 `080442957X`。
+- 前缀 `978` 的合法 ISBN-13 去掉 `978`，用前 9 位重算 ISBN-10 校验位。`978-0-306-40615-7` 得到 `0306406152`。
+- 前缀 `979` 的合法 ISBN-13 不能转换，抛出 `IllegalArgumentException`，消息是 `isbn cannot be converted to isbn-10`。
+- 其他非法输入抛出 `IllegalArgumentException`，消息是 `isbn is invalid`。不 trim。
+
+```java
+IsbnUtil.toIsbn10("978-0-306-40615-7"); // "0306406152"
+IsbnUtil.toIsbn10("0-306-40615-2");     // "0306406152"
+IsbnUtil.toIsbn10("080442957x");        // "080442957X"
+IsbnUtil.toIsbn10("9780804429573");     // "080442957X"
+IsbnUtil.toIsbn13(IsbnUtil.toIsbn10("9780306406157")); // "9780306406157"
+IsbnUtil.toIsbn10("9791234567896");     // 抛出 IllegalArgumentException
+IsbnUtil.toIsbn10(null);                // 抛出 IllegalArgumentException
+IsbnUtil.toIsbn13("0-306-40615-2");     // "9780306406157"，原方法不变
+IsbnUtil.isValid("9791234567896");      // true，原方法不变
+```
+
+### TimeUtil 新增
+
+已有的 `startOfUtcMonth`、`endOfUtcMonth`、`startOfUtcYear` 和 `endOfUtcYear` 没有变化。
+
+#### `int lengthOfUtcMonth(long millis)`
+
+返回 millis 所在 UTC 月的天数，只可能是 28、29、30 或 31。
+
+- 日历与 `startOfUtcMonth` 相同：proleptic Gregorian，一天 86400000 毫秒，日界是 floor。不使用设备时区，不考虑闰秒，也不使用 `java.time`。
+- 2 月在年份能被 4 整除、且不能被 100 整除或能被 400 整除时是 29 天。公元 0 年和公元前 400 年是闰年，1900 和公元前 100 年不是。4、6、9、11 月是 30 天，其余是 31 天。
+- 月起点和终点都能放进 long 时，天数等于 `(endOfUtcMonth(millis) - startOfUtcMonth(millis) + 1) / 86400000`。
+- 本方法不调用那两个方法。它们因溢出抛出 `ArithmeticException` 时，本方法仍然返回天数，包括 `Long.MIN_VALUE` 和 `Long.MAX_VALUE`。
+
+```java
+TimeUtil.lengthOfUtcMonth(0L);                     // 31，1970-01
+TimeUtil.lengthOfUtcMonth(2678400000L);            // 28，1970-02
+TimeUtil.lengthOfUtcMonth(7776000000L);            // 30，1970-04
+TimeUtil.lengthOfUtcMonth(68169600000L);           // 29，1972-02-29
+TimeUtil.lengthOfUtcMonth(-2206310400000L);        // 28，1900-02
+TimeUtil.lengthOfUtcMonth(951782400000L);          // 29，2000-02-29
+TimeUtil.lengthOfUtcMonth(-62164540800000L);       // 29，公元 0 年 2 月
+TimeUtil.lengthOfUtcMonth(-65320214400000L);       // 28，公元前 100 年 2 月
+TimeUtil.lengthOfUtcMonth(Long.MIN_VALUE);         // 31
+TimeUtil.lengthOfUtcMonth(Long.MAX_VALUE);         // 31
+TimeUtil.startOfUtcMonth(Long.MIN_VALUE);          // 抛出 ArithmeticException，原方法不变
+TimeUtil.endOfUtcMonth(Long.MAX_VALUE);            // 抛出 ArithmeticException，原方法不变
+TimeUtil.endOfUtcMonth(0L);                       // 2678399999，原方法不变
+```
+
+### MathematicsUtil 新增
+
+已有的 `isPowerOfTwo`、`gcd`、`lcm` 和 `nextPowerOfTwo` 没有变化。
+
+#### `boolean isPrime(int value)`
+
+判断 int 是不是素数。大于 1，且不能被 1 和自身以外的正整数整除。
+
+- `2` 和 `3` 返回 true。小于等于 1 的数返回 false，包括 0、1、负数和 `Integer.MIN_VALUE`。不抛异常。
+- `Integer.MAX_VALUE` 是素数，返回 true。
+
+```java
+MathematicsUtil.isPrime(2);              // true
+MathematicsUtil.isPrime(97);             // true
+MathematicsUtil.isPrime(2147483647);     // true
+MathematicsUtil.isPrime(1);              // false
+MathematicsUtil.isPrime(0);              // false
+MathematicsUtil.isPrime(-11);            // false
+MathematicsUtil.isPrime(Integer.MIN_VALUE); // false
+MathematicsUtil.isPrime(9);              // false
+MathematicsUtil.isPowerOfTwo(8L);        // true，原方法不变
+MathematicsUtil.nextPowerOfTwo(8L);      // 8，原方法不变
+```
+
+### MediaTypeUtil 新增
+
+已有的 `parse` 和 `matches` 没有变化。它们仍然不解释参数，也不做通配匹配。
+
+#### `String parameter(String header, String name)`
+
+读取第一个同名参数的值。参数名按 ASCII 大小写不敏感比较。
+
+- header 必须能被 `parse` 接受，否则返回空串。name 为 null、空串或不是 token 时返回空串。
+- token 值按原文返回。`charset=UTF-8` 得到 `UTF-8`。引号值去掉引号并还原反斜杠。`charset="a\"b"` 得到 `a"b`。
+- `=` 两侧不允许空白。token 值不能为空，也不能含 `/`。斜杠必须放进引号，例如 `boundary="a/b"`。未加引号的 `boundary=a/b` 返回空串，但 `parse` 仍然返回 `multipart/form-data`。
+- 参数区必须一直合法到结尾。同名参数返回第一处。没有该参数、引号值为空，或后面的参数非法时，都返回空串。
+- 不 trim 整个 header。首尾空白与 `parse` 一样直接拒绝。
+
+```java
+MediaTypeUtil.parameter("application/json; charset=UTF-8", "charset"); // "UTF-8"
+MediaTypeUtil.parameter("text/plain; CharSet=utf-8", "charset");       // "utf-8"
+MediaTypeUtil.parameter("text/plain; charset=\"a\\\"b\"", "charset");  // a"b
+MediaTypeUtil.parameter("multipart/form-data; boundary=\"a/b\"", "boundary"); // "a/b"
+MediaTypeUtil.parameter("text/plain; charset=utf-8; charset=ascii", "charset"); // "utf-8"
+MediaTypeUtil.parameter("application/json", "charset");                // ""
+MediaTypeUtil.parameter("application/json; charset=utf-8 ", "charset"); // ""
+MediaTypeUtil.parameter("multipart/form-data; boundary=a/b", "boundary"); // ""
+MediaTypeUtil.parameter(null, "charset");                              // ""
+MediaTypeUtil.parse("application/json; charset=UTF-8");                // "application/json"，原方法不变
+MediaTypeUtil.parse("multipart/form-data; boundary=a/b");              // "multipart/form-data"
+MediaTypeUtil.matches("text/plain; charset=UTF-8", "text/plain");      // true，原方法不变
 ```
 
 ## 1.0.11 新增

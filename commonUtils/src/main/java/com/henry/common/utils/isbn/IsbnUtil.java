@@ -1,7 +1,8 @@
 package com.henry.common.utils.isbn;
 
 /**
- * ISBN-10 与 ISBN-13 校验，以及 ISBN-10 到 ISBN-13 的转换。
+ * ISBN-10 与 ISBN-13 校验，以及 ISBN-10 与 978 前缀 ISBN-13 的互相转换。
+ * 979 前缀的 ISBN-13 不能转成 ISBN-10。
  * 允许去掉连字符和内部空格后再判断，不 trim 首尾空格，也不折叠其他空白。
  * 不使用 Android API。类不能实例化。
  */
@@ -51,6 +52,45 @@ public class IsbnUtil {
         }
         int check = (10 - (sum % 10)) % 10;
         return body + (char) ('0' + check);
+    }
+
+    /**
+     * 按与 {@link #isValid(String)} 相同的规则识别 ISBN，并返回 10 位 ISBN-10。
+     * 已经是合法 ISBN-10 时，返回去掉分隔符的 10 位文本，校验位 {@code x} 会写成大写 {@code X}。
+     * 合法且前缀为 {@code 978} 的 ISBN-13，去掉 {@code 978} 后用前 9 位重算 ISBN-10 校验位。
+     * 前缀为 {@code 979} 的合法 ISBN-13 不能转换，抛出 {@link IllegalArgumentException}。
+     * 其他非法输入同样抛出 {@link IllegalArgumentException}，不返回残缺号码。
+     * 不改变 {@link #isValid(String)} 和 {@link #toIsbn13(String)}。
+     *
+     * @param text 待转换的文本，必须是可转换的合法 ISBN
+     * @return 10 位 ISBN-10，不含连字符或空格；校验位为 10 时用大写 {@code X}
+     */
+    public static String toIsbn10(String text) {
+        String canonical = canonical(text);
+        if (canonical == null) {
+            throw new IllegalArgumentException("isbn is invalid");
+        }
+        String body9;
+        if (canonical.length() == 10) {
+            body9 = canonical.substring(0, 9);
+        } else if (canonical.charAt(2) == '8') {
+            body9 = canonical.substring(3, 12);
+        } else {
+            throw new IllegalArgumentException("isbn cannot be converted to isbn-10");
+        }
+        return body9 + isbn10Check(body9);
+    }
+
+    private static char isbn10Check(String body9) {
+        int sum = 0;
+        for (int i = 0; i < 9; i++) {
+            sum += (body9.charAt(i) - '0') * (10 - i);
+        }
+        int check = (11 - (sum % 11)) % 11;
+        if (check == 10) {
+            return 'X';
+        }
+        return (char) ('0' + check);
     }
 
     private static String canonical(String text) {

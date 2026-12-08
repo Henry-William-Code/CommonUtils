@@ -66,6 +66,26 @@ public class ColorUtil {
         return new String(out);
     }
 
+    /**
+     * 把 ARGB int 写成大写 {@code #RRGGBB}，共 7 个字符，丢掉 alpha。
+     * {@code toRgbHex(0)} 和 {@code toRgbHex(0xFF000000)} 都是 {@code #000000}。
+     * {@code toRgbHex(0x80FF00AA)} 是 {@code #FF00AA}。alpha 为 0 时也不补成不透明，只是不写进结果。
+     * 对任意 int {@code n}，{@code parse(toRgbHex(n))} 等于把 n 的 alpha 改成 {@code FF} 后的值。
+     * 不修改 {@link #toHex(int)}：{@code toHex} 仍然返回 9 个字符的 {@code #AARRGGBB}。
+     *
+     * @param color ARGB int
+     * @return 7 个字符的大写 RGB 颜色
+     */
+    public static String toRgbHex(int color) {
+        char[] out = new char[7];
+        out[0] = '#';
+        for (int i = 0; i < 6; i++) {
+            int shift = (5 - i) * 4;
+            out[i + 1] = HEX[(color >>> shift) & 0xf];
+        }
+        return new String(out);
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

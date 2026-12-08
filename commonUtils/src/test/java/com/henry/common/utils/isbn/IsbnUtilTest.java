@@ -94,6 +94,57 @@ public class IsbnUtilTest {
         assertIllegal("ISBN 9780306406157");
     }
 
+    @Test
+    public void toIsbn10_converts978AndKeepsIsbn10() {
+        assertEquals("0306406152", IsbnUtil.toIsbn10("978-0-306-40615-7"));
+        assertEquals("0306406152", IsbnUtil.toIsbn10("9780306406157"));
+        assertEquals("0306406152", IsbnUtil.toIsbn10("0-306-40615-2"));
+        assertEquals("0306406152", IsbnUtil.toIsbn10("0 306 40615 2"));
+        assertEquals("0201530821", IsbnUtil.toIsbn10("978-0-201-53082-7"));
+        assertEquals("0201530821", IsbnUtil.toIsbn10("0-201-53082-1"));
+        assertEquals("080442957X", IsbnUtil.toIsbn10("080442957x"));
+        assertEquals("080442957X", IsbnUtil.toIsbn10("0-8044-2957-X"));
+        assertEquals("080442957X", IsbnUtil.toIsbn10("9780804429573"));
+        assertEquals("9780306406157", IsbnUtil.toIsbn13(IsbnUtil.toIsbn10("978-0-306-40615-7")));
+        assertEquals("080442957X", IsbnUtil.toIsbn10(IsbnUtil.toIsbn13("080442957x")));
+        assertTrue(IsbnUtil.isValid(IsbnUtil.toIsbn10("9780306406157")));
+        assertEquals(10, IsbnUtil.toIsbn10("978-0-306-40615-7").length());
+        assertEquals(-1, IsbnUtil.toIsbn10("0-306-40615-2").indexOf('-'));
+        assertTrue(IsbnUtil.isValid("9791234567896"));
+        assertEquals("9791234567896", IsbnUtil.toIsbn13("9791234567896"));
+        assertFalse(IsbnUtil.isValid("978-0-306-40615-6"));
+        assertCannotConvert("9791234567896");
+        assertCannotConvert("979-1-234-56789-6");
+        assertIsbn10Illegal(null);
+        assertIsbn10Illegal("");
+        assertIsbn10Illegal(" ");
+        assertIsbn10Illegal("030640615");
+        assertIsbn10Illegal("0-306-40615-3");
+        assertIsbn10Illegal("978-0-306-40615-6");
+        assertIsbn10Illegal("9771234567898");
+        assertIsbn10Illegal(" 9780306406157");
+        assertIsbn10Illegal("9780306406157 ");
+        assertIsbn10Illegal("978\t0306406157");
+    }
+
+    private static void assertCannotConvert(String text) {
+        try {
+            IsbnUtil.toIsbn10(text);
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertEquals("isbn cannot be converted to isbn-10", expected.getMessage());
+        }
+    }
+
+    private static void assertIsbn10Illegal(String text) {
+        try {
+            IsbnUtil.toIsbn10(text);
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            assertEquals("isbn is invalid", expected.getMessage());
+        }
+    }
+
     private static void assertIllegal(String text) {
         try {
             IsbnUtil.toIsbn13(text);

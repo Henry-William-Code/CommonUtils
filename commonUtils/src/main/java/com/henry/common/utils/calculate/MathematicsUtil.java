@@ -226,4 +226,32 @@ public class MathematicsUtil {
         }
         return 1L << shift;
     }
+
+    /**
+     * 判断 int 是不是素数。
+     * 素数是大于 1、且不能被 1 和自身以外的正整数整除的整数。{@code 2} 和 {@code 3} 返回 true。
+     * 小于等于 1 的数返回 false，包括 0、1、负数和 {@link Integer#MIN_VALUE}。不抛异常。
+     * {@link Integer#MAX_VALUE} 是素数，返回 true。偶数和 3 的倍数在试除前排除。
+     * 不修改 {@link #isPowerOfTwo(long)}、{@link #gcd(int, int)}、{@link #lcm(int, int)} 和 {@link #nextPowerOfTwo(long)}。
+     *
+     * @param value 原值
+     * @return 素数时返回 true
+     */
+    public static boolean isPrime(int value) {
+        if (value <= 1) {
+            return false;
+        }
+        if (value <= 3) {
+            return true;
+        }
+        if ((value & 1) == 0 || value % 3 == 0) {
+            return false;
+        }
+        for (int i = 5; (long) i * (long) i <= value; i += 6) {
+            if (value % i == 0 || value % (i + 2) == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

@@ -86,6 +86,27 @@ public class UuidUtil {
                 + normalized.substring(24, 36);
     }
 
+    /**
+     * 返回 UUID 第三组的高 4 位，也就是版本半字节。
+     * 标准文本 {@code xxxxxxxx-xxxx-Mxxx-xxxx-xxxxxxxxxxxx} 里的 {@code M} 转成 0 到 15。
+     * 接受的输入与 {@link #normalize(String)} 相同：{@link #isValid(String)} 接受的带连字符形式，
+     * 以及恰好 32 位十六进制且没有连字符的文本。大小写不敏感。
+     * 全 0 的 nil UUID 返回 0。版本半字节是 {@code f} 时返回 15。本方法不检查 variant，也不限制版本必须是 1 到 5。
+     * null、空串、只含空白、长度或字符不合法、连字符位置不对时抛出 {@link IllegalArgumentException}。不 trim。
+     * 不修改 {@link #isValid(String)}：无连字符的 32 位文本仍然不是合法 UUID。也不修改 {@link #normalize(String)} 和 {@link #toCompact(String)}。
+     *
+     * @param text 待读取的 UUID 文本，不能为 null
+     * @return 0 到 15 的版本半字节
+     */
+    public static int version(String text) {
+        String normalized = normalize(text);
+        char digit = normalized.charAt(14);
+        if (digit >= '0' && digit <= '9') {
+            return digit - '0';
+        }
+        return digit - 'a' + 10;
+    }
+
     private static boolean isHex(String text) {
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);

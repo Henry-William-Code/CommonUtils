@@ -48,6 +48,27 @@ public class MacUtil {
         return new String(out);
     }
 
+    /**
+     * 判断合法 MAC 地址的 I/G 位是否为组地址。
+     * IEEE 802 把首字节的最低位当作 I/G 位：1 是组地址（多播，包含广播 {@code ff:ff:ff:ff:ff:ff}），0 是单播。
+     * 这不是 {@code IpUtil.isMulticast}。IPv4 多播 MAC 通常以 {@code 01:00:5e} 开头，IPv6 多播 MAC 通常以 {@code 33:33} 开头，
+     * 但本方法只看这一位，不识别这些 OUI。
+     * 本地管理位是首字节的次低位。{@code 02:00:00:00:00:00} 是本地管理单播，返回 false。
+     * {@code 03:00:00:00:00:00} 同时置了 I/G 位，返回 true。
+     * 文本必须先通过 {@link #isValid(String)}。null、空串、空白、长度不对或非法字符返回 false，不抛异常，也不 trim。
+     * 不修改 {@link #isValid(String)} 和 {@link #normalize(String)}。
+     *
+     * @param text MAC 地址，允许为 null
+     * @return 合法且 I/G 位为 1 时返回 true
+     */
+    public static boolean isMulticast(String text) {
+        int[] octets = parse(text);
+        if (octets == null) {
+            return false;
+        }
+        return (octets[0] & 0x01) != 0;
+    }
+
     private static int[] parse(String text) {
         if (text == null || text.length() == 0) {
             return null;

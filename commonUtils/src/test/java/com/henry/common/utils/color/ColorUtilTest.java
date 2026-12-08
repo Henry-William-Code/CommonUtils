@@ -105,4 +105,25 @@ public class ColorUtilTest {
             }
         }
     }
+
+    @Test
+    public void toRgbHex_dropsAlphaAndKeepsToHex() {
+        assertEquals("#000000", ColorUtil.toRgbHex(0));
+        assertEquals("#000000", ColorUtil.toRgbHex(0xFF000000));
+        assertEquals("#000000", ColorUtil.toRgbHex(Integer.MIN_VALUE));
+        assertEquals("#FFFFFF", ColorUtil.toRgbHex(0xFFFFFFFF));
+        assertEquals("#FFFFFF", ColorUtil.toRgbHex(0x00FFFFFF));
+        assertEquals("#FF00AA", ColorUtil.toRgbHex(0x80FF00AA));
+        assertEquals("#ABCDEF", ColorUtil.toRgbHex(0x00ABCDEF));
+        assertEquals("#ABCDEF", ColorUtil.toRgbHex(0xFFABCDEF));
+        assertEquals("#000001", ColorUtil.toRgbHex(0x00000001));
+        assertEquals("#000001", ColorUtil.toRgbHex(0x01000001));
+        assertEquals(7, ColorUtil.toRgbHex(0x80FF00AA).length());
+        assertEquals(0xFFFF00AA, ColorUtil.parse(ColorUtil.toRgbHex(0x80FF00AA)));
+        assertEquals(0xFF000000, ColorUtil.parse(ColorUtil.toRgbHex(0)));
+        assertEquals(0xFFFFFFFF, ColorUtil.parse(ColorUtil.toRgbHex(0x00FFFFFF)));
+        assertEquals("#80FF00AA", ColorUtil.toHex(0x80FF00AA));
+        assertEquals("#00000000", ColorUtil.toHex(0));
+        assertEquals(0xFF00FF88, ColorUtil.parse("#0F8"));
+    }
 }

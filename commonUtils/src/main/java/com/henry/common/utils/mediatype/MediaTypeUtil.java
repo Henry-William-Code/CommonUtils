@@ -1,8 +1,8 @@
 package com.henry.common.utils.mediatype;
 
 /**
- * HTTP Content-Type / media type 的 type/subtype 解析。
- * 只取出 type 和 subtype，不解释参数，也不做通配匹配。
+ * HTTP Content-Type / media type 的 type/subtype 解析，以及参数读取。
+ * {@link #parse(String)} 和 {@link #matches(String, String)} 仍然只比较 type/subtype，不做通配匹配。
  * 不加新依赖，不使用 Android API。类不能实例化。
  */
 public class MediaTypeUtil {
@@ -89,6 +89,193 @@ public class MediaTypeUtil {
             return false;
         }
         return parsedHeader.equals(parsedExpected);
+    }
+
+    /**
+     * 读取 Content-Type 里第一个同名参数的值。
+     * 参数名按 ASCII 大小写不敏感比较。token 值按原文返回，保留大小写；引号值去掉引号，并把反斜杠转义还原。
+     * {@code charset=UTF-8} 得到 {@code UTF-8}，{@code charset="a\"b"} 得到 {@code a"b}。
+     * header 必须能被 {@link #parse(String)} 接受。null、空串、首尾空白、type/subtype 非法时返回空串。
+     * name 为 null、空串，或不是 RFC 7230 token 时返回空串。
+     * 参数语法是可选空白、{@code ;}、可选空白，然后 {@code token "=" (token / quoted-string)}。
+     * {@code =} 两侧不允许空白。token 值不能为空，也不能含 {@code /}。需要斜杠时必须写成引号值，例如 {@code boundary="a/b"}。
+     * 引号值里反斜杠转义下一个任意字符；引号未闭合或反斜杠位于末尾时，整个参数区视为非法。
+     * 参数区必须一直合法到结尾。找到目标之后，后面的参数仍然要合法，否则返回空串，不返回残缺值。
+     * 同名参数出现多次时返回第一处。没有该参数、引号值为空、或参数区非法时都返回空串。
+     * 空白规则与 {@link #parse(String)} 相同，按 {@link Character#isWhitespace(char)} 判断。不 trim 整个 header。
+     * 不修改 {@link #parse(String)} 和 {@link #matches(String, String)}。
+     *
+     * @param header Content-Type 文本，允许为 null
+     * @param name   参数名，允许为 null
+     * @return 参数值；缺失、非法或空值时返回空串
+     */
+    public static String parameter(String header, String name) {
+        if (header == null || name == null || !isTokenString(name)) {
+            return "";
+        }
+        int start = parameterStart(header);
+        if (start < 0 || start >= header.length()) {
+            return "";
+        }
+        String found = null;
+        int index = start;
+        int length = header.length();
+        while (index < length) {
+            while (index < length && Character.isWhitespace(header.charAt(index))) {
+                index++;
+            }
+            if (index >= length) {
+                return "";
+            }
+            int nameStart = index;
+            while (index < length && isToken(header.charAt(index))) {
+                index++;
+            }
+            if (index == nameStart || index >= length || header.charAt(index) != '=') {
+                return "";
+            }
+            int nameEnd = index;
+            index++;
+            if (index >= length) {
+                return "";
+            }
+            String value;
+            if (header.charAt(index) == '"') {
+                int[] end = new int[1];
+                value = readQuoted(header, index, end);
+                if (value == null) {
+                    return "";
+                }
+                index = end[0];
+            } else {
+                int valueStart = index;
+                while (index < length && isToken(header.charAt(index))) {
+                    index++;
+                }
+                if (index == valueStart) {
+                    return "";
+                }
+                value = header.substring(valueStart, index);
+            }
+            if (found == null && equalsTokenIgnoreCase(header, nameStart, nameEnd, name)) {
+                found = value;
+            }
+            if (index == length) {
+                return found == null ? "" : found;
+            }
+            while (index < length && Character.isWhitespace(header.charAt(index))) {
+                index++;
+            }
+            if (index >= length || header.charAt(index) != ';') {
+                return "";
+            }
+            index++;
+            if (index >= length) {
+                return "";
+            }
+        }
+        return found == null ? "" : found;
+    }
+
+    /**
+     * @return 第一个 {@code ;} 之后的下标；没有参数时返回文本长度；{@link #parse(String)} 会拒绝时返回 -1
+     */
+    private static int parameterStart(String header) {
+        if (header.length() == 0) {
+            return -1;
+        }
+        int length = header.length();
+        if (Character.isWhitespace(header.charAt(0)) || Character.isWhitespace(header.charAt(length - 1))) {
+            return -1;
+        }
+        int slash = -1;
+        for (int i = 0; i < length; i++) {
+            char current = header.charAt(i);
+            if (current == '/') {
+                slash = i;
+                break;
+            }
+            if (!isToken(current)) {
+                return -1;
+            }
+        }
+        if (slash <= 0) {
+            return -1;
+        }
+        int subtypeStart = slash + 1;
+        if (subtypeStart >= length || !isToken(header.charAt(subtypeStart))) {
+            return -1;
+        }
+        int subtypeEnd = subtypeStart + 1;
+        while (subtypeEnd < length && isToken(header.charAt(subtypeEnd))) {
+            subtypeEnd++;
+        }
+        if (subtypeEnd == length) {
+            return length;
+        }
+        int cursor = subtypeEnd;
+        while (cursor < length && Character.isWhitespace(header.charAt(cursor))) {
+            cursor++;
+        }
+        if (cursor >= length || header.charAt(cursor) != ';') {
+            return -1;
+        }
+        return cursor + 1;
+    }
+
+    private static String readQuoted(String text, int quoteIndex, int[] endOut) {
+        StringBuilder out = new StringBuilder();
+        int index = quoteIndex + 1;
+        int length = text.length();
+        while (index < length) {
+            char current = text.charAt(index);
+            if (current == '"') {
+                endOut[0] = index + 1;
+                return out.toString();
+            }
+            if (current == '\\') {
+                if (index + 1 >= length) {
+                    return null;
+                }
+                out.append(text.charAt(index + 1));
+                index += 2;
+                continue;
+            }
+            out.append(current);
+            index++;
+        }
+        return null;
+    }
+
+    private static boolean isTokenString(String text) {
+        if (text.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            if (!isToken(text.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean equalsTokenIgnoreCase(String header, int start, int end, String name) {
+        if (end - start != name.length()) {
+            return false;
+        }
+        for (int i = 0; i < name.length(); i++) {
+            if (toLowerAscii(header.charAt(start + i)) != toLowerAscii(name.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static char toLowerAscii(char current) {
+        if (current >= 'A' && current <= 'Z') {
+            return (char) (current + ('a' - 'A'));
+        }
+        return current;
     }
 
     private static void appendLower(StringBuilder builder, String text, int from, int to) {

@@ -137,6 +137,39 @@ public class NamingUtilTest {
         assertEquals("Xmlparser", NamingUtil.toPascalCase("XMLParser"));
     }
 
+    @Test
+    public void toDotCase_joinsTheSameSegmentsWithDots() {
+        assertEquals("", NamingUtil.toDotCase(null));
+        assertEquals("", NamingUtil.toDotCase(""));
+        assertEquals("", NamingUtil.toDotCase("---"));
+        assertEquals("", NamingUtil.toDotCase(" _- "));
+        assertEquals("...", NamingUtil.toDotCase("..."));
+        assertEquals("hello.world", NamingUtil.toDotCase("HelloWorld"));
+        assertEquals("hello.world", NamingUtil.toDotCase("helloWorld"));
+        assertEquals("hello.world", NamingUtil.toDotCase("hello_world"));
+        assertEquals("hello.world", NamingUtil.toDotCase("hello-world"));
+        assertEquals("hello.world", NamingUtil.toDotCase("hello world"));
+        assertEquals("hello.world", NamingUtil.toDotCase("__hello__world__"));
+        assertEquals("hello.world", NamingUtil.toDotCase("hello.world"));
+        assertEquals("hello.world", NamingUtil.toDotCase("Hello.World"));
+        assertEquals("a..b", NamingUtil.toDotCase("a..b"));
+        assertEquals("a..b", NamingUtil.toDotCase("A..B"));
+        assertEquals("xmlparser", NamingUtil.toDotCase("XMLParser"));
+        assertEquals("get.httpresponse", NamingUtil.toDotCase("getHTTPResponse"));
+        assertEquals("hello2.world", NamingUtil.toDotCase("hello2World"));
+        assertEquals("a1.b", NamingUtil.toDotCase("A1B"));
+        String[] samples = new String[] {
+                null, "", "HelloWorld", "helloWorld", "XMLParser", "getHTTPResponse",
+                "hello_world", "hello-world", "  hello  world ", "hello2World", "A1B"
+        };
+        for (int i = 0; i < samples.length; i++) {
+            assertEquals(NamingUtil.toSnakeCase(samples[i]).replace('_', '.'), NamingUtil.toDotCase(samples[i]));
+        }
+        assertEquals("hello-world", NamingUtil.toKebabCase("HelloWorld"));
+        assertEquals("HELLO_WORLD", NamingUtil.toConstantCase("HelloWorld"));
+        assertEquals("hello.world", NamingUtil.toCamelCase("hello.world"));
+    }
+
     private static String toAsciiUpper(String text) {
         StringBuilder out = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {

@@ -109,6 +109,43 @@ public class UuidUtilTest {
         assertFalse(UuidUtil.isValid("550e8400e29b41d4a716446655440000"));
     }
 
+    @Test
+    public void version_readsTheThirdGroupNibble() {
+        assertEquals(0, UuidUtil.version("00000000-0000-0000-0000-000000000000"));
+        assertEquals(1, UuidUtil.version("00000000-0000-1000-0000-000000000000"));
+        assertEquals(4, UuidUtil.version("00000000-0000-4000-8000-000000000000"));
+        assertEquals(4, UuidUtil.version("00000000-0000-4000-8000-000000000000".toUpperCase()));
+        assertEquals(6, UuidUtil.version("00112233-4455-6677-8899-aabbccddeeff"));
+        assertEquals(15, UuidUtil.version("00000000-0000-f000-0000-000000000000"));
+        assertEquals(15, UuidUtil.version("00000000-0000-F000-0000-000000000000"));
+        assertEquals(15, UuidUtil.version("000000000000f0000000000000000000"));
+        assertEquals(4, UuidUtil.version("00000000000040008000000000000000"));
+        assertEquals(4, UuidUtil.version(UuidUtil.random()));
+        assertFalse(UuidUtil.isValid("00000000000040008000000000000000"));
+        assertFalse(UuidUtil.isValid("00000000-0000-f000-0000-000000000000 "));
+        assertEquals("00000000-0000-4000-8000-000000000000",
+                UuidUtil.normalize("00000000-0000-4000-8000-000000000000"));
+        assertEquals("00000000000040008000000000000000",
+                UuidUtil.toCompact("00000000-0000-4000-8000-000000000000"));
+        assertIllegalVersion(null);
+        assertIllegalVersion("");
+        assertIllegalVersion(" ");
+        assertIllegalVersion("00000000-0000-4000-8000-00000000000");
+        assertIllegalVersion("00000000-0000-4000-8000-000000000000 ");
+        assertIllegalVersion(" g0000000-0000-4000-8000-000000000000");
+        assertIllegalVersion("00000000-0000-g000-8000-000000000000");
+        assertIllegalVersion("{00000000-0000-4000-8000-000000000000}");
+    }
+
+    private static void assertIllegalVersion(String text) {
+        try {
+            UuidUtil.version(text);
+            fail("expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            // 非法文本不返回版本号。
+        }
+    }
+
     private static void assertIllegalCompact(String text) {
         try {
             UuidUtil.toCompact(text);

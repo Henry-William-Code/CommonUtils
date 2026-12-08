@@ -1,7 +1,7 @@
 package com.henry.common.utils.naming;
 
 /**
- * 标识符的蛇形、驼峰、PascalCase 和 CONSTANT_CASE 转换。
+ * 标识符的蛇形、驼峰、kebab、PascalCase、CONSTANT_CASE 和点分转换。
  * 已发布的 1.0.7 没有这个类。不使用 Android API。
  * 只在 ASCII 小写字母或数字后面紧跟 ASCII 大写字母时分段，连续大写不拆开。
  */
@@ -133,6 +133,34 @@ public class NamingUtil {
                 out.append('_');
             }
             appendUpper(out, parts[i]);
+        }
+        return out.toString();
+    }
+
+    /**
+     * 把标识符转成小写点分形式。
+     * 分段规则与 {@link #toKebabCase(String)}、{@link #toSnakeCase(String)} 完全相同，只是用 {@code .} 连接。
+     * {@code HelloWorld}、{@code hello_world} 和 {@code hello-world} 都得到 {@code hello.world}。
+     * 输入里的点不是分隔符，原样留在段内。{@code hello.world} 得到 {@code hello.world}，{@code a..b} 得到 {@code a..b}。
+     * 连续大写不拆开，因此 {@code XMLParser} 得到 {@code xmlparser}，{@code getHTTPResponse} 得到 {@code get.httpresponse}。
+     * null，或去掉分隔后没有内容时返回空串。只把 {@code A-Z} 转成小写。
+     * 不修改 {@link #toSnakeCase(String)}、{@link #toCamelCase(String)}、{@link #toKebabCase(String)}、
+     * {@link #toPascalCase(String)} 和 {@link #toConstantCase(String)}，也不把点加入分隔符。
+     *
+     * @param text 标识符，允许为 null
+     * @return 小写点分形式；没有内容时返回空串
+     */
+    public static String toDotCase(String text) {
+        String[] parts = split(text);
+        if (parts.length == 0) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder(text.length() + parts.length);
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                out.append('.');
+            }
+            appendLower(out, parts[i]);
         }
         return out.toString();
     }

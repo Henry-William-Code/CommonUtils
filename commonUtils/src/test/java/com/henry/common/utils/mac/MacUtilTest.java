@@ -39,4 +39,34 @@ public class MacUtilTest {
     public void normalize_rejectsInvalidText() {
         MacUtil.normalize("aa:bb:cc:dd:ee:ff ");
     }
+
+    @Test
+    public void isMulticast_readsTheGroupBit() {
+        assertTrue(MacUtil.isMulticast("ff:ff:ff:ff:ff:ff"));
+        assertTrue(MacUtil.isMulticast("FF-FF-FF-FF-FF-FF"));
+        assertTrue(MacUtil.isMulticast("ffffffffffff"));
+        assertTrue(MacUtil.isMulticast("01:00:5e:00:00:01"));
+        assertTrue(MacUtil.isMulticast("01:00:5E:00:00:01"));
+        assertTrue(MacUtil.isMulticast("33:33:00:00:00:01"));
+        assertTrue(MacUtil.isMulticast("03:00:00:00:00:00"));
+        assertTrue(MacUtil.isMulticast("ab:bb:cc:dd:ee:ff"));
+        assertFalse(MacUtil.isMulticast("00:00:00:00:00:00"));
+        assertFalse(MacUtil.isMulticast("00:11:22:33:44:55"));
+        assertFalse(MacUtil.isMulticast("02:00:00:00:00:00"));
+        assertFalse(MacUtil.isMulticast("aa:bb:cc:dd:ee:ff"));
+        assertFalse(MacUtil.isMulticast("FE:FF:FF:FF:FF:FF"));
+        assertFalse(MacUtil.isMulticast(null));
+        assertFalse(MacUtil.isMulticast(""));
+        assertFalse(MacUtil.isMulticast(" \t"));
+        assertFalse(MacUtil.isMulticast(" ff:ff:ff:ff:ff:ff"));
+        assertFalse(MacUtil.isMulticast("ff:ff:ff:ff:ff:ff "));
+        assertFalse(MacUtil.isMulticast("ff:ff:ff:ff:ff"));
+        assertFalse(MacUtil.isMulticast("ff:ff:ff:ff:ff:ff:ff"));
+        assertFalse(MacUtil.isMulticast("ff:ff:ff:ff:ff:fg"));
+        assertFalse(MacUtil.isMulticast("ff:ff:ff:ff:ff-ff"));
+        assertTrue(MacUtil.isValid("02:00:00:00:00:00"));
+        assertTrue(MacUtil.isValid("ff:ff:ff:ff:ff:ff"));
+        assertEquals("01:00:5e:00:00:01", MacUtil.normalize("01-00-5E-00-00-01"));
+        assertEquals("aa:bb:cc:dd:ee:ff", MacUtil.normalize("AA:BB:CC:DD:EE:FF"));
+    }
 }

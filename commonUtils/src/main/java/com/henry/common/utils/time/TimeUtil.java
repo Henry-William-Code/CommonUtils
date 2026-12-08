@@ -599,6 +599,44 @@ public class TimeUtil {
         return end;
     }
 
+    /**
+     * 返回 millis 所在 UTC 月的天数，只可能是 28、29、30 或 31。
+     * 日历与 {@link #startOfUtcMonth(long)} 相同：proleptic Gregorian，一天固定 86400000 毫秒，
+     * 日界是 floor，不使用设备时区，不考虑闰秒，也不使用 {@code java.time}。
+     * 2 月在年份能被 4 整除、且不能被 100 整除或能被 400 整除时是 29 天。年份按这个规则向两侧延伸，
+     * 因此公元 0 年和公元前 400 年是闰年，1900 和公元前 100 年不是。负年份的余数符号与 Java {@code %} 一致。
+     * 4、6、9、11 月是 30 天，其余月份是 31 天。
+     * 当月起点和终点都能用 long 表示时，天数等于
+     * {@code (endOfUtcMonth(millis) - startOfUtcMonth(millis) + 1) / 86400000}。
+     * 本方法不调用这两个方法。月起点或终点无法用 long 表示时，那两个方法抛出 {@link ArithmeticException}，
+     * 本方法仍然返回天数，包括 {@link Long#MIN_VALUE} 和 {@link Long#MAX_VALUE}。
+     * 不修改已有的 startOf 和 endOf 方法。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 月的天数
+     */
+    public static int lengthOfUtcMonth(long millis) {
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        int month = (int) date[1];
+        if (month == 2) {
+            return isProlepticLeapYear(date[0]) ? 29 : 28;
+        }
+        if (month == 4 || month == 6 || month == 9 || month == 11) {
+            return 30;
+        }
+        return 31;
+    }
+
+    private static boolean isProlepticLeapYear(long year) {
+        if (year % 4L != 0L) {
+            return false;
+        }
+        if (year % 100L != 0L) {
+            return true;
+        }
+        return year % 400L == 0L;
+    }
+
     private static long utcDayIndex(long millis) {
         long day = millis / 86400000L;
         if (millis < 0 && millis % 86400000L != 0) {
