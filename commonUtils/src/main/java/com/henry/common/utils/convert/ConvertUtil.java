@@ -31,6 +31,23 @@ public class ConvertUtil {
     }
 
     /**
+     * 判断文本能否按 {@link #parseInt(String, int)} 的数字规则解析成 short。
+     * null、空白、非法格式或超出 short 范围时返回 false，不抛异常。
+     * 去掉首尾空白。允许 ASCII 正负号。不接受小数点、千分位或十六进制。
+     * {@code 32768} 超出 short，但 {@link #isInt(String)} 仍返回 true。
+     * 不修改 {@link #isInt(String)}。
+     *
+     * @param text 十进制文本，允许为 null
+     * @return 能完整解析成 short 时返回 true
+     */
+    public static boolean isShort(String text) {
+        Long parsed = parseDecimal(text);
+        return parsed != null
+                && parsed.longValue() >= Short.MIN_VALUE
+                && parsed.longValue() <= Short.MAX_VALUE;
+    }
+
+    /**
      * 判断文本能否按 {@link #parseInt(String, int)} 的规则解析成 int。
      * null、空白、非法格式或超出 int 范围时返回 false，不抛异常。
      * 去掉首尾空白。允许 ASCII 正负号。不接受小数点、千分位或十六进制。

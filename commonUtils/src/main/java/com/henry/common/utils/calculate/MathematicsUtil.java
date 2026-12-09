@@ -228,6 +228,32 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回 {@code dividend} 对 {@code divisor} 的 floor 余数。
+     * 结果的符号与 divisor 相同，绝对值小于 divisor 的绝对值。divisor 为正时结果大于等于 0。
+     * 这与 Java 的 {@code %} 不同：{@code %} 向 0 截断，{@code floorMod(-5, 3)} 是 1，而 {@code -5 % 3} 是 -2。
+     * divisor 为 0 时抛出 {@link IllegalArgumentException}。
+     * {@code Long.MIN_VALUE} 除以 -1 无法用 long 表示商，抛出 {@link ArithmeticException}。
+     * 不调用 {@code Math.floorMod}，也不修改 {@link #isPrime(int)}。
+     *
+     * @param dividend 被除数
+     * @param divisor  除数，不能为 0
+     * @return floor 余数
+     */
+    public static long floorMod(long dividend, long divisor) {
+        if (divisor == 0L) {
+            throw new IllegalArgumentException("divisor is zero");
+        }
+        if (dividend == Long.MIN_VALUE && divisor == -1L) {
+            throw new ArithmeticException("long overflow");
+        }
+        long quotient = dividend / divisor;
+        if ((dividend ^ divisor) < 0L && dividend % divisor != 0L) {
+            quotient--;
+        }
+        return dividend - quotient * divisor;
+    }
+
+    /**
      * 判断 int 是不是素数。
      * 素数是大于 1、且不能被 1 和自身以外的正整数整除的整数。{@code 2} 和 {@code 3} 返回 true。
      * 小于等于 1 的数返回 false，包括 0、1、负数和 {@link Integer#MIN_VALUE}。不抛异常。

@@ -155,6 +155,18 @@ public class UuidUtilTest {
         }
     }
 
+    @Test
+    public void isNil_requiresHyphenatedZeros() {
+        assertTrue(UuidUtil.isNil("00000000-0000-0000-0000-000000000000"));
+        assertFalse(UuidUtil.isNil("00000000-0000-0000-0000-000000000001"));
+        assertFalse(UuidUtil.isNil("00000000000000000000000000000000"));
+        assertFalse(UuidUtil.isNil(null));
+        assertFalse(UuidUtil.isNil(""));
+        assertFalse(UuidUtil.isNil(" 00000000-0000-0000-0000-000000000000"));
+        assertTrue(UuidUtil.isValid("00000000-0000-0000-0000-000000000000"));
+        assertFalse(UuidUtil.isValid("00000000000000000000000000000000"));
+    }
+
     private static void assertIllegalUuid(String text) {
         try {
             UuidUtil.normalize(text);

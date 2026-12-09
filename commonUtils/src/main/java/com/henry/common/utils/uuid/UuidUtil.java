@@ -38,6 +38,29 @@ public class UuidUtil {
     }
 
     /**
+     * 判断文本是不是全 0 的标准 UUID。
+     * 必须先通过 {@link #isValid(String)}：带连字符，分段 8-4-4-4-12。
+     * 十六进制位全部是 {@code 0} 时返回 true，大小写不敏感，但全 0 没有字母。
+     * null、空串、缺少连字符或任一非 0 十六进制位返回 false，不抛异常。
+     * 不修改 {@link #isValid(String)}。无连字符的 32 个 0 仍然返回 false。
+     *
+     * @param text 允许为 null
+     * @return 标准全 0 UUID 时返回 true
+     */
+    public static boolean isNil(String text) {
+        if (!isValid(text)) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char current = text.charAt(i);
+            if (current != '-' && current != '0') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * 把 UUID 文本规范成与 {@link #random()} 相同的形式：36 个字符、小写十六进制、连字符位置是 8-4-4-4-12。
      * 接受两种输入：{@link #isValid(String)} 接受的带连字符形式（大小写不敏感），
      * 以及恰好 32 位十六进制且没有任何连字符的文本（大小写不敏感）。

@@ -696,6 +696,20 @@ public class TimeUtilTest {
         assertEquals((long) days, (end - start + 1L) / 86400000L);
     }
 
+    @Test
+    public void lengthOfUtcYear_usesProlepticGregorian() {
+        assertEquals(365, TimeUtil.lengthOfUtcYear(0L));
+        assertEquals(366, TimeUtil.lengthOfUtcYear(63072000000L));
+        assertEquals(365, TimeUtil.lengthOfUtcYear(-2206310400000L));
+        assertEquals(366, TimeUtil.lengthOfUtcYear(951782400000L));
+        assertEquals(366, TimeUtil.lengthOfUtcYear(-62164540800000L));
+        int earliest = TimeUtil.lengthOfUtcYear(Long.MIN_VALUE);
+        int latest = TimeUtil.lengthOfUtcYear(Long.MAX_VALUE);
+        assertTrue(earliest == 365 || earliest == 366);
+        assertTrue(latest == 365 || latest == 366);
+        assertEquals(31, TimeUtil.lengthOfUtcMonth(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

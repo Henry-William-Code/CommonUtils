@@ -235,4 +235,27 @@ public class MathematicsUtilTest {
         assertEquals(8L, MathematicsUtil.nextPowerOfTwo(8L));
         assertEquals(1, MathematicsUtil.gcd(1, 1));
     }
+
+    @Test
+    public void floorMod_matchesFloorDivision() {
+        assertEquals(2L, MathematicsUtil.floorMod(5L, 3L));
+        assertEquals(1L, MathematicsUtil.floorMod(-5L, 3L));
+        assertEquals(-1L, MathematicsUtil.floorMod(5L, -3L));
+        assertEquals(-2L, MathematicsUtil.floorMod(-5L, -3L));
+        assertEquals(0L, MathematicsUtil.floorMod(0L, 1L));
+        assertEquals(0L, MathematicsUtil.floorMod(0L, -1L));
+        assertEquals(0L, MathematicsUtil.floorMod(6L, 3L));
+        assertEquals(-2, -5 % 3);
+        assertTrue(MathematicsUtil.isPrime(2));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void floorMod_rejectsZeroDivisor() {
+        MathematicsUtil.floorMod(1L, 0L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void floorMod_rejectsMinValueDividedByNegativeOne() {
+        MathematicsUtil.floorMod(Long.MIN_VALUE, -1L);
+    }
 }

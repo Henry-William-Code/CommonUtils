@@ -250,4 +250,20 @@ public class ConvertUtilTest {
         assertTrue(ConvertUtil.parseBoolean(null, true));
         assertFalse(ConvertUtil.isBoolean("yes"));
     }
+
+    @Test
+    public void isShort_matchesIntRulesInsideShortRange() {
+        assertFalse(ConvertUtil.isShort(null));
+        assertFalse(ConvertUtil.isShort(""));
+        assertFalse(ConvertUtil.isShort(" \t"));
+        assertTrue(ConvertUtil.isShort("  +12\t"));
+        assertTrue(ConvertUtil.isShort("-12"));
+        assertTrue(ConvertUtil.isShort(String.valueOf(Short.MIN_VALUE)));
+        assertTrue(ConvertUtil.isShort(String.valueOf(Short.MAX_VALUE)));
+        assertFalse(ConvertUtil.isShort("32768"));
+        assertFalse(ConvertUtil.isShort("-32769"));
+        assertTrue(ConvertUtil.isInt("32768"));
+        assertFalse(ConvertUtil.isShort("1.0"));
+        assertFalse(ConvertUtil.isShort("+"));
+    }
 }

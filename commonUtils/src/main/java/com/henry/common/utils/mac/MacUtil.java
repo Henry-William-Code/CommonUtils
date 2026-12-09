@@ -69,6 +69,26 @@ public class MacUtil {
         return (octets[0] & 0x01) != 0;
     }
 
+    /**
+     * 判断合法 MAC 地址的 U/L 位是否为本地管理。
+     * IEEE 802 把首字节的次低位当作 U/L 位：1 是本地管理，0 是全球唯一。
+     * 这不是 {@link #isMulticast(String)}。I/G 位是最低位，U/L 位是它左边一位。
+     * {@code 02:00:00:00:00:00} 返回 true。{@code 01:00:00:00:00:00} 只置了 I/G 位，返回 false。
+     * {@code 03:00:00:00:00:00} 两位都置了，返回 true。{@code ff:ff:ff:ff:ff:ff} 的 U/L 位也是 1，返回 true。
+     * 文本必须先通过 {@link #isValid(String)}。null、空串、空白或非法字符返回 false，不抛异常，也不 trim。
+     * 不修改 {@link #isValid(String)}、{@link #normalize(String)} 和 {@link #isMulticast(String)}。
+     *
+     * @param text MAC 地址，允许为 null
+     * @return 合法且 U/L 位为 1 时返回 true
+     */
+    public static boolean isLocallyAdministered(String text) {
+        int[] octets = parse(text);
+        if (octets == null) {
+            return false;
+        }
+        return (octets[0] & 0x02) != 0;
+    }
+
     private static int[] parse(String text) {
         if (text == null || text.length() == 0) {
             return null;

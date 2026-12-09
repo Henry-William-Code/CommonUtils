@@ -369,6 +369,25 @@ public class FileUtil {
         return pathOrName.substring(0, end);
     }
 
+    /**
+     * 把路径里的 {@code \} 换成 {@code /}。
+     * null、空串或只含空白时返回空串。空白规则与 {@link #getExtension(String)} 相同，其余文本不 trim。
+     * 没有反斜杠时返回原字符串。开头、中间和末尾的反斜杠都替换，不合并连续分隔符，也不解析 {@code .} 和 {@code ..}。
+     * 不访问磁盘。不修改 {@link #stripTrailingSeparators(String)} 和 {@link #isAbsolute(String)}。
+     *
+     * @param pathOrName 路径或文件名，允许为 null
+     * @return 只用 {@code /} 的路径；空白文本返回空串
+     */
+    public static String toSlash(String pathOrName) {
+        if (StringUtil.isBlank(pathOrName)) {
+            return "";
+        }
+        if (pathOrName.indexOf('\\') < 0) {
+            return pathOrName;
+        }
+        return pathOrName.replace('\\', '/');
+    }
+
     private static String stripSeparators(String path, boolean leading) {
         if (StringUtil.isBlank(path)) {
             return "";

@@ -627,6 +627,22 @@ public class TimeUtil {
         return 31;
     }
 
+    /**
+     * 返回 millis 所在 UTC 年的天数，只可能是 365 或 366。
+     * 日历与 {@link #lengthOfUtcMonth(long)} 相同：proleptic Gregorian，一天固定 86400000 毫秒，
+     * 日界是 floor，不使用设备时区，不考虑闰秒，也不使用 {@code java.time}。
+     * 年份能被 4 整除、且不能被 100 整除或能被 400 整除时返回 366。公元 0 年和 2000 年是 366，1900 年是 365。
+     * 本方法不调用 {@link #startOfUtcYear(long)} 或 {@link #endOfUtcYear(long)}。
+     * 那两个方法因溢出抛出 {@link ArithmeticException} 时，本方法仍然返回天数，包括 {@link Long#MIN_VALUE} 和 {@link Long#MAX_VALUE}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 该 UTC 年的天数
+     */
+    public static int lengthOfUtcYear(long millis) {
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        return isProlepticLeapYear(date[0]) ? 366 : 365;
+    }
+
     private static boolean isProlepticLeapYear(long year) {
         if (year % 4L != 0L) {
             return false;

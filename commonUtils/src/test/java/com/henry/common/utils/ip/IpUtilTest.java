@@ -292,4 +292,18 @@ public class IpUtilTest {
         assertTrue(IpUtil.isIpv4("100.64.0.1"));
         assertTrue(IpUtil.isPrivate("10.64.0.1"));
     }
+
+    @Test
+    public void isUnspecified_onlyAllZeroIpv4() {
+        assertTrue(IpUtil.isUnspecified("0.0.0.0"));
+        assertFalse(IpUtil.isUnspecified("0.0.0.1"));
+        assertFalse(IpUtil.isUnspecified("127.0.0.1"));
+        assertFalse(IpUtil.isUnspecified("::"));
+        assertFalse(IpUtil.isUnspecified(null));
+        assertFalse(IpUtil.isUnspecified(""));
+        assertFalse(IpUtil.isUnspecified(" 0.0.0.0"));
+        assertFalse(IpUtil.isUnspecified("00.0.0.0"));
+        assertTrue(IpUtil.isIpv4("0.0.0.0"));
+        assertFalse(IpUtil.isLoopback("0.0.0.0"));
+    }
 }

@@ -317,4 +317,20 @@ public class ArrayUtilTest {
         reversed[0] = 9;
         assertEquals(1, data[0]);
     }
+
+    @Test
+    public void equals_intArrayComparesContents() {
+        assertTrue(ArrayUtil.equals(null, null));
+        assertFalse(ArrayUtil.equals(null, new int[0]));
+        assertFalse(ArrayUtil.equals(new int[] {1}, null));
+        int[] data = new int[] {1, 2};
+        assertTrue(ArrayUtil.equals(data, data));
+        assertTrue(ArrayUtil.equals(new int[] {1, 2}, new int[] {1, 2}));
+        assertFalse(ArrayUtil.equals(new int[] {1, 2}, new int[] {2, 1}));
+        assertFalse(ArrayUtil.equals(new int[] {1}, new int[] {1, 2}));
+        assertTrue(ArrayUtil.equals(new int[0], new int[0]));
+        int[] reversed = ArrayUtil.reverse(data);
+        assertArrayEquals(new int[] {2, 1}, reversed);
+        assertArrayEquals(new int[] {1, 2}, data);
+    }
 }

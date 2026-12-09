@@ -37,6 +37,20 @@ public class IpUtil {
     }
 
     /**
+     * 判断文本是不是未指定地址 {@code 0.0.0.0}。
+     * 必须先通过 {@link #isIpv4(String)} 的规则：无前导零，不 trim，非法文本返回 false，不抛异常。
+     * 四段都必须是 0。{@code 0.0.0.1}、{@code 127.0.0.1}、IPv6 和前后空格都返回 false。
+     * 不修改 {@link #isIpv4(String)} 和 {@link #isLoopback(String)}。
+     *
+     * @param text 允许为 null
+     * @return 四段都是 0 时返回 true
+     */
+    public static boolean isUnspecified(String text) {
+        int[] parts = parse(text);
+        return parts != null && parts[0] == 0 && parts[1] == 0 && parts[2] == 0 && parts[3] == 0;
+    }
+
+    /**
      * 判断文本是不是 RFC 1918 私网 IPv4。
      * 只认 {@code 10.0.0.0/8}、{@code 172.16.0.0/12}（第二段 16 到 31）和 {@code 192.168.0.0/16}。
      * 必须先通过 {@link #isIpv4(String)} 的规则：无前导零，不 trim，非法文本返回 false，不抛异常。

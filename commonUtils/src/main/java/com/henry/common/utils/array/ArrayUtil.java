@@ -364,6 +364,31 @@ public class ArrayUtil {
     }
 
     /**
+     * 判断两个 int 数组的内容是否相同。
+     * 两边都为 null 时返回 true。只有一边为 null 时返回 false。同一引用返回 true。
+     * 长度不同返回 false。不修改入参。
+     * 不修改 {@link #reverse(int[])}。
+     *
+     * @param left  左数组，允许为 null
+     * @param right 右数组，允许为 null
+     * @return 内容相同或同为 null 时返回 true
+     */
+    public static boolean equals(int[] left, int[] right) {
+        if (left == right) {
+            return true;
+        }
+        if (left == null || right == null || left.length != right.length) {
+            return false;
+        }
+        for (int i = 0; i < left.length; i++) {
+            if (left[i] != right[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * 返回 int 数组的逆序副本。
      * 不修改 data。data 为 null 时返回 null。
      * 空数组返回新的空数组，不是传入的那个引用。单元素返回只含该元素的新数组。

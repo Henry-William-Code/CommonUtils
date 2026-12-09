@@ -69,4 +69,19 @@ public class MacUtilTest {
         assertEquals("01:00:5e:00:00:01", MacUtil.normalize("01-00-5E-00-00-01"));
         assertEquals("aa:bb:cc:dd:ee:ff", MacUtil.normalize("AA:BB:CC:DD:EE:FF"));
     }
+
+    @Test
+    public void isLocallyAdministered_usesTheSecondBit() {
+        assertTrue(MacUtil.isLocallyAdministered("02:00:00:00:00:00"));
+        assertTrue(MacUtil.isLocallyAdministered("02-00-00-00-00-00"));
+        assertTrue(MacUtil.isLocallyAdministered("03:00:00:00:00:00"));
+        assertTrue(MacUtil.isLocallyAdministered("ff:ff:ff:ff:ff:ff"));
+        assertFalse(MacUtil.isLocallyAdministered("01:00:00:00:00:00"));
+        assertFalse(MacUtil.isLocallyAdministered("00:00:00:00:00:00"));
+        assertFalse(MacUtil.isLocallyAdministered(null));
+        assertFalse(MacUtil.isLocallyAdministered(""));
+        assertFalse(MacUtil.isLocallyAdministered(" 02:00:00:00:00:00"));
+        assertTrue(MacUtil.isMulticast("01:00:00:00:00:00"));
+        assertFalse(MacUtil.isMulticast("02:00:00:00:00:00"));
+    }
 }

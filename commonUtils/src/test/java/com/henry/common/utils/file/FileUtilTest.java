@@ -272,6 +272,20 @@ public class FileUtilTest {
         assertEquals("bar", FileUtil.getName("foo/bar"));
     }
 
+    @Test
+    public void toSlash_replacesBackslashesWithoutTrimming() {
+        assertEquals("", FileUtil.toSlash(null));
+        assertEquals("", FileUtil.toSlash(""));
+        assertEquals("", FileUtil.toSlash(" \t"));
+        String unix = "a/b";
+        assertTrue(FileUtil.toSlash(unix) == unix);
+        assertEquals("a/b", FileUtil.toSlash("a\\b"));
+        assertEquals("/a/b/", FileUtil.toSlash("\\a\\b\\"));
+        assertEquals(" a/b ", FileUtil.toSlash(" a\\b "));
+        assertEquals("./../c", FileUtil.toSlash(".\\..\\c"));
+        assertEquals("a/b", FileUtil.stripTrailingSeparators("a/b/"));
+    }
+
     private static File newTempDir() {
         File dir = new File(System.getProperty("java.io.tmpdir"), "fileutil-" + System.nanoTime());
         assertTrue(dir.mkdir());

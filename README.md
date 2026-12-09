@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`、`Ipv6Util`（包 `com.henry.common.utils.ipv6`）、`Base58Util`（包 `com.henry.common.utils.base58`），以及 `IpUtil.isUnspecified`、`TimeUtil.lengthOfUtcYear`、`MathematicsUtil.floorMod`、`ArrayUtil.equals(int[], int[])`、`MacUtil.isLocallyAdministered`、`ConvertUtil.isShort`、`UuidUtil.isNil`、`FileUtil.toSlash`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -44,7 +44,7 @@ dependencies {
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -90,6 +90,16 @@ dependencies {
 - `TimeUtil.lengthOfUtcMonth`
 - `MathematicsUtil.isPrime`
 - `MediaTypeUtil.parameter`
+- 新类 `Ipv6Util`：`isIpv6`、`normalize`
+- 新类 `Base58Util`：`encode`、`decode`
+- `IpUtil.isUnspecified`
+- `TimeUtil.lengthOfUtcYear`
+- `MathematicsUtil.floorMod`
+- `ArrayUtil.equals(int[], int[])`
+- `MacUtil.isLocallyAdministered`
+- `ConvertUtil.isShort`
+- `UuidUtil.isNil`
+- `FileUtil.toSlash`
 
 ### 新类 IbanUtil
 
@@ -1167,6 +1177,212 @@ MediaTypeUtil.parameter(null, "charset");                              // ""
 MediaTypeUtil.parse("application/json; charset=UTF-8");                // "application/json"，原方法不变
 MediaTypeUtil.parse("multipart/form-data; boundary=a/b");              // "multipart/form-data"
 MediaTypeUtil.matches("text/plain; charset=UTF-8", "text/plain");      // true，原方法不变
+```
+
+### 新类 Ipv6Util
+
+包名 `com.henry.common.utils.ipv6`。只处理 IPv6 地址文本，不处理方括号、端口、网卡区域或 CIDR。不修改 `IpUtil`。类不能实例化。`1.0.11` 没有这个类。
+
+#### `boolean isIpv6(String text)`
+
+判断文本是不是 IPv6 地址。
+
+- 接受 8 组 1 到 4 位十六进制，也接受恰好一处 `::`。十六进制不区分大小写。
+- 末尾可以用点分十进制表示最后 32 位，例如 `::ffff:192.0.2.1`。这一段不接受前导零。
+- 不 trim。null、空串、前后空格、方括号、`%`、两处 `::`、空组或组数不对时返回 false，不抛异常。
+
+```java
+Ipv6Util.isIpv6("2001:db8::1");       // true
+Ipv6Util.isIpv6("::ffff:192.0.2.1");  // true
+Ipv6Util.isIpv6("[::1]");             // false
+Ipv6Util.isIpv6(null);                // false
+```
+
+#### `String normalize(String text)`
+
+把合法地址规范成 RFC 5952 的小写压缩形式。
+
+- 去掉每组前导零。连续至少两个 0 的最长一段写成 `::`；长度相同时取最左边的一段。
+- 点分十进制会改写成两个十六进制组，输出不再保留点分形式。
+- 非法输入抛出 `IllegalArgumentException`。
+
+```java
+Ipv6Util.normalize("2001:0db8:0000:0000:0000:0000:0000:0001"); // "2001:db8::1"
+Ipv6Util.normalize("2001:db8:0:0:1:0:0:1");                   // "2001:db8::1:0:0:1"
+Ipv6Util.normalize("::ffff:192.0.2.1");                       // "::ffff:c000:201"
+```
+
+### 新类 Base58Util
+
+包名 `com.henry.common.utils.base58`。Bitcoin Base58，字母表去掉 `0`、`O`、`I` 和 `l`。不是 Base58Check，也不修改 `Base32Util` 或 `Base64Util`。类不能实例化。`1.0.11` 没有这个类。
+
+#### `String encode(byte[] data)`
+
+把字节编成 Base58。
+
+- `data` 为 null 或长度为 0 时返回空串。
+- 每个前导 0 字节写成一个 `1`。不附加校验和。
+- 对非 null 的 data，`decode(encode(data))` 的内容与 data 相同。
+
+```java
+Base58Util.encode(null);                 // ""
+Base58Util.encode(new byte[] {0, 1});    // "12"
+Base58Util.encode(new byte[] {(byte) 0xff}); // "5Q"
+```
+
+#### `byte[] decode(String text)`
+
+把 Base58 解回字节。
+
+- `text` 为 null、空串或只含空白时返回长度为 0 的新数组。
+- 前导 `1` 还原成前导 0 字节。不 trim 非空白文本。
+- `0`、`O`、`I`、`l`、空格或其他字母表外字符抛出 `IllegalArgumentException`，不返回截断结果。
+
+```java
+Base58Util.decode("12"); // {0, 1}
+Base58Util.decode(null); // 长度为 0
+Base58Util.decode("0");  // 抛出 IllegalArgumentException
+```
+
+### IpUtil 新增
+
+已有的 `isIpv4` 和 `isLoopback` 没有变化。
+
+#### `boolean isUnspecified(String text)`
+
+判断是不是 `0.0.0.0`。
+
+- 必须先满足 `isIpv4`：无前导零，不 trim。非法文本返回 false，不抛异常。
+- 四段都必须是 0。`0.0.0.1`、`127.0.0.1`、IPv6 和前后空格返回 false。
+
+```java
+IpUtil.isUnspecified("0.0.0.0"); // true
+IpUtil.isUnspecified("0.0.0.1"); // false
+IpUtil.isUnspecified(" 0.0.0.0"); // false
+```
+
+### TimeUtil 新增
+
+已有的 `lengthOfUtcMonth` 没有变化。
+
+#### `int lengthOfUtcYear(long millis)`
+
+返回所在 UTC 年的天数，只可能是 365 或 366。
+
+- 日历与 `lengthOfUtcMonth` 相同：proleptic Gregorian，一天 86400000 毫秒，日界是 floor，不使用设备时区。
+- 能被 4 整除、且不能被 100 整除或能被 400 整除时返回 366。1970 是 365，1972 和 2000 是 366，1900 是 365。
+- 不调用 `startOfUtcYear` 或 `endOfUtcYear`。那两个方法因溢出抛异常时，本方法仍然返回天数。
+
+```java
+TimeUtil.lengthOfUtcYear(0L);            // 365
+TimeUtil.lengthOfUtcYear(63072000000L);  // 366，1972
+TimeUtil.lengthOfUtcYear(Long.MIN_VALUE); // 365 或 366，不抛异常
+```
+
+### MathematicsUtil 新增
+
+已有的 `isPrime` 没有变化。
+
+#### `long floorMod(long dividend, long divisor)`
+
+返回 floor 余数。结果的符号与 divisor 相同，绝对值更小。
+
+- divisor 为正时结果大于等于 0。`floorMod(-5, 3)` 是 1，而 `-5 % 3` 是 -2。
+- divisor 为 0 时抛出 `IllegalArgumentException`。
+- `Long.MIN_VALUE` 除以 -1 抛出 `ArithmeticException`。不调用 `Math.floorMod`。
+
+```java
+MathematicsUtil.floorMod(-5L, 3L); // 1
+MathematicsUtil.floorMod(5L, 3L);  // 2
+MathematicsUtil.floorMod(5L, -3L); // -1
+```
+
+### ArrayUtil 新增
+
+已有的 `reverse(int[])` 没有变化。
+
+#### `boolean equals(int[] left, int[] right)`
+
+判断两个 int 数组的内容是否相同。
+
+- 两边都为 null 时返回 true。只有一边为 null 时返回 false。
+- 长度不同返回 false。不修改入参。
+
+```java
+ArrayUtil.equals(new int[] {1, 2}, new int[] {1, 2}); // true
+ArrayUtil.equals(null, null);                         // true
+ArrayUtil.equals(null, new int[0]);                   // false
+```
+
+### MacUtil 新增
+
+已有的 `isMulticast` 没有变化。
+
+#### `boolean isLocallyAdministered(String text)`
+
+判断合法 MAC 地址的 U/L 位是否为本地管理。
+
+- U/L 位是首字节的次低位。1 是本地管理，0 是全球唯一。I/G 位仍由 `isMulticast` 判断。
+- `02:00:00:00:00:00` 返回 true。`01:00:00:00:00:00` 返回 false。`ff:ff:ff:ff:ff:ff` 的 U/L 位也是 1，返回 true。
+- 非法文本返回 false，不抛异常，也不 trim。
+
+```java
+MacUtil.isLocallyAdministered("02:00:00:00:00:00"); // true
+MacUtil.isLocallyAdministered("01:00:00:00:00:00"); // false
+MacUtil.isMulticast("01:00:00:00:00:00");           // true，原方法不变
+```
+
+### ConvertUtil 新增
+
+已有的 `isInt` 没有变化。
+
+#### `boolean isShort(String text)`
+
+判断文本能否按 `parseInt` 的数字规则解析成 short。
+
+- null、空白、非法格式或超出 short 范围时返回 false，不抛异常。
+- 去掉首尾空白。允许 ASCII 正负号。不接受小数点。
+- `32768` 超出 short，但 `isInt("32768")` 仍然返回 true。
+
+```java
+ConvertUtil.isShort("32767"); // true
+ConvertUtil.isShort("32768"); // false
+ConvertUtil.isInt("32768");   // true
+```
+
+### UuidUtil 新增
+
+已有的 `isValid` 没有变化。
+
+#### `boolean isNil(String text)`
+
+判断是不是全 0 的标准 UUID。
+
+- 必须先满足 `isValid`：带连字符，分段 8-4-4-4-12。
+- 十六进制位全部是 0 时返回 true。无连字符的 32 个 0 返回 false。
+- null 和空串返回 false，不抛异常。
+
+```java
+UuidUtil.isNil("00000000-0000-0000-0000-000000000000"); // true
+UuidUtil.isNil("00000000000000000000000000000000");     // false
+UuidUtil.isNil(null);                                   // false
+```
+
+### FileUtil 新增
+
+已有的 `stripTrailingSeparators` 没有变化。
+
+#### `String toSlash(String pathOrName)`
+
+把 `\` 换成 `/`。
+
+- null、空串或只含空白时返回空串。其余文本不 trim。
+- 没有反斜杠时返回原字符串。不合并连续分隔符，也不解析 `.` 和 `..`。不访问磁盘。
+
+```java
+FileUtil.toSlash("a\\b\\c"); // "a/b/c"
+FileUtil.toSlash(" a\\b ");  // " a/b "
+FileUtil.toSlash(null);      // ""
 ```
 
 ## 1.0.11 新增
