@@ -292,6 +292,21 @@ public class FileUtilTest {
         return dir;
     }
 
+    @Test
+    public void hasTrailingSeparator_onlyLooksAtTheLastCharacter() {
+        assertFalse(FileUtil.hasTrailingSeparator(null));
+        assertFalse(FileUtil.hasTrailingSeparator(""));
+        assertFalse(FileUtil.hasTrailingSeparator(" \t"));
+        assertTrue(FileUtil.hasTrailingSeparator("a/"));
+        assertTrue(FileUtil.hasTrailingSeparator("a\\"));
+        assertTrue(FileUtil.hasTrailingSeparator("/"));
+        assertTrue(FileUtil.hasTrailingSeparator("\\"));
+        assertFalse(FileUtil.hasTrailingSeparator("a"));
+        assertFalse(FileUtil.hasTrailingSeparator("a/ "));
+        assertEquals("a/b", FileUtil.toSlash("a\\b"));
+        assertEquals("a", FileUtil.stripTrailingSeparators("a/"));
+    }
+
     private static void deleteTree(File file) {
         File[] children = file.listFiles();
         if (children != null) {

@@ -643,6 +643,20 @@ public class TimeUtil {
         return isProlepticLeapYear(date[0]) ? 366 : 365;
     }
 
+    /**
+     * 返回 millis 所在 UTC 月内的日，范围是 1 到 31。
+     * 日历与 {@link #lengthOfUtcMonth(long)} 相同：proleptic Gregorian，一天固定 86400000 毫秒，
+     * 日界是 floor，不使用设备时区，不考虑闰秒。
+     * {@code 0} 是 1970-01-01，因此返回 1。本方法不因 long 边界抛出 {@link ArithmeticException}。
+     * 不修改 {@link #lengthOfUtcMonth(long)} 和 {@link #startOfUtcMonth(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 月内日，从 1 开始
+     */
+    public static int dayOfUtcMonth(long millis) {
+        return (int) civilFromUnixDay(utcDayIndex(millis))[2];
+    }
+
     private static boolean isProlepticLeapYear(long year) {
         if (year % 4L != 0L) {
             return false;

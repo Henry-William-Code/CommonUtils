@@ -86,6 +86,18 @@ public class ColorUtil {
         return new String(out);
     }
 
+    /**
+     * 返回 ARGB int 的 alpha，范围是 0 到 255。
+     * alpha 是最高字节。{@code alpha(0)} 是 0，{@code alpha(0x80FFFFFF)} 是 128，{@code alpha(0xFF000000)} 是 255。
+     * 不修改入参。不修改 {@link #toHex(int)} 和 {@link #toRgbHex(int)}。
+     *
+     * @param color ARGB int
+     * @return 0 到 255 的 alpha
+     */
+    public static int alpha(int color) {
+        return (color >>> 24) & 0xff;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

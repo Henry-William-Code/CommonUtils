@@ -258,4 +258,25 @@ public class MathematicsUtilTest {
     public void floorMod_rejectsMinValueDividedByNegativeOne() {
         MathematicsUtil.floorMod(Long.MIN_VALUE, -1L);
     }
+
+    @Test
+    public void ceilDiv_roundsTowardPositiveInfinity() {
+        assertEquals(2L, MathematicsUtil.ceilDiv(5L, 3L));
+        assertEquals(-1L, MathematicsUtil.ceilDiv(-5L, 3L));
+        assertEquals(-1L, MathematicsUtil.ceilDiv(5L, -3L));
+        assertEquals(2L, MathematicsUtil.ceilDiv(-5L, -3L));
+        assertEquals(2L, MathematicsUtil.ceilDiv(6L, 3L));
+        assertEquals(0L, MathematicsUtil.ceilDiv(0L, 5L));
+        assertEquals(1L, MathematicsUtil.floorMod(-5L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void ceilDiv_rejectsZeroDivisor() {
+        MathematicsUtil.ceilDiv(1L, 0L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void ceilDiv_rejectsMinValueDividedByNegativeOne() {
+        MathematicsUtil.ceilDiv(Long.MIN_VALUE, -1L);
+    }
 }

@@ -168,4 +168,20 @@ public class RegexUtil {
         }
         return matches.toArray(new String[matches.size()]);
     }
+
+    /**
+     * 把文本转成匹配其字面内容的正则。
+     * literal 为 null 时返回 null，不调用 {@link Pattern#quote(String)}。
+     * 其余情况返回 {@link Pattern#quote(String)} 的结果。空串得到 {@code \\Q\\E}。
+     * 点、星号和反斜杠都按字面处理。不修改 {@link #matches(String, String)} 和 {@link #findAll(String, String)}。
+     *
+     * @param literal 字面文本，允许为 null
+     * @return 引用后的正则；literal 为 null 时返回 null
+     */
+    public static String quote(String literal) {
+        if (literal == null) {
+            return null;
+        }
+        return Pattern.quote(literal);
+    }
 }

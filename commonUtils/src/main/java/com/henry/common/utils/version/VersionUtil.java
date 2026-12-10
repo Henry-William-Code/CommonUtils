@@ -87,6 +87,20 @@ public class VersionUtil {
         return compare(version, maximum) <= 0;
     }
 
+    /**
+     * 返回版本号的第一段。
+     * {@code 1.10.2} 返回 1，{@code 01.2} 返回 1，{@code 0.1} 返回 0。
+     * 解析规则与 {@link #compare(String, String)} 的单侧相同。不 trim。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #compare(String, String)} 和 {@link #isValid(String)}。
+     *
+     * @param version 点号版本，不能为 null
+     * @return 第一段的数值
+     */
+    public static long major(String version) {
+        return parse(version)[0];
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

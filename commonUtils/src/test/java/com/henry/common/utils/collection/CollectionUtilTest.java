@@ -324,4 +324,20 @@ public class CollectionUtilTest {
         assertEquals(0, CollectionUtil.indexOf(fixed, "x"));
         assertEquals("y", fixed.get(1));
     }
+
+    @Test
+    public void reversed_returnsANewListAndKeepsNulls() {
+        assertEquals(null, CollectionUtil.reversed(null));
+        List<String> empty = new java.util.ArrayList<String>();
+        List<String> reversedEmpty = CollectionUtil.reversed(empty);
+        assertTrue(reversedEmpty != empty);
+        assertEquals(0, reversedEmpty.size());
+        List<String> data = Arrays.asList("a", null, "b");
+        List<String> reversed = CollectionUtil.reversed(data);
+        assertEquals("b", reversed.get(0));
+        assertEquals(null, reversed.get(1));
+        assertEquals("a", reversed.get(2));
+        assertEquals("a", data.get(0));
+        assertEquals(0, CollectionUtil.lastIndexOf(data, "a"));
+    }
 }

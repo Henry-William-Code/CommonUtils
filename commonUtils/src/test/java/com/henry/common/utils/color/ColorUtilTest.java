@@ -126,4 +126,14 @@ public class ColorUtilTest {
         assertEquals("#00000000", ColorUtil.toHex(0));
         assertEquals(0xFF00FF88, ColorUtil.parse("#0F8"));
     }
+
+    @Test
+    public void alpha_readsTheHighByte() {
+        assertEquals(0, ColorUtil.alpha(0));
+        assertEquals(128, ColorUtil.alpha(0x80FFFFFF));
+        assertEquals(255, ColorUtil.alpha(0xFF000000));
+        assertEquals(1, ColorUtil.alpha(0x01000000));
+        assertEquals("#80FFFFFF", ColorUtil.toHex(0x80FFFFFF));
+        assertEquals("#FFFFFF", ColorUtil.toRgbHex(0x80FFFFFF));
+    }
 }

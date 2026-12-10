@@ -165,4 +165,15 @@ public class RegexUtilTest {
     public void findAll_rejectsIllegalPattern() {
         RegexUtil.findAll("abc", "[");
     }
+
+    @Test
+    public void quote_escapesLiteralsAndKeepsNull() {
+        assertEquals(null, RegexUtil.quote(null));
+        assertEquals("\\Q\\E", RegexUtil.quote(""));
+        assertTrue(RegexUtil.matches("a.b", RegexUtil.quote("a.b")));
+        assertFalse(RegexUtil.matches("axb", RegexUtil.quote("a.b")));
+        assertTrue(RegexUtil.matches("a*b", RegexUtil.quote("a*b")));
+        assertEquals(2, RegexUtil.findAll("a.b.c", RegexUtil.quote(".")).length);
+        assertEquals(0, RegexUtil.findAll("abc", RegexUtil.quote(".")).length);
+    }
 }

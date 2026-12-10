@@ -1,5 +1,6 @@
 package com.henry.common.utils.collection;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -361,5 +362,26 @@ public class CollectionUtil {
             }
             throw ex;
         }
+    }
+
+    /**
+     * 返回列表的逆序副本。
+     * list 为 null 时返回 null。不修改 list。空列表返回新的空 {@link ArrayList}，不是传入的那个引用。
+     * null 元素保留。结果可以修改。
+     * 不修改 {@link #lastOrNull(List)}。
+     *
+     * @param list 原列表，允许为 null
+     * @param <T>  元素类型
+     * @return 逆序后的新列表；list 为 null 时返回 null
+     */
+    public static <T> List<T> reversed(List<T> list) {
+        if (list == null) {
+            return null;
+        }
+        List<T> out = new ArrayList<T>(list.size());
+        for (int i = list.size() - 1; i >= 0; i--) {
+            out.add(list.get(i));
+        }
+        return out;
     }
 }

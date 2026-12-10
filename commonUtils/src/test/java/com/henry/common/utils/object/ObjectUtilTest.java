@@ -133,4 +133,17 @@ public class ObjectUtilTest {
         assertEquals("a", ObjectUtil.firstNonNull(null, "a"));
         assertTrue(ObjectUtil.anyNonNull("a", null));
     }
+
+    @Test
+    public void allNull_isVacuousForEmptyAndRejectsValues() {
+        assertTrue(ObjectUtil.allNull((Object[]) null));
+        assertTrue(ObjectUtil.allNull());
+        assertTrue(ObjectUtil.allNull((Object) null));
+        assertTrue(ObjectUtil.allNull(null, null));
+        assertFalse(ObjectUtil.allNull(""));
+        assertFalse(ObjectUtil.allNull(Integer.valueOf(0)));
+        assertFalse(ObjectUtil.allNull("a", null));
+        assertTrue(ObjectUtil.allNonNull((Object[]) null));
+        assertFalse(ObjectUtil.anyNull((Object[]) null));
+    }
 }

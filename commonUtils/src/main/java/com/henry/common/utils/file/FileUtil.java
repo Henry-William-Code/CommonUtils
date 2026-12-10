@@ -388,6 +388,24 @@ public class FileUtil {
         return pathOrName.replace('\\', '/');
     }
 
+    /**
+     * 判断路径最后一个字符是不是 {@code /} 或 {@code \}。
+     * null、空串或只含空白时返回 false。空白规则与 {@link #getExtension(String)} 相同，其余文本不 trim。
+     * {@code a/}、{@code a\} 和 {@code /} 返回 true。末尾空格返回 false。
+     * 不访问磁盘，也不解析 {@code .} 和 {@code ..}。
+     * 不修改 {@link #stripTrailingSeparators(String)} 和 {@link #toSlash(String)}。
+     *
+     * @param pathOrName 路径或文件名，允许为 null
+     * @return 以分隔符结尾时返回 true
+     */
+    public static boolean hasTrailingSeparator(String pathOrName) {
+        if (StringUtil.isBlank(pathOrName)) {
+            return false;
+        }
+        char last = pathOrName.charAt(pathOrName.length() - 1);
+        return last == '/' || last == '\\';
+    }
+
     private static String stripSeparators(String path, boolean leading) {
         if (StringUtil.isBlank(path)) {
             return "";

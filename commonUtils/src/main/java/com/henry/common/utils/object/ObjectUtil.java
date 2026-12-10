@@ -186,4 +186,27 @@ public class ObjectUtil {
         }
         return false;
     }
+
+    /**
+     * 判断参数是否全部为 null。
+     * 任一元素不是 null 时返回 false。全部元素都是 null 时返回 true。
+     * values 本身为 null，或没有参数时返回 true。这是空集合上的全称命题，因此 {@code allNull(null)} 和 {@code allNonNull(null)} 都是 true。
+     * 若要检查一个值为 null 的元素，写成 {@code allNull((Object) null)}，此时返回 true。
+     * 空串和数值 0 都不是 null。不调用元素的方法。
+     * 不修改 {@link #anyNull(Object[])} 和 {@link #allNonNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 每个元素都是 null，或没有元素时返回 true
+     */
+    public static boolean allNull(Object... values) {
+        if (values == null || values.length == 0) {
+            return true;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] != null) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

@@ -148,6 +148,25 @@ public class VersionUtilTest {
         }
     }
 
+    @Test
+    public void major_returnsTheFirstSegment() {
+        assertEquals(1L, VersionUtil.major("1.10.2"));
+        assertEquals(1L, VersionUtil.major("01.2"));
+        assertEquals(0L, VersionUtil.major("0.1"));
+        assertEquals(12L, VersionUtil.major("12"));
+        assertTrue(VersionUtil.isValid("1.10.2"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void major_rejectsBlank() {
+        VersionUtil.major(" ");
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void major_rejectsEmptySegment() {
+        VersionUtil.major("1.");
+    }
+
     private static void assertIllegal(String version, String minimum) {
         try {
             VersionUtil.isAtLeast(version, minimum);
