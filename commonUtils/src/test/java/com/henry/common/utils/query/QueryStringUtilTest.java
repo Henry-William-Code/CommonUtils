@@ -127,4 +127,17 @@ public class QueryStringUtilTest {
             assertEquals(direct.getMessage(), ex.getMessage());
         }
     }
+
+    @Test
+    public void get_returnsLastValueAndKeepsEmptyString() {
+        assertEquals(null, QueryStringUtil.get(null, "a"));
+        assertEquals(null, QueryStringUtil.get("", "a"));
+        assertEquals(null, QueryStringUtil.get("a=1", null));
+        assertEquals(null, QueryStringUtil.get("a=1", "b"));
+        assertEquals("1", QueryStringUtil.get("?a=1&b=2", "a"));
+        assertEquals("3", QueryStringUtil.get("a=1&a=3", "a"));
+        assertEquals("", QueryStringUtil.get("a=", "a"));
+        assertEquals("b c", QueryStringUtil.get("a=b+c", "a"));
+        assertEquals("1", QueryStringUtil.parse("a=1").get("a"));
+    }
 }

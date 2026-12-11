@@ -406,6 +406,23 @@ public class FileUtil {
         return last == '/' || last == '\\';
     }
 
+    /**
+     * 判断最后一段文件名是不是隐藏名。
+     * 文件名以 {@code .} 开头，并且不是 {@code .} 或 {@code ..} 时返回 true。
+     * 只看 {@link #getName(String)} 的结果。{@code dir/.gitignore} 为 true，{@code .}、{@code ..}、{@code a.} 和空白为 false。
+     * 不访问磁盘，也不把目录当隐藏项。不修改 {@link #getName(String)}。
+     *
+     * @param pathOrName 路径或文件名，允许为 null
+     * @return 隐藏文件名时返回 true
+     */
+    public static boolean isHiddenName(String pathOrName) {
+        String name = getName(pathOrName);
+        if (name.length() < 2 || "..".equals(name)) {
+            return false;
+        }
+        return name.charAt(0) == '.';
+    }
+
     private static String stripSeparators(String path, boolean leading) {
         if (StringUtil.isBlank(path)) {
             return "";

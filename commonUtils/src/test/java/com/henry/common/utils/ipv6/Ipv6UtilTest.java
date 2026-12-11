@@ -52,4 +52,19 @@ public class Ipv6UtilTest {
     public void normalize_rejectsInvalidText() {
         Ipv6Util.normalize("::1 ");
     }
+
+    @Test
+    public void isLoopback_onlyMatchesTheIpv6Loopback() {
+        assertTrue(Ipv6Util.isLoopback("::1"));
+        assertTrue(Ipv6Util.isLoopback("0:0:0:0:0:0:0:1"));
+        assertTrue(Ipv6Util.isLoopback("::0001"));
+        assertFalse(Ipv6Util.isLoopback("::2"));
+        assertFalse(Ipv6Util.isLoopback("::"));
+        assertFalse(Ipv6Util.isLoopback("127.0.0.1"));
+        assertFalse(Ipv6Util.isLoopback("::ffff:127.0.0.1"));
+        assertFalse(Ipv6Util.isLoopback(null));
+        assertFalse(Ipv6Util.isLoopback(" ::1"));
+        assertTrue(Ipv6Util.isIpv6("::1"));
+        assertEquals("::1", Ipv6Util.normalize("0:0:0:0:0:0:0:1"));
+    }
 }

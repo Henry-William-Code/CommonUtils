@@ -657,6 +657,35 @@ public class TimeUtil {
         return (int) civilFromUnixDay(utcDayIndex(millis))[2];
     }
 
+    /**
+     * 返回 millis 所在 UTC 年的第几天，范围是 1 到 366。
+     * 1 月 1 日是 1。闰年 2 月 29 日是 60，平年 3 月 1 日是 60。
+     * 日历与 {@link #dayOfUtcMonth(long)} 相同，不使用设备时区。
+     * 本方法不因 long 边界抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcMonth(long)} 和 {@link #lengthOfUtcYear(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 年内日，从 1 开始
+     */
+    public static int dayOfUtcYear(long millis) {
+        long[] date = civilFromUnixDay(utcDayIndex(millis));
+        int day = (int) date[2];
+        for (int month = 1; month < date[1]; month++) {
+            day += utcMonthLength(date[0], month);
+        }
+        return day;
+    }
+
+    private static int utcMonthLength(long year, int month) {
+        if (month == 2) {
+            return isProlepticLeapYear(year) ? 29 : 28;
+        }
+        if (month == 4 || month == 6 || month == 9 || month == 11) {
+            return 30;
+        }
+        return 31;
+    }
+
     private static boolean isProlepticLeapYear(long year) {
         if (year % 4L != 0L) {
             return false;

@@ -384,4 +384,32 @@ public class CollectionUtil {
         }
         return out;
     }
+
+    /**
+     * 判断两个集合有没有公共元素。
+     * 没有公共元素时返回 true。任一边为 null 时返回 false。
+     * 任一边为空时返回 true。null 元素按集合自己的 {@code contains} 比较。
+     * 集合的 {@code contains} 抛出异常时原样向外抛，不吞掉。不修改入参。
+     * 不修改 {@link #contains(Collection, Object)}。
+     *
+     * @param left  左集合，允许为 null
+     * @param right 右集合，允许为 null
+     * @return 没有公共元素时返回 true
+     */
+    public static boolean disjoint(Collection<?> left, Collection<?> right) {
+        if (left == null || right == null) {
+            return false;
+        }
+        if (left.isEmpty() || right.isEmpty()) {
+            return true;
+        }
+        Collection<?> small = left.size() <= right.size() ? left : right;
+        Collection<?> large = small == left ? right : left;
+        for (Object value : small) {
+            if (large.contains(value)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

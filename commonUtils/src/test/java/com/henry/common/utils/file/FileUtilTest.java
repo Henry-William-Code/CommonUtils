@@ -307,6 +307,22 @@ public class FileUtilTest {
         assertEquals("a", FileUtil.stripTrailingSeparators("a/"));
     }
 
+    @Test
+    public void isHiddenName_ignoresDotAndDotDot() {
+        assertFalse(FileUtil.isHiddenName(null));
+        assertFalse(FileUtil.isHiddenName(""));
+        assertFalse(FileUtil.isHiddenName(" \t"));
+        assertFalse(FileUtil.isHiddenName("."));
+        assertFalse(FileUtil.isHiddenName(".."));
+        assertFalse(FileUtil.isHiddenName("dir/.."));
+        assertFalse(FileUtil.isHiddenName("a."));
+        assertTrue(FileUtil.isHiddenName(".gitignore"));
+        assertTrue(FileUtil.isHiddenName("dir/.gitignore"));
+        assertTrue(FileUtil.isHiddenName("/.hidden"));
+        assertFalse(FileUtil.isHiddenName("dir/"));
+        assertTrue(FileUtil.hasTrailingSeparator("dir/"));
+    }
+
     private static void deleteTree(File file) {
         File[] children = file.listFiles();
         if (children != null) {

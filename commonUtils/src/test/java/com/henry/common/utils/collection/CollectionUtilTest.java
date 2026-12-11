@@ -340,4 +340,17 @@ public class CollectionUtilTest {
         assertEquals("a", data.get(0));
         assertEquals(0, CollectionUtil.lastIndexOf(data, "a"));
     }
+
+    @Test
+    public void disjoint_treatsNullAsFalseAndEmptyAsTrue() {
+        assertFalse(CollectionUtil.disjoint(null, Arrays.asList("a")));
+        assertFalse(CollectionUtil.disjoint(Arrays.asList("a"), null));
+        assertTrue(CollectionUtil.disjoint(Collections.emptyList(), Arrays.asList("a")));
+        assertTrue(CollectionUtil.disjoint(Arrays.asList("a"), Arrays.asList("b")));
+        assertFalse(CollectionUtil.disjoint(Arrays.asList("a", null), Arrays.asList(null, "b")));
+        assertTrue(CollectionUtil.disjoint(Arrays.asList("a"), Arrays.asList("A")));
+        List<String> data = Arrays.asList("a", "b");
+        assertFalse(CollectionUtil.disjoint(data, Arrays.asList("b")));
+        assertEquals("a", data.get(0));
+    }
 }

@@ -25,6 +25,28 @@ public class Ipv6Util {
     }
 
     /**
+     * 判断文本是不是 IPv6 回环地址 {@code ::1}。
+     * 必须先通过 {@link #isIpv6(String)}。压缩形式和全写形式都算，例如 {@code 0:0:0:0:0:0:0:1}。
+     * {@code ::2}、{@code ::}、IPv4 {@code 127.0.0.1}、{@code ::ffff:127.0.0.1}、null 和非法文本返回 false，不抛异常。
+     * 不修改 {@link #isIpv6(String)} 和 {@link #normalize(String)}。
+     *
+     * @param text 允许为 null
+     * @return IPv6 回环地址时返回 true
+     */
+    public static boolean isLoopback(String text) {
+        int[] parts = parse(text);
+        if (parts == null || parts[7] != 1) {
+            return false;
+        }
+        for (int i = 0; i < 7; i++) {
+            if (parts[i] != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * 把合法 IPv6 规范成 RFC 5952 的小写压缩形式。
      * 去掉每组前导零。连续至少两个 0 的最长一段写成 {@code ::}；长度相同时取最左边的一段。
      * 输入里的点分十进制会改写成两个十六进制组，输出不再保留点分形式。

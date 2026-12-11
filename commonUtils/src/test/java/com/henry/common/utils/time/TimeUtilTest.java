@@ -721,6 +721,17 @@ public class TimeUtilTest {
         assertEquals(31, TimeUtil.lengthOfUtcMonth(0L));
     }
 
+    @Test
+    public void dayOfUtcYear_countsFromJanuaryFirst() {
+        assertEquals(1, TimeUtil.dayOfUtcYear(0L));
+        assertEquals(31, TimeUtil.dayOfUtcYear(30L * 86400000L));
+        assertEquals(32, TimeUtil.dayOfUtcYear(31L * 86400000L));
+        assertEquals(60, TimeUtil.dayOfUtcYear(68169600000L));
+        assertEquals(1, TimeUtil.dayOfUtcMonth(0L));
+        assertTrue(TimeUtil.dayOfUtcYear(Long.MIN_VALUE) >= 1);
+        assertTrue(TimeUtil.dayOfUtcYear(Long.MAX_VALUE) <= 366);
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

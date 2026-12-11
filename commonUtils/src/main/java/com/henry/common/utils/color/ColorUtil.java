@@ -98,6 +98,18 @@ public class ColorUtil {
         return (color >>> 24) & 0xff;
     }
 
+    /**
+     * 返回 ARGB int 的红色分量，范围是 0 到 255。
+     * 红色是次高字节。{@code red(0x00FF0000)} 是 255，{@code red(0)} 是 0。
+     * 不看 alpha。不修改 {@link #alpha(int)} 和 {@link #toRgbHex(int)}。
+     *
+     * @param color ARGB int
+     * @return 0 到 255 的红色
+     */
+    public static int red(int color) {
+        return (color >>> 16) & 0xff;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

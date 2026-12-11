@@ -300,4 +300,28 @@ public class BytesUtil {
         }
         return true;
     }
+
+    /**
+     * 按位异或两个等长 byte 数组，返回新数组。
+     * left 或 right 为 null，或两边长度不同，抛出 {@link IllegalArgumentException}。
+     * 两边都是空数组时返回长度为 0 的新数组。不修改入参。
+     * {@code (byte) 0xff} 与 {@code (byte) -1} 相同。不修改 {@link #equals(byte[], byte[])}。
+     *
+     * @param left  左数组，不能为 null
+     * @param right 右数组，不能为 null
+     * @return 异或结果
+     */
+    public static byte[] xor(byte[] left, byte[] right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        if (left.length != right.length) {
+            throw new IllegalArgumentException("array lengths differ");
+        }
+        byte[] out = new byte[left.length];
+        for (int i = 0; i < left.length; i++) {
+            out[i] = (byte) (left[i] ^ right[i]);
+        }
+        return out;
+    }
 }

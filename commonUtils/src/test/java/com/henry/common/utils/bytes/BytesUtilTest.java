@@ -250,4 +250,25 @@ public class BytesUtilTest {
         assertTrue(BytesUtil.contains(data, (byte) 0xff));
         assertEquals(1, BytesUtil.indexOf(data, (byte) -1));
     }
+
+    @Test
+    public void xor_returnsNewArrayAndKeepsInputs() {
+        assertEquals(0, BytesUtil.xor(new byte[0], new byte[0]).length);
+        byte[] left = new byte[] {(byte) 0xff, 0x0f};
+        byte[] right = new byte[] {(byte) 0x0f, (byte) 0xff};
+        byte[] mixed = BytesUtil.xor(left, right);
+        assertArrayEquals(new byte[] {(byte) 0xf0, (byte) 0xf0}, mixed);
+        assertArrayEquals(new byte[] {(byte) 0xff, 0x0f}, left);
+        assertArrayEquals(new byte[] {0, 0}, BytesUtil.xor(new byte[] {(byte) 0xff, (byte) -1}, new byte[] {(byte) 0xff, (byte) 0xff}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void xor_rejectsNull() {
+        BytesUtil.xor(null, new byte[] {1});
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void xor_rejectsDifferentLengths() {
+        BytesUtil.xor(new byte[] {1}, new byte[] {1, 2});
+    }
 }

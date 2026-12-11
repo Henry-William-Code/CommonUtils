@@ -101,6 +101,25 @@ public class VersionUtil {
         return parse(version)[0];
     }
 
+    /**
+     * 返回版本号的第二段。
+     * 只有一段时返回 0，因此 {@code minor("1")} 是 0，{@code minor("1.0")} 也是 0。
+     * {@code 1.10.2} 返回 10，{@code 1.02} 返回 2。
+     * 解析规则与 {@link #major(String)} 相同。不 trim。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #major(String)} 和 {@link #compare(String, String)}。
+     *
+     * @param version 点号版本，不能为 null
+     * @return 第二段的数值；没有第二段时返回 0
+     */
+    public static long minor(String version) {
+        long[] parts = parse(version);
+        if (parts.length < 2) {
+            return 0L;
+        }
+        return parts[1];
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

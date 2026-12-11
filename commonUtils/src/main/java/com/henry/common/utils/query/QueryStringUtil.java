@@ -84,6 +84,28 @@ public class QueryStringUtil {
         return out.toString();
     }
 
+    /**
+     * 读取查询串里某个键的值。
+     * 解析规则与 {@link #parse(String)} 相同。重复键返回最后一次的值。
+     * key 为 null，或键不存在时返回 null。存在但值为空串时返回空串，不改成 null。
+     * query 为 null 或空串时返回 null。解码失败时把 {@link UrlCodecUtil#decode(String)} 的异常原样抛出。
+     * 不修改 {@link #parse(String)} 和 {@link #build(Map)}。
+     *
+     * @param query 查询串，允许为 null
+     * @param key   解码后的键，允许为 null
+     * @return 解码后的值；键不存在时返回 null
+     */
+    public static String get(String query, String key) {
+        if (key == null) {
+            return null;
+        }
+        Map<String, String> parsed = parse(query);
+        if (!parsed.containsKey(key)) {
+            return null;
+        }
+        return parsed.get(key);
+    }
+
     private static void putSegment(Map<String, String> out, String segment) {
         int eq = segment.indexOf('=');
         String rawKey;

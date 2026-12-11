@@ -136,4 +136,13 @@ public class ColorUtilTest {
         assertEquals("#80FFFFFF", ColorUtil.toHex(0x80FFFFFF));
         assertEquals("#FFFFFF", ColorUtil.toRgbHex(0x80FFFFFF));
     }
+
+    @Test
+    public void red_readsTheSecondByte() {
+        assertEquals(0, ColorUtil.red(0));
+        assertEquals(255, ColorUtil.red(0x00FF0000));
+        assertEquals(255, ColorUtil.red(0x80FF00AA));
+        assertEquals(1, ColorUtil.red(0x00010000));
+        assertEquals(128, ColorUtil.alpha(0x80FF00AA));
+    }
 }
