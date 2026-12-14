@@ -110,6 +110,18 @@ public class ColorUtil {
         return (color >>> 16) & 0xff;
     }
 
+    /**
+     * 返回 ARGB int 的绿色分量，范围是 0 到 255。
+     * 绿色是第三个字节。{@code green(0x0000FF00)} 是 255，{@code green(0)} 是 0。
+     * 不看 alpha 和红色。不修改 {@link #red(int)} 和 {@link #alpha(int)}。
+     *
+     * @param color ARGB int
+     * @return 0 到 255 的绿色
+     */
+    public static int green(int color) {
+        return (color >>> 8) & 0xff;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

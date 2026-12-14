@@ -676,6 +676,23 @@ public class TimeUtil {
         return day;
     }
 
+    /**
+     * 返回 millis 所在 UTC 日的小时，范围是 0 到 23。
+     * 日界与 {@link #dayOfUtcMonth(long)} 相同，是 floor，不是向 0 截断。
+     * {@code 0} 返回 0，{@code -1} 返回 23。不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcMonth(long)} 和 {@link #startOfUtcHour(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 0 到 23 的小时
+     */
+    public static int hourOfUtcDay(long millis) {
+        long remainder = millis % 86400000L;
+        if (millis < 0L && remainder != 0L) {
+            remainder += 86400000L;
+        }
+        return (int) (remainder / 3600000L);
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

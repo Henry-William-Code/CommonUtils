@@ -67,4 +67,17 @@ public class Ipv6UtilTest {
         assertTrue(Ipv6Util.isIpv6("::1"));
         assertEquals("::1", Ipv6Util.normalize("0:0:0:0:0:0:0:1"));
     }
+
+    @Test
+    public void isUnspecified_onlyMatchesAllZeros() {
+        assertTrue(Ipv6Util.isUnspecified("::"));
+        assertTrue(Ipv6Util.isUnspecified("0:0:0:0:0:0:0:0"));
+        assertTrue(Ipv6Util.isUnspecified("::0"));
+        assertFalse(Ipv6Util.isUnspecified("::1"));
+        assertFalse(Ipv6Util.isUnspecified("0.0.0.0"));
+        assertFalse(Ipv6Util.isUnspecified(null));
+        assertFalse(Ipv6Util.isUnspecified(" ::"));
+        assertTrue(Ipv6Util.isLoopback("::1"));
+        assertEquals("::", Ipv6Util.normalize("0:0:0:0:0:0:0:0"));
+    }
 }

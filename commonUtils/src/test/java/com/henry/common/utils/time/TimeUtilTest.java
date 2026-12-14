@@ -732,6 +732,17 @@ public class TimeUtilTest {
         assertTrue(TimeUtil.dayOfUtcYear(Long.MAX_VALUE) <= 366);
     }
 
+    @Test
+    public void hourOfUtcDay_usesFloorDayBoundary() {
+        assertEquals(0, TimeUtil.hourOfUtcDay(0L));
+        assertEquals(1, TimeUtil.hourOfUtcDay(3600000L));
+        assertEquals(23, TimeUtil.hourOfUtcDay(86399999L));
+        assertEquals(23, TimeUtil.hourOfUtcDay(-1L));
+        assertEquals(23, TimeUtil.hourOfUtcDay(-3600000L));
+        assertEquals(0, TimeUtil.hourOfUtcDay(-86400000L));
+        assertEquals(1, TimeUtil.dayOfUtcYear(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

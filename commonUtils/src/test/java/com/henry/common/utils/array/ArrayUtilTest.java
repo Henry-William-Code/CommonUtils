@@ -333,4 +333,23 @@ public class ArrayUtilTest {
         assertArrayEquals(new int[] {2, 1}, reversed);
         assertArrayEquals(new int[] {1, 2}, data);
     }
+
+    @Test
+    public void min_returnsSmallestAndKeepsInput() {
+        int[] data = new int[] {3, Integer.MIN_VALUE, 1};
+        assertEquals(Integer.MIN_VALUE, ArrayUtil.min(data));
+        assertEquals(3, data[0]);
+        assertEquals(7, ArrayUtil.min(new int[] {7}));
+        assertTrue(ArrayUtil.equals(data, new int[] {3, Integer.MIN_VALUE, 1}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void min_rejectsNull() {
+        ArrayUtil.min(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void min_rejectsEmpty() {
+        ArrayUtil.min(new int[0]);
+    }
 }

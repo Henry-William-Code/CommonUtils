@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`、`Ipv6Util`（包 `com.henry.common.utils.ipv6`）、`Base58Util`（包 `com.henry.common.utils.base58`），以及 `IpUtil.isUnspecified`、`TimeUtil.lengthOfUtcYear`、`MathematicsUtil.floorMod`、`ArrayUtil.equals(int[], int[])`、`MacUtil.isLocallyAdministered`、`ConvertUtil.isShort`、`UuidUtil.isNil`、`FileUtil.toSlash`、`UlidUtil`（包 `com.henry.common.utils.ulid`）、`E164Util`（包 `com.henry.common.utils.e164`），以及 `VersionUtil.major`、`MathematicsUtil.ceilDiv`、`TimeUtil.dayOfUtcMonth`、`ColorUtil.alpha`、`ObjectUtil.allNull`、`FileUtil.hasTrailingSeparator`、`CollectionUtil.reversed`、`RegexUtil.quote`、`MoneyUtil`（包 `com.henry.common.utils.money`）、`BitUtil`（包 `com.henry.common.utils.bit`），以及 `TimeUtil.dayOfUtcYear`、`ColorUtil.red`、`VersionUtil.minor`、`BytesUtil.xor`、`Ipv6Util.isLoopback`、`CollectionUtil.disjoint`、`FileUtil.isHiddenName`、`QueryStringUtil.get`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`、`Ipv6Util`（包 `com.henry.common.utils.ipv6`）、`Base58Util`（包 `com.henry.common.utils.base58`），以及 `IpUtil.isUnspecified`、`TimeUtil.lengthOfUtcYear`、`MathematicsUtil.floorMod`、`ArrayUtil.equals(int[], int[])`、`MacUtil.isLocallyAdministered`、`ConvertUtil.isShort`、`UuidUtil.isNil`、`FileUtil.toSlash`、`UlidUtil`（包 `com.henry.common.utils.ulid`）、`E164Util`（包 `com.henry.common.utils.e164`），以及 `VersionUtil.major`、`MathematicsUtil.ceilDiv`、`TimeUtil.dayOfUtcMonth`、`ColorUtil.alpha`、`ObjectUtil.allNull`、`FileUtil.hasTrailingSeparator`、`CollectionUtil.reversed`、`RegexUtil.quote`、`MoneyUtil`（包 `com.henry.common.utils.money`）、`BitUtil`（包 `com.henry.common.utils.bit`），以及 `TimeUtil.dayOfUtcYear`、`ColorUtil.red`、`VersionUtil.minor`、`BytesUtil.xor`、`Ipv6Util.isLoopback`、`CollectionUtil.disjoint`、`FileUtil.isHiddenName`、`QueryStringUtil.get`、`PercentUtil`（包 `com.henry.common.utils.percent`）、`IntervalUtil`（包 `com.henry.common.utils.interval`），以及 `TimeUtil.hourOfUtcDay`、`ColorUtil.green`、`BitUtil.clearBit`、`Ipv6Util.isUnspecified`、`ArrayUtil.min`、`VersionUtil.patch`、`QueryStringUtil.containsKey`、`EmailUtil.normalize`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil`、`PercentUtil`、`IntervalUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -44,7 +44,7 @@ dependencies {
 
 `1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil`、`PercentUtil`、`IntervalUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -120,6 +120,16 @@ dependencies {
 - `CollectionUtil.disjoint`
 - `FileUtil.isHiddenName`
 - `QueryStringUtil.get`
+- 新类 `PercentUtil`：`percent`、`basisPoints`
+- 新类 `IntervalUtil`：`contains`、`length`
+- `TimeUtil.hourOfUtcDay`
+- `ColorUtil.green`
+- `BitUtil.clearBit`
+- `Ipv6Util.isUnspecified`
+- `ArrayUtil.min`
+- `VersionUtil.patch`
+- `QueryStringUtil.containsKey`
+- `EmailUtil.normalize`
 
 ### 新类 IbanUtil
 
@@ -1790,6 +1800,189 @@ FileUtil.isHiddenName(null);             // false
 QueryStringUtil.get("?a=1&b=2", "a"); // "1"
 QueryStringUtil.get("a=", "a");       // ""
 QueryStringUtil.get("a=1", "b");      // null
+```
+
+### 新类 PercentUtil
+
+包名 `com.henry.common.utils.percent`。计算精确百分比和基点，不能整除时拒绝，不四舍五入。类不能实例化。`1.0.11` 没有这个类。
+
+#### `long percent(long numerator, long denominator)`
+
+返回精确的整数百分比。
+
+- `percent(1, 4)` 是 25。`percent(1, 3)` 不能整除，抛出 `IllegalArgumentException`。
+- 结果符号与商相同。`percent(-1, 4)` 是 -25。分子为 0 时返回 0。
+- 分母为 0，或结果超出 long 时抛出 `IllegalArgumentException`。
+
+```java
+PercentUtil.percent(1L, 4L);  // 25
+PercentUtil.percent(-1L, 4L); // -25
+```
+
+#### `long basisPoints(long numerator, long denominator)`
+
+返回精确的基点。10000 基点等于 100%。
+
+- `basisPoints(1, 4)` 是 2500。不能整除、分母为 0 或结果超出 long 时抛出 `IllegalArgumentException`。
+
+```java
+PercentUtil.basisPoints(1L, 4L);     // 2500
+PercentUtil.basisPoints(1L, 10000L); // 1
+```
+
+### 新类 IntervalUtil
+
+包名 `com.henry.common.utils.interval`。半开区间 `[startInclusive, endExclusive)`。与 `MathematicsUtil.isInRange` 的闭区间不同。类不能实例化。`1.0.11` 没有这个类。
+
+#### `boolean contains(long value, long startInclusive, long endExclusive)`
+
+判断值是否落在半开区间内。
+
+- 包含下界，不包含上界。两端相等时区间为空，返回 false。
+- 上界小于下界时抛出 `IllegalArgumentException`，不交换边界。
+
+```java
+IntervalUtil.contains(0L, 0L, 10L);  // true
+IntervalUtil.contains(10L, 0L, 10L); // false
+```
+
+#### `long length(long startInclusive, long endExclusive)`
+
+返回半开区间的长度。
+
+- 两端相等时返回 0。上界小于下界时抛出 `IllegalArgumentException`。
+- 差值无法用 long 表示时抛出 `ArithmeticException`。
+
+```java
+IntervalUtil.length(0L, 10L); // 10
+IntervalUtil.length(5L, 5L);  // 0
+```
+
+### TimeUtil 新增
+
+已有的 `dayOfUtcYear` 没有变化。
+
+#### `int hourOfUtcDay(long millis)`
+
+返回所在 UTC 日的小时，范围是 0 到 23。
+
+- 日界是 floor，不是向 0 截断。`0` 返回 0，`-1` 返回 23。
+- 不使用设备时区，也不抛异常。
+
+```java
+TimeUtil.hourOfUtcDay(3600000L); // 1
+TimeUtil.hourOfUtcDay(-1L);      // 23
+```
+
+### ColorUtil 新增
+
+已有的 `red` 没有变化。
+
+#### `int green(int color)`
+
+返回 ARGB int 的绿色分量，范围是 0 到 255。
+
+- 绿色是第三个字节。`green(0x0000FF00)` 是 255。不看 alpha 和红色。
+
+```java
+ColorUtil.green(0x0000FF00); // 255
+ColorUtil.green(0);          // 0
+```
+
+### BitUtil 新增
+
+已有的 `setBit` 和 `testBit` 没有变化。
+
+#### `long clearBit(long value, int index)`
+
+把第 index 位清为 0，其他位不变。
+
+- 该位已经是 0 时返回原值。index 超出 0 到 63 抛出 `IllegalArgumentException`。
+- `clearBit(Long.MIN_VALUE, 63)` 等于 0。
+
+```java
+BitUtil.clearBit(3L, 0);              // 2
+BitUtil.clearBit(Long.MIN_VALUE, 63); // 0
+```
+
+### Ipv6Util 新增
+
+已有的 `isLoopback` 没有变化。
+
+#### `boolean isUnspecified(String text)`
+
+判断是不是未指定地址 `::`。
+
+- 必须先是合法 IPv6。全写的 8 个 0 也算。
+- `::1`、`0.0.0.0` 和 null 返回 false，不抛异常。
+
+```java
+Ipv6Util.isUnspecified("::");                 // true
+Ipv6Util.isUnspecified("0:0:0:0:0:0:0:0");    // true
+Ipv6Util.isUnspecified("::1");                // false
+```
+
+### ArrayUtil 新增
+
+已有的 `equals(int[], int[])` 没有变化。
+
+#### `int min(int[] data)`
+
+返回 int 数组中的最小值。
+
+- data 为 null 或长度为 0 时抛出 `IllegalArgumentException`。
+- 包含 `Integer.MIN_VALUE`。不修改 data。
+
+```java
+ArrayUtil.min(new int[] {3, -1, 1}); // -1
+```
+
+### VersionUtil 新增
+
+已有的 `minor` 没有变化。
+
+#### `long patch(String version)`
+
+返回版本号的第三段。
+
+- 不足三段时返回 0。`patch("1.2.10")` 是 10，`patch("1.2")` 是 0。
+- 解析规则与 `minor` 相同。非法文本抛出 `IllegalArgumentException`。
+
+```java
+VersionUtil.patch("1.2.10"); // 10
+VersionUtil.patch("1");      // 0
+```
+
+### QueryStringUtil 新增
+
+已有的 `get` 没有变化。
+
+#### `boolean containsKey(String query, String key)`
+
+判断解码后的查询串是否包含某个键。
+
+- 空值的键也算存在。query 或 key 为 null，或键不存在时返回 false。
+- 解码失败时异常原样抛出。
+
+```java
+QueryStringUtil.containsKey("a=", "a"); // true
+QueryStringUtil.containsKey("a=1", "b"); // false
+```
+
+### EmailUtil 新增
+
+已有的 `isValid`、`domain` 和 `local` 没有变化。
+
+#### `String normalize(String email)`
+
+把合法邮箱的域名转成小写，local 部分保持原样。
+
+- 只把域名里的 `A-Z` 转成小写。不合法时返回空串，不抛异常，也不 trim。
+- 域名本来没有大写字母时返回原字符串。
+
+```java
+EmailUtil.normalize("User@Example.COM"); // "User@example.com"
+EmailUtil.normalize("not-an-email");     // ""
 ```
 
 ## 1.0.11 新增

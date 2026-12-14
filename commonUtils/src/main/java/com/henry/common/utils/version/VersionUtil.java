@@ -120,6 +120,25 @@ public class VersionUtil {
         return parts[1];
     }
 
+    /**
+     * 返回版本号的第三段。
+     * 不足三段时返回 0，因此 {@code patch("1")} 和 {@code patch("1.2")} 都是 0。
+     * {@code 1.2.10} 返回 10，{@code 1.2.03} 返回 3。
+     * 解析规则与 {@link #minor(String)} 相同。不 trim。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #minor(String)} 和 {@link #major(String)}。
+     *
+     * @param version 点号版本，不能为 null
+     * @return 第三段的数值；没有第三段时返回 0
+     */
+    public static long patch(String version) {
+        long[] parts = parse(version);
+        if (parts.length < 3) {
+            return 0L;
+        }
+        return parts[2];
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

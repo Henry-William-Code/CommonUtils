@@ -92,4 +92,16 @@ public class EmailUtilTest {
         assertFalse(EmailUtil.isValid(" a@b.c"));
         assertFalse(EmailUtil.isValid(null));
     }
+
+    @Test
+    public void normalize_lowercasesOnlyTheDomain() {
+        assertEquals("", EmailUtil.normalize(null));
+        assertEquals("", EmailUtil.normalize("not-an-email"));
+        String exact = "User@example.com";
+        assertEquals("User@example.com", EmailUtil.normalize("User@Example.COM"));
+        assertTrue(EmailUtil.normalize(exact) == exact);
+        assertEquals("Example.COM", EmailUtil.domain("User@Example.COM"));
+        assertEquals("User", EmailUtil.local("User@Example.COM"));
+        assertTrue(EmailUtil.isValid("User@Example.COM"));
+    }
 }

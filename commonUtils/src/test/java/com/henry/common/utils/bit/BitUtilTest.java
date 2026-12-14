@@ -37,4 +37,19 @@ public class BitUtilTest {
     public void setBit_rejectsIndexPast63() {
         BitUtil.setBit(1L, 64);
     }
+
+    @Test
+    public void clearBit_clearsOnlyThatBit() {
+        assertEquals(0L, BitUtil.clearBit(1L, 0));
+        assertEquals(2L, BitUtil.clearBit(3L, 0));
+        assertEquals(3L, BitUtil.clearBit(3L, 2));
+        assertEquals(0L, BitUtil.clearBit(Long.MIN_VALUE, 63));
+        assertFalse(BitUtil.testBit(BitUtil.clearBit(1L, 0), 0));
+        assertTrue(BitUtil.testBit(1L, 0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void clearBit_rejectsNegativeIndex() {
+        BitUtil.clearBit(1L, -1);
+    }
 }

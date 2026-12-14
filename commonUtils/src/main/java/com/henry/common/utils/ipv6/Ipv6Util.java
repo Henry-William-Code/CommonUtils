@@ -47,6 +47,28 @@ public class Ipv6Util {
     }
 
     /**
+     * 判断文本是不是未指定 IPv6 地址 {@code ::}。
+     * 必须先通过 {@link #isIpv6(String)}。全写的 8 个 0 也算。
+     * {@code ::1}、IPv4 {@code 0.0.0.0}、null 和非法文本返回 false，不抛异常。
+     * 不修改 {@link #isIpv6(String)} 和 {@link #isLoopback(String)}。
+     *
+     * @param text 允许为 null
+     * @return 未指定地址时返回 true
+     */
+    public static boolean isUnspecified(String text) {
+        int[] parts = parse(text);
+        if (parts == null) {
+            return false;
+        }
+        for (int i = 0; i < parts.length; i++) {
+            if (parts[i] != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * 把合法 IPv6 规范成 RFC 5952 的小写压缩形式。
      * 去掉每组前导零。连续至少两个 0 的最长一段写成 {@code ::}；长度相同时取最左边的一段。
      * 输入里的点分十进制会改写成两个十六进制组，输出不再保留点分形式。

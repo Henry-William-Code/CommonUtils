@@ -140,4 +140,14 @@ public class QueryStringUtilTest {
         assertEquals("b c", QueryStringUtil.get("a=b+c", "a"));
         assertEquals("1", QueryStringUtil.parse("a=1").get("a"));
     }
+
+    @Test
+    public void containsKey_treatsEmptyValueAsPresent() {
+        assertFalse(QueryStringUtil.containsKey(null, "a"));
+        assertFalse(QueryStringUtil.containsKey("a=1", null));
+        assertFalse(QueryStringUtil.containsKey("a=1", "b"));
+        assertTrue(QueryStringUtil.containsKey("a=", "a"));
+        assertTrue(QueryStringUtil.containsKey("?a=1&b=2", "b"));
+        assertEquals("", QueryStringUtil.get("a=", "a"));
+    }
 }

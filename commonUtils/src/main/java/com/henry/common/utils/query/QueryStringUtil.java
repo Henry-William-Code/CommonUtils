@@ -106,6 +106,23 @@ public class QueryStringUtil {
         return parsed.get(key);
     }
 
+    /**
+     * 判断查询串在解码后是否包含某个键。
+     * 解析规则与 {@link #parse(String)} 相同。空值的键也算存在。
+     * query 或 key 为 null，或键不存在时返回 false。解码失败时异常原样抛出。
+     * 不修改 {@link #get(String, String)} 和 {@link #parse(String)}。
+     *
+     * @param query 查询串，允许为 null
+     * @param key   解码后的键，允许为 null
+     * @return 键存在时返回 true
+     */
+    public static boolean containsKey(String query, String key) {
+        if (key == null) {
+            return false;
+        }
+        return parse(query).containsKey(key);
+    }
+
     private static void putSegment(Map<String, String> out, String segment) {
         int eq = segment.indexOf('=');
         String rawKey;

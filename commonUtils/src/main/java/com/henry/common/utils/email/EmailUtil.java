@@ -67,6 +67,40 @@ public class EmailUtil {
         return email.substring(0, email.indexOf('@'));
     }
 
+    /**
+     * 把合法邮箱的域名转成小写，local 部分保持原样。
+     * 只把域名里的 {@code A-Z} 看成小写，不处理 Unicode 大小写。
+     * {@link #isValid(String)} 为 false 时返回空串，不抛异常，也不 trim。
+     * 域名本来没有大写字母时返回原字符串。
+     * 不修改 {@link #isValid(String)}、{@link #domain(String)} 和 {@link #local(String)}。
+     *
+     * @param email 待规范化的文本，允许为 null
+     * @return 域名小写后的邮箱；不合法时返回空串
+     */
+    public static String normalize(String email) {
+        if (!isValid(email)) {
+            return "";
+        }
+        int at = email.indexOf('@');
+        for (int i = at + 1; i < email.length(); i++) {
+            char current = email.charAt(i);
+            if (current >= 'A' && current <= 'Z') {
+                StringBuilder out = new StringBuilder(email.length());
+                out.append(email, 0, i);
+                out.append((char) (current + ('a' - 'A')));
+                for (int j = i + 1; j < email.length(); j++) {
+                    char next = email.charAt(j);
+                    if (next >= 'A' && next <= 'Z') {
+                        next = (char) (next + ('a' - 'A'));
+                    }
+                    out.append(next);
+                }
+                return out.toString();
+            }
+        }
+        return email;
+    }
+
     private static boolean isLocal(String local) {
         if (hasEdgeOrDoubleDot(local)) {
             return false;

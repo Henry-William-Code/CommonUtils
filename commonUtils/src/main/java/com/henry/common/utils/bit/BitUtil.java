@@ -38,6 +38,22 @@ public class BitUtil {
         return value | (1L << index);
     }
 
+    /**
+     * 把第 index 位清为 0，返回新值。
+     * 其他位保持不变。该位已经是 0 时返回原值。
+     * index 只能是 0 到 63。超出范围抛出 {@link IllegalArgumentException}。
+     * {@code clearBit(Long.MIN_VALUE, 63)} 等于 0。
+     * 不修改 {@link #setBit(long, int)} 和 {@link #testBit(long, int)}。
+     *
+     * @param value 原值
+     * @param index 位号，0 是最低位
+     * @return 清位后的值
+     */
+    public static long clearBit(long value, int index) {
+        checkIndex(index);
+        return value & ~(1L << index);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

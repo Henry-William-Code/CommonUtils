@@ -181,6 +181,20 @@ public class VersionUtilTest {
         VersionUtil.minor("1.");
     }
 
+    @Test
+    public void patch_returnsTheThirdSegmentOrZero() {
+        assertEquals(10L, VersionUtil.patch("1.2.10"));
+        assertEquals(3L, VersionUtil.patch("1.2.03"));
+        assertEquals(0L, VersionUtil.patch("1"));
+        assertEquals(0L, VersionUtil.patch("1.2"));
+        assertEquals(2L, VersionUtil.minor("1.2.10"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void patch_rejectsBlank() {
+        VersionUtil.patch(" ");
+    }
+
     private static void assertIllegal(String version, String minimum) {
         try {
             VersionUtil.isAtLeast(version, minimum);
