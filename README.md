@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.11`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.11` 调用：新类 `IbanUtil`（包 `com.henry.common.utils.iban`）、`MediaTypeUtil`（包 `com.henry.common.utils.mediatype`）、`BicUtil`（包 `com.henry.common.utils.bic`）、`GeoUtil`（包 `com.henry.common.utils.geo`）、`CidrUtil`（包 `com.henry.common.utils.cidr`）、`DurationUtil`（包 `com.henry.common.utils.duration`）、`RomanUtil`（包 `com.henry.common.utils.roman`）、`GtinUtil`（包 `com.henry.common.utils.gtin`），以及 `StringUtil.padEnd`、`ArrayUtil.startsWith(Object[], Object[])`、`BytesUtil.contains(byte[], byte[])`、`CollectionUtil.lastIndexOf(List, Object)`、`TimeUtil.endOfUtcWeek`、`EmailUtil.local`、`ObjectUtil.allNonNull`、`HexUtil.encodeUpper`、`ObjectUtil.anyNonNull`、`TimeUtil.startOfUtcMonth`、`TimeUtil.endOfUtcMonth`、`FileUtil.stripTrailingSeparators`、`IpUtil.isDocumentation`、`RegexUtil.countMatches`、`VersionUtil.isAtLeast`、`MathematicsUtil.nextPowerOfTwo`、`TimeUtil.startOfUtcYear`、`TimeUtil.endOfUtcYear`、`ArrayUtil.reverse`、`BytesUtil.equals`、`ObjectUtil.anyNull`、`VersionUtil.isAtMost`、`IpUtil.isCarrierGradeNat`、`RegexUtil.findAll`、`NamingUtil.toDotCase`、`ColorUtil.toRgbHex`、`MacUtil.isMulticast`、`UuidUtil.version`、`IsbnUtil.toIsbn10`、`TimeUtil.lengthOfUtcMonth`、`MathematicsUtil.isPrime`、`MediaTypeUtil.parameter`、`Ipv6Util`（包 `com.henry.common.utils.ipv6`）、`Base58Util`（包 `com.henry.common.utils.base58`），以及 `IpUtil.isUnspecified`、`TimeUtil.lengthOfUtcYear`、`MathematicsUtil.floorMod`、`ArrayUtil.equals(int[], int[])`、`MacUtil.isLocallyAdministered`、`ConvertUtil.isShort`、`UuidUtil.isNil`、`FileUtil.toSlash`、`UlidUtil`（包 `com.henry.common.utils.ulid`）、`E164Util`（包 `com.henry.common.utils.e164`），以及 `VersionUtil.major`、`MathematicsUtil.ceilDiv`、`TimeUtil.dayOfUtcMonth`、`ColorUtil.alpha`、`ObjectUtil.allNull`、`FileUtil.hasTrailingSeparator`、`CollectionUtil.reversed`、`RegexUtil.quote`、`MoneyUtil`（包 `com.henry.common.utils.money`）、`BitUtil`（包 `com.henry.common.utils.bit`），以及 `TimeUtil.dayOfUtcYear`、`ColorUtil.red`、`VersionUtil.minor`、`BytesUtil.xor`、`Ipv6Util.isLoopback`、`CollectionUtil.disjoint`、`FileUtil.isHiddenName`、`QueryStringUtil.get`、`PercentUtil`（包 `com.henry.common.utils.percent`）、`IntervalUtil`（包 `com.henry.common.utils.interval`），以及 `TimeUtil.hourOfUtcDay`、`ColorUtil.green`、`BitUtil.clearBit`、`Ipv6Util.isUnspecified`、`ArrayUtil.min`、`VersionUtil.patch`、`QueryStringUtil.containsKey`、`EmailUtil.normalize`。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前发布版本是 `1.0.12`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.11` 调用 | `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil`、`PercentUtil`、`IntervalUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
 | 已发布 `1.0.9` | JitPack `CommonUtils:1.0.9` | 包含 `1.0.8` 的全部方法，以及「1.0.9 新增」一节 |
@@ -20,9 +20,9 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.11` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.11` 的任何一个 tag 调用。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.12` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
 
-## 依赖 1.0.11
+## 依赖 1.0.12
 
 在工程的 `build.gradle` 中加入：
 
@@ -38,17 +38,15 @@ allprojects {
 
 ```gradle
 dependencies {
-    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'
+    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'
 }
 ```
 
-`1.0.11` 包含到「1.0.11 新增」为止的全部已发布方法。仍使用 `1.0.10` 的工程不能调用「1.0.11 新增」。
+`1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.11'`。`1.0.11` 不包含下面「main 上尚未发布」里的 `IbanUtil`、`MediaTypeUtil`、`BicUtil`、`GeoUtil`、`CidrUtil`、`DurationUtil`、`RomanUtil`、`GtinUtil`、`Ipv6Util`、`Base58Util`、`UlidUtil`、`E164Util`、`MoneyUtil`、`BitUtil`、`PercentUtil`、`IntervalUtil` 和该节的已有类新方法。
+## 1.0.12 新增
 
-## main 上尚未发布
-
-这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.11` 调用。`1.0.11` 已发布方法的签名和返回值没有改。
+下面的类和方法从 `1.0.12` 起可以通过 JitPack 使用。`1.0.11` 没有它们，不能通过 `CommonUtils:1.0.11` 调用。`1.0.11` 已有方法的签名和返回值没有改。这一节收录 2026-12-02 至 2026-12-14 加到 main 上的全部 API。
 
 这一节的目录：
 
