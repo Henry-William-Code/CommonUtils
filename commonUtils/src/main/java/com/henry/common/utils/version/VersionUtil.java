@@ -139,6 +139,20 @@ public class VersionUtil {
         return parts[2];
     }
 
+    /**
+     * 返回版本号的段数。
+     * {@code segmentCount("1")} 是 1，{@code segmentCount("1.2")} 是 2，{@code segmentCount("1.2.10")} 是 3。
+     * {@code 1.2.03} 仍是 3 段。解析规则与 {@link #patch(String)} 相同。不 trim。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #patch(String)}、{@link #minor(String)} 和 {@link #major(String)}。
+     *
+     * @param version 点号版本，不能为 null
+     * @return 点号分开的段数
+     */
+    public static int segmentCount(String version) {
+        return parse(version).length;
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

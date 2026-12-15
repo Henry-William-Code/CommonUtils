@@ -52,4 +52,20 @@ public class BitUtilTest {
     public void clearBit_rejectsNegativeIndex() {
         BitUtil.clearBit(1L, -1);
     }
+
+    @Test
+    public void toggleBit_flipsOnlyThatBit() {
+        assertEquals(1L, BitUtil.toggleBit(0L, 0));
+        assertEquals(0L, BitUtil.toggleBit(1L, 0));
+        assertEquals(Long.MIN_VALUE, BitUtil.toggleBit(0L, 63));
+        assertEquals(0L, BitUtil.toggleBit(Long.MIN_VALUE, 63));
+        assertEquals(2L, BitUtil.toggleBit(3L, 0));
+        assertTrue(BitUtil.testBit(1L, 0));
+        assertEquals(0L, BitUtil.clearBit(1L, 0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void toggleBit_rejectsIndexPast63() {
+        BitUtil.toggleBit(1L, 64);
+    }
 }

@@ -122,6 +122,18 @@ public class ColorUtil {
         return (color >>> 8) & 0xff;
     }
 
+    /**
+     * 返回 ARGB int 的蓝色分量，范围是 0 到 255。
+     * 蓝色是最低字节。{@code blue(0x000000FF)} 是 255，{@code blue(0)} 是 0。
+     * 不看 alpha、红色和绿色。不修改 {@link #green(int)} 和 {@link #red(int)}。
+     *
+     * @param color ARGB int
+     * @return 0 到 255 的蓝色
+     */
+    public static int blue(int color) {
+        return color & 0xff;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

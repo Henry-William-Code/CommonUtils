@@ -2,12 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.12`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
@@ -20,7 +21,7 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.12` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.12` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.12` 的任何一个 tag 调用。
 
 ## 依赖 1.0.12
 
@@ -43,6 +44,183 @@ dependencies {
 ```
 
 `1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
+
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil` 和该节的已有类新方法。
+
+## main 上尚未发布
+
+这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.12` 调用。`1.0.12` 已发布方法的签名和返回值没有改。
+
+这一节的目录：
+
+- 新类 `AngleUtil`：`normalizeDegrees`、`shortestDelta`
+- 新类 `TemperatureUtil`：`celsiusToFahrenheit`、`fahrenheitToCelsius`
+- `ColorUtil.blue`
+- `ArrayUtil.max`
+- `BitUtil.toggleBit`
+- `TimeUtil.minuteOfUtcHour`
+- `MathematicsUtil.floorDiv`
+- `CollectionUtil.isSingleton`
+- `VersionUtil.segmentCount`
+- `BytesUtil.reverse`
+
+### 新类 AngleUtil
+
+包名 `com.henry.common.utils.angle`。处理整数角度，不使用浮点，也不调用 API 24 的 `Math.floorMod`。类不能实例化。`1.0.12` 没有这个类。
+
+#### `int normalizeDegrees(int degrees)`
+
+把任意整数角度折进半开区间 `[0, 360)`。
+
+- `360`、`-360` 和 `720` 得到 0。`-1` 得到 359。`361` 得到 1。
+- 用 floor 取模，不是 Java `%` 的向 0 截断。
+- `Integer.MIN_VALUE` 得到 232，不抛异常。
+
+```java
+AngleUtil.normalizeDegrees(0);                 // 0
+AngleUtil.normalizeDegrees(360);               // 0
+AngleUtil.normalizeDegrees(-1);                // 359
+AngleUtil.normalizeDegrees(720);               // 0
+AngleUtil.normalizeDegrees(Integer.MIN_VALUE); // 232
+```
+
+#### `int shortestDelta(int from, int to)`
+
+从 `from` 转到 `to` 的最短有符号角度，范围是 `(-180, 180]`。朝角度增大的方向为正。
+
+- `shortestDelta(10, 30)` 是 20，`shortestDelta(10, 350)` 是 -20，`shortestDelta(350, 10)` 是 20。
+- 正好 180 度保持正 180。181 度折成 -179。
+- 两边先按 long 相减再取模，`370` 和 `10` 的差值是 0。
+- 不抛异常。不改变 `normalizeDegrees`。
+
+```java
+AngleUtil.shortestDelta(10, 30);  // 20
+AngleUtil.shortestDelta(10, 350); // -20
+AngleUtil.shortestDelta(0, 180);  // 180
+AngleUtil.shortestDelta(0, 181);  // -179
+AngleUtil.shortestDelta(370, 10); // 0
+```
+
+### 新类 TemperatureUtil
+
+包名 `com.henry.common.utils.temperature`。只做整数摄氏和华氏的精确换算，不能整除就拒绝，不四舍五入。类不能实例化。`1.0.12` 没有这个类。
+
+#### `long celsiusToFahrenheit(long celsius)`
+
+按 `C * 9 / 5 + 32` 精确换成华氏度。
+
+- `0` 得到 32，`5` 得到 41，`100` 得到 212，`-40` 得到 -40。
+- `1` 得到 33.8，不能用整数表示，抛出 `IllegalArgumentException`。
+- 结果超出 long 时抛出 `IllegalArgumentException`，不返回截断值。
+
+```java
+TemperatureUtil.celsiusToFahrenheit(0L);    // 32
+TemperatureUtil.celsiusToFahrenheit(5L);    // 41
+TemperatureUtil.celsiusToFahrenheit(-40L);  // -40
+TemperatureUtil.celsiusToFahrenheit(1L);    // IllegalArgumentException
+```
+
+#### `long fahrenheitToCelsius(long fahrenheit)`
+
+按 `(F - 32) * 5 / 9` 精确换成摄氏度。
+
+- `32` 得到 0，`41` 得到 5，`-40` 得到 -40。
+- `33` 不能整除，抛出 `IllegalArgumentException`。
+- 不改变 `celsiusToFahrenheit`。
+
+```java
+TemperatureUtil.fahrenheitToCelsius(32L);  // 0
+TemperatureUtil.fahrenheitToCelsius(41L);  // 5
+TemperatureUtil.fahrenheitToCelsius(33L);  // IllegalArgumentException
+```
+
+### 已有类新增
+
+#### `int ColorUtil.blue(int color)`
+
+返回 ARGB int 的蓝色分量，范围 0 到 255。蓝色是最低字节。`blue(0x000000FF)` 是 255，`blue(0)` 是 0。不看 alpha、红和绿。不改变 `red` 和 `green`。
+
+```java
+ColorUtil.blue(0x000000FF); // 255
+ColorUtil.blue(0x80FF00AA); // 170
+ColorUtil.blue(0);          // 0
+```
+
+#### `int ArrayUtil.max(int[] data)`
+
+返回 int 数组的最大值，包含 `Integer.MAX_VALUE`。null 或空数组抛出 `IllegalArgumentException`。不修改原数组。不改变 `min`。
+
+```java
+ArrayUtil.max(new int[] {3, Integer.MAX_VALUE, -1}); // Integer.MAX_VALUE
+ArrayUtil.max(new int[] {7});                        // 7
+ArrayUtil.max(null);                                 // IllegalArgumentException
+ArrayUtil.max(new int[0]);                           // IllegalArgumentException
+```
+
+#### `long BitUtil.toggleBit(long value, int index)`
+
+翻转第 index 位。0 变 1，1 变 0，其他位不变。index 只能是 0 到 63，否则抛出 `IllegalArgumentException`。`toggleBit(0, 63)` 是 `Long.MIN_VALUE`，`toggleBit(Long.MIN_VALUE, 63)` 是 0。不改变 `setBit` 和 `clearBit`。
+
+```java
+BitUtil.toggleBit(0L, 0);              // 1
+BitUtil.toggleBit(1L, 0);              // 0
+BitUtil.toggleBit(0L, 63);             // Long.MIN_VALUE
+BitUtil.toggleBit(1L, 64);             // IllegalArgumentException
+```
+
+#### `int TimeUtil.minuteOfUtcHour(long millis)`
+
+返回该 UTC 小时内的分钟，0 到 59。按 floor，不是向 0 截断。`0` 是 0，`60000` 是 1，`3599999` 是 59，`3600000` 是 0，`-1` 是 59。不使用设备时区，不抛异常。不改变 `hourOfUtcDay`。
+
+```java
+TimeUtil.minuteOfUtcHour(0L);       // 0
+TimeUtil.minuteOfUtcHour(60000L);   // 1
+TimeUtil.minuteOfUtcHour(3599999L); // 59
+TimeUtil.minuteOfUtcHour(-1L);      // 59
+```
+
+#### `long MathematicsUtil.floorDiv(long dividend, long divisor)`
+
+向负无穷取整的商。`floorDiv(5, 3)` 是 1，`floorDiv(-5, 3)` 是 -2，`floorDiv(5, -3)` 是 -2，`floorDiv(-5, -3)` 是 1。能整除时等于精确商。除数为 0 抛出 `IllegalArgumentException`。`Long.MIN_VALUE / -1` 抛出 `ArithmeticException`。不调用 `Math.floorDiv`。不改变 `ceilDiv` 和 `floorMod`。
+
+```java
+MathematicsUtil.floorDiv(5L, 3L);   // 1
+MathematicsUtil.floorDiv(-5L, 3L);  // -2
+MathematicsUtil.floorDiv(6L, 3L);   // 2
+MathematicsUtil.floorDiv(1L, 0L);   // IllegalArgumentException
+```
+
+#### `boolean CollectionUtil.isSingleton(Collection<?> data)`
+
+集合恰好有一个元素时返回 true。null 或空集合返回 false。唯一元素本身是 null 时仍返回 true。不修改集合。不改变 `isEmpty`：`isEmpty(null)` 仍是 true。
+
+```java
+CollectionUtil.isSingleton(null);                         // false
+CollectionUtil.isSingleton(Collections.emptyList());      // false
+CollectionUtil.isSingleton(Collections.singleton("a"));   // true
+CollectionUtil.isSingleton(Collections.singleton(null));  // true
+CollectionUtil.isSingleton(Arrays.asList("a", "b"));      // false
+```
+
+#### `int VersionUtil.segmentCount(String version)`
+
+返回点号版本的实际段数。`1` 是 1，`1.2` 是 2，`1.2.10` 和 `1.2.03` 是 3。不 trim。null、空白、空段、非数字或某一段超出 long 时抛出 `IllegalArgumentException`。不改变 `major`、`minor` 和 `patch`：`patch("1")` 仍是 0。
+
+```java
+VersionUtil.segmentCount("1");      // 1
+VersionUtil.segmentCount("1.2");    // 2
+VersionUtil.segmentCount("1.2.10"); // 3
+VersionUtil.segmentCount("1.");     // IllegalArgumentException
+```
+
+#### `byte[] BytesUtil.reverse(byte[] data)`
+
+返回 byte 数组的逆序副本，不修改原数组。null 返回 null。空数组返回新的空数组，不是传入的引用。`(byte) 0xff` 按原字节保留。不改变 `xor`。
+
+```java
+BytesUtil.reverse(null);                         // null
+BytesUtil.reverse(new byte[] {1, (byte) 0xff, 2}); // {2, (byte) 0xff, 1}
+```
 
 ## 1.0.12 新增
 

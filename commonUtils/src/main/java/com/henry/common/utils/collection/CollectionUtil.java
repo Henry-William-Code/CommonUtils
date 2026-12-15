@@ -412,4 +412,16 @@ public class CollectionUtil {
         }
         return true;
     }
+
+    /**
+     * 判断集合是否恰好有一个元素。
+     * data 为 null 或空时返回 false。元素本身为 null 时，只要个数是 1 就返回 true。
+     * 不修改 data。不修改 {@link #isEmpty(Collection)} 和 {@link #size(Collection)}。
+     *
+     * @param data 允许为 null
+     * @return 恰好一个元素时返回 true
+     */
+    public static boolean isSingleton(Collection<?> data) {
+        return data != null && data.size() == 1;
+    }
 }

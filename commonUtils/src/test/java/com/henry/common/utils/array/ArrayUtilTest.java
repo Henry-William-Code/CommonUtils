@@ -352,4 +352,23 @@ public class ArrayUtilTest {
     public void min_rejectsEmpty() {
         ArrayUtil.min(new int[0]);
     }
+
+    @Test
+    public void max_returnsLargestAndKeepsInput() {
+        int[] data = new int[] {3, Integer.MAX_VALUE, Integer.MIN_VALUE};
+        assertEquals(Integer.MAX_VALUE, ArrayUtil.max(data));
+        assertEquals(3, data[0]);
+        assertEquals(7, ArrayUtil.max(new int[] {7}));
+        assertEquals(Integer.MIN_VALUE, ArrayUtil.min(data));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void max_rejectsNull() {
+        ArrayUtil.max(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void max_rejectsEmpty() {
+        ArrayUtil.max(new int[0]);
+    }
 }

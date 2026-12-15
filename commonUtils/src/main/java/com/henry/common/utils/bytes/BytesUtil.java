@@ -324,4 +324,25 @@ public class BytesUtil {
         }
         return out;
     }
+
+    /**
+     * 返回 byte 数组的逆序副本。
+     * 不修改 data。data 为 null 时返回 null。
+     * 空数组返回新的空数组，不是传入的那个引用。单元素返回只含该元素的新数组。
+     * {@code (byte) 0xff} 与 {@code (byte) -1} 按原字节保留。
+     * 不修改 {@link #xor(byte[], byte[])} 和 {@link #subarray(byte[], int, int)}。
+     *
+     * @param data 原数组，允许为 null
+     * @return 逆序后的新数组；data 为 null 时返回 null
+     */
+    public static byte[] reverse(byte[] data) {
+        if (data == null) {
+            return null;
+        }
+        byte[] out = new byte[data.length];
+        for (int i = 0; i < data.length; i++) {
+            out[i] = data[data.length - 1 - i];
+        }
+        return out;
+    }
 }

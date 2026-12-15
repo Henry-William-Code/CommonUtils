@@ -195,6 +195,25 @@ public class VersionUtilTest {
         VersionUtil.patch(" ");
     }
 
+    @Test
+    public void segmentCount_countsActualSegments() {
+        assertEquals(1, VersionUtil.segmentCount("1"));
+        assertEquals(2, VersionUtil.segmentCount("1.2"));
+        assertEquals(3, VersionUtil.segmentCount("1.2.10"));
+        assertEquals(3, VersionUtil.segmentCount("1.2.03"));
+        assertEquals(0L, VersionUtil.patch("1"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void segmentCount_rejectsBlank() {
+        VersionUtil.segmentCount(" ");
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void segmentCount_rejectsEmptySegment() {
+        VersionUtil.segmentCount("1.");
+    }
+
     private static void assertIllegal(String version, String minimum) {
         try {
             VersionUtil.isAtLeast(version, minimum);

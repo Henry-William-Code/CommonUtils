@@ -54,6 +54,22 @@ public class BitUtil {
         return value & ~(1L << index);
     }
 
+    /**
+     * 翻转第 index 位，返回新值。
+     * 该位是 0 时变成 1，是 1 时变成 0。其他位保持不变。
+     * index 只能是 0 到 63。超出范围抛出 {@link IllegalArgumentException}。
+     * {@code toggleBit(Long.MIN_VALUE, 63)} 等于 0，{@code toggleBit(0, 63)} 等于 {@link Long#MIN_VALUE}。
+     * 不修改 {@link #setBit(long, int)} 和 {@link #clearBit(long, int)}。
+     *
+     * @param value 原值
+     * @param index 位号，0 是最低位
+     * @return 翻转后的值
+     */
+    public static long toggleBit(long value, int index) {
+        checkIndex(index);
+        return value ^ (1L << index);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

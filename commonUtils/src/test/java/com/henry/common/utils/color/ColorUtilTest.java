@@ -153,4 +153,13 @@ public class ColorUtilTest {
         assertEquals(16, ColorUtil.green(0x800010AA));
         assertEquals(255, ColorUtil.red(0x00FF0000));
     }
+
+    @Test
+    public void blue_readsTheLowByte() {
+        assertEquals(0, ColorUtil.blue(0));
+        assertEquals(255, ColorUtil.blue(0x000000FF));
+        assertEquals(170, ColorUtil.blue(0x80FF00AA));
+        assertEquals(0, ColorUtil.blue(0x00FF0000));
+        assertEquals(255, ColorUtil.green(0x0000FF00));
+    }
 }

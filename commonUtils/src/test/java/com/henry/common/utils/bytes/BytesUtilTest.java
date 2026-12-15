@@ -271,4 +271,19 @@ public class BytesUtilTest {
     public void xor_rejectsDifferentLengths() {
         BytesUtil.xor(new byte[] {1}, new byte[] {1, 2});
     }
+
+    @Test
+    public void reverse_returnsNewArrayAndKeepsInput() {
+        assertNull(BytesUtil.reverse(null));
+        byte[] empty = new byte[0];
+        byte[] reversedEmpty = BytesUtil.reverse(empty);
+        assertTrue(reversedEmpty != empty);
+        assertEquals(0, reversedEmpty.length);
+        byte[] data = new byte[] {1, (byte) 0xff, 2};
+        byte[] reversed = BytesUtil.reverse(data);
+        assertArrayEquals(new byte[] {2, (byte) 0xff, 1}, reversed);
+        assertArrayEquals(new byte[] {1, (byte) -1, 2}, data);
+        assertArrayEquals(new byte[] {7}, BytesUtil.reverse(new byte[] {7}));
+        assertArrayEquals(new byte[] {(byte) 0xff, 0x0f}, BytesUtil.xor(new byte[] {(byte) 0xff, 0x0f}, new byte[] {0, 0}));
+    }
 }

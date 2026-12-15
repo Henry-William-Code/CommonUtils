@@ -353,4 +353,16 @@ public class CollectionUtilTest {
         assertFalse(CollectionUtil.disjoint(data, Arrays.asList("b")));
         assertEquals("a", data.get(0));
     }
+
+    @Test
+    public void isSingleton_requiresExactlyOneElement() {
+        assertFalse(CollectionUtil.isSingleton(null));
+        assertFalse(CollectionUtil.isSingleton(Collections.emptyList()));
+        assertTrue(CollectionUtil.isSingleton(Collections.singleton("a")));
+        assertTrue(CollectionUtil.isSingleton(Collections.singleton(null)));
+        List<String> data = Arrays.asList("a", "b");
+        assertFalse(CollectionUtil.isSingleton(data));
+        assertEquals("a", data.get(0));
+        assertTrue(CollectionUtil.isEmpty((Collection<?>) null));
+    }
 }
