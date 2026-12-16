@@ -371,4 +371,24 @@ public class ArrayUtilTest {
     public void max_rejectsEmpty() {
         ArrayUtil.max(new int[0]);
     }
+
+    @Test
+    public void sum_usesLongAndKeepsInput() {
+        int[] data = new int[] {Integer.MAX_VALUE, 1, Integer.MIN_VALUE};
+        assertEquals(2147483648L, ArrayUtil.sum(new int[] {Integer.MAX_VALUE, 1}));
+        assertEquals((long) Integer.MIN_VALUE, ArrayUtil.sum(new int[] {Integer.MIN_VALUE}));
+        assertEquals(0L, ArrayUtil.sum(data));
+        assertEquals(Integer.MAX_VALUE, data[0]);
+        assertEquals(Integer.MAX_VALUE, ArrayUtil.max(data));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void sum_rejectsNull() {
+        ArrayUtil.sum(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void sum_rejectsEmpty() {
+        ArrayUtil.sum(new int[0]);
+    }
 }

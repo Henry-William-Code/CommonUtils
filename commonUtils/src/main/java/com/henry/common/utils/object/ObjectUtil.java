@@ -113,6 +113,28 @@ public class ObjectUtil {
     }
 
     /**
+     * 统计参数中为 null 的个数。
+     * values 本身为 null 或没有参数时返回 0。这时 null 表示数组本身，不是一个元素。
+     * 要统计一个值为 null 的元素，需要写成 {@code countNull((Object) null)}，此时返回 1。
+     * 不调用元素的方法。不修改 {@link #countNonNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return null 元素的个数
+     */
+    public static int countNull(Object... values) {
+        if (values == null) {
+            return 0;
+        }
+        int count = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == null) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * 判断参数是否全部不是 null。
      * 任一元素为 null 时返回 false。全部元素都不是 null 时返回 true。
      * values 本身为 null，或没有参数（空数组）时返回 true。这是空集合上的全称命题。

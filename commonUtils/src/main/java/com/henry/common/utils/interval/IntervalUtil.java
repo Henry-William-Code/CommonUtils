@@ -46,4 +46,25 @@ public class IntervalUtil {
         }
         return difference;
     }
+
+    /**
+     * 判断两个半开区间是否有公共点。
+     * 只在端点相接时不算重叠，因此 {@code [0, 2)} 与 {@code [2, 4)} 返回 false，{@code [0, 3)} 与 {@code [2, 4)} 返回 true。
+     * 空区间不与任何区间重叠。任一边的上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 不修改 {@link #contains(long, long, long)} 和 {@link #length(long, long)}。
+     *
+     * @param leftStart  左下界，包含
+     * @param leftEnd    左上界，不包含
+     * @param rightStart 右下界，包含
+     * @param rightEnd   右上界，不包含
+     * @return 有公共点时返回 true
+     */
+    public static boolean overlaps(long leftStart, long leftEnd, long rightStart, long rightEnd) {
+        if (leftEnd < leftStart || rightEnd < rightStart) {
+            throw new IllegalArgumentException("end is before start");
+        }
+        long start = leftStart > rightStart ? leftStart : rightStart;
+        long end = leftEnd < rightEnd ? leftEnd : rightEnd;
+        return start < end;
+    }
 }

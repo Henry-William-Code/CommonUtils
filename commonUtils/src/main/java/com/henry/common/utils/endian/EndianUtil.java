@@ -1,0 +1,56 @@
+package com.henry.common.utils.endian;
+
+/**
+ * 大端字节序的 32 位整数读写。高字节在低下标。
+ * 已发布的 1.0.12 没有这个类。不使用 Android API。
+ */
+public class EndianUtil {
+
+    private EndianUtil() {
+    }
+
+    /**
+     * 从 data 的 offset 起读取 4 个字节，按大端解释成 int。
+     * {@code getInt(new byte[] {0, 0, 0, 1}, 0)} 是 1。最高字节是 {@code (byte) 0xff} 时结果为负。
+     * data 为 null，或 offset 小于 0，或剩余字节不足 4 个时抛出 {@link IllegalArgumentException}。
+     * 不修改 data。
+     *
+     * @param data   原数组，不能为 null
+     * @param offset 起始下标
+     * @return 大端 int
+     */
+    public static int getInt(byte[] data, int offset) {
+        check(data, offset);
+        return ((data[offset] & 0xff) << 24)
+                | ((data[offset + 1] & 0xff) << 16)
+                | ((data[offset + 2] & 0xff) << 8)
+                | (data[offset + 3] & 0xff);
+    }
+
+    /**
+     * 把 value 按大端写入 data 的 offset 起的 4 个字节。
+     * {@code 0x01020304} 写成 {@code 01 02 03 04}。{@code Integer.MIN_VALUE} 写成 {@code 80 00 00 00}。
+     * data 为 null，或 offset 越界时抛出 {@link IllegalArgumentException}，不写入部分字节。
+     * 不修改 {@link #getInt(byte[], int)} 的读取规则。
+     *
+     * @param data   目标数组，不能为 null
+     * @param offset 起始下标
+     * @param value  要写入的 int
+     */
+    public static void putInt(byte[] data, int offset, int value) {
+        check(data, offset);
+        data[offset] = (byte) (value >>> 24);
+        data[offset + 1] = (byte) (value >>> 16);
+        data[offset + 2] = (byte) (value >>> 8);
+        data[offset + 3] = (byte) value;
+    }
+
+    private static void check(byte[] data, int offset) {
+        if (data == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        if (offset < 0 || offset > data.length - 4) {
+            throw new IllegalArgumentException("offset is invalid");
+        }
+    }
+}

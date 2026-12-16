@@ -1,0 +1,47 @@
+package com.henry.common.utils.fraction;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+
+public class FractionUtilTest {
+
+    @Test
+    public void reduce_movesSignToNumerator() {
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.reduce(2L, 4L));
+        assertArrayEquals(new long[] {-1L, 2L}, FractionUtil.reduce(-2L, 4L));
+        assertArrayEquals(new long[] {-1L, 2L}, FractionUtil.reduce(2L, -4L));
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.reduce(-2L, -4L));
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.reduce(0L, -5L));
+        assertArrayEquals(new long[] {Long.MIN_VALUE / 2L, 1L}, FractionUtil.reduce(Long.MIN_VALUE, 2L));
+        long[] once = FractionUtil.reduce(2L, 4L);
+        once[0] = 9L;
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.reduce(2L, 4L));
+        assertEquals(0, FractionUtil.compare(1L, 2L, 2L, 4L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void reduce_rejectsZeroDenominator() {
+        FractionUtil.reduce(1L, 0L);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void reduce_rejectsMinValueOverNegativeOne() {
+        FractionUtil.reduce(Long.MIN_VALUE, -1L);
+    }
+
+    @Test
+    public void compare_usesCrossMultiply() {
+        assertEquals(0, FractionUtil.compare(-1L, 2L, 1L, -2L));
+        assertEquals(-1, FractionUtil.compare(1L, 3L, 1L, 2L));
+        assertEquals(1, FractionUtil.compare(Long.MAX_VALUE, 1L, Long.MAX_VALUE, 2L));
+        assertEquals(1, FractionUtil.compare(Long.MIN_VALUE, -1L, -1L, 1L));
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.reduce(1L, 2L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void compare_rejectsZeroDenominator() {
+        FractionUtil.compare(1L, 0L, 1L, 1L);
+    }
+}

@@ -34,4 +34,20 @@ public class IntervalUtilTest {
     public void length_rejectsOverflow() {
         IntervalUtil.length(Long.MIN_VALUE, Long.MAX_VALUE);
     }
+
+    @Test
+    public void overlaps_ignoresASharedEndpoint() {
+        assertFalse(IntervalUtil.overlaps(0L, 2L, 2L, 4L));
+        assertTrue(IntervalUtil.overlaps(0L, 3L, 2L, 4L));
+        assertTrue(IntervalUtil.overlaps(0L, 5L, 1L, 2L));
+        assertFalse(IntervalUtil.overlaps(2L, 2L, 0L, 4L));
+        assertFalse(IntervalUtil.overlaps(-5L, -1L, -1L, 3L));
+        assertTrue(IntervalUtil.overlaps(-5L, 0L, -1L, 3L));
+        assertFalse(IntervalUtil.contains(2L, 0L, 2L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void overlaps_rejectsReversedEnds() {
+        IntervalUtil.overlaps(3L, 1L, 0L, 2L);
+    }
 }

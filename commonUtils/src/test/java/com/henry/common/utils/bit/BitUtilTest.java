@@ -68,4 +68,14 @@ public class BitUtilTest {
     public void toggleBit_rejectsIndexPast63() {
         BitUtil.toggleBit(1L, 64);
     }
+
+    @Test
+    public void lowestSetBit_returnsTrailingZeroCount() {
+        assertEquals(0, BitUtil.lowestSetBit(1L));
+        assertEquals(3, BitUtil.lowestSetBit(8L));
+        assertEquals(1, BitUtil.lowestSetBit(-2L));
+        assertEquals(63, BitUtil.lowestSetBit(Long.MIN_VALUE));
+        assertEquals(-1, BitUtil.lowestSetBit(0L));
+        assertTrue(BitUtil.testBit(8L, 3));
+    }
 }

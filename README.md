@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
@@ -45,7 +45,7 @@ dependencies {
 
 `1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -63,6 +63,16 @@ dependencies {
 - `CollectionUtil.isSingleton`
 - `VersionUtil.segmentCount`
 - `BytesUtil.reverse`
+- 新类 `FractionUtil`：`reduce`、`compare`
+- 新类 `EndianUtil`：`getInt`、`putInt`
+- `TimeUtil.secondOfUtcMinute`
+- `ColorUtil.opaque`
+- `ArrayUtil.sum`
+- `BitUtil.lowestSetBit`
+- `CollectionUtil.only`
+- `MathematicsUtil.addExact`
+- `ObjectUtil.countNull`
+- `IntervalUtil.overlaps`
 
 ### 新类 AngleUtil
 
@@ -220,6 +230,150 @@ VersionUtil.segmentCount("1.");     // IllegalArgumentException
 ```java
 BytesUtil.reverse(null);                         // null
 BytesUtil.reverse(new byte[] {1, (byte) 0xff, 2}); // {2, (byte) 0xff, 1}
+```
+
+### 新类 FractionUtil
+
+包名 `com.henry.common.utils.fraction`。用精确整数约分和比较分数，不转成浮点。类不能实例化。`1.0.12` 没有这个类。
+
+#### `long[] reduce(long numerator, long denominator)`
+
+把分数约成最简形式，分母为正，符号放在分子上。每次返回新数组。
+
+- `reduce(2, 4)` 是 `{1, 2}`。`reduce(-2, 4)` 和 `reduce(2, -4)` 都是 `{-1, 2}`。`reduce(0, -5)` 是 `{0, 1}`。
+- 分母为 0 时抛出 `IllegalArgumentException`。
+- 约分后的分子或分母超出 long 时抛出 `IllegalArgumentException`。`reduce(Long.MIN_VALUE, -1)` 会超出。
+
+```java
+FractionUtil.reduce(2L, 4L);              // {1, 2}
+FractionUtil.reduce(2L, -4L);             // {-1, 2}
+FractionUtil.reduce(0L, -5L);             // {0, 1}
+FractionUtil.reduce(1L, 0L);              // IllegalArgumentException
+```
+
+#### `int compare(long leftNumerator, long leftDenominator, long rightNumerator, long rightDenominator)`
+
+比较两个分数。左小于右返回 -1，相等返回 0，大于返回 1。用交叉相乘，不先约分到 long。
+
+- `compare(1, 2, 2, 4)` 是 0，`compare(-1, 2, 1, -2)` 也是 0，`compare(1, 3, 1, 2)` 是 -1。
+- 任一分母为 0 时抛出 `IllegalArgumentException`。
+- 不改变 `reduce`。
+
+```java
+FractionUtil.compare(1L, 2L, 2L, 4L);    // 0
+FractionUtil.compare(1L, 3L, 1L, 2L);    // -1
+FractionUtil.compare(-1L, 2L, 1L, -2L);  // 0
+```
+
+### 新类 EndianUtil
+
+包名 `com.henry.common.utils.endian`。按大端读写 32 位整数，高字节在低下标。类不能实例化。`1.0.12` 没有这个类。
+
+#### `int getInt(byte[] data, int offset)`
+
+从 offset 起读 4 个字节。`getInt(new byte[] {0, 0, 0, 1}, 0)` 是 1。最高字节是 `(byte) 0xff` 时结果为负。data 为 null、offset 小于 0 或剩余不足 4 字节时抛出 `IllegalArgumentException`。不修改 data。
+
+```java
+EndianUtil.getInt(new byte[] {0, 0, 0, 1}, 0);                 // 1
+EndianUtil.getInt(new byte[] {(byte) 0xff, 0, 0, 0}, 0);       // 0xFF000000
+EndianUtil.getInt(new byte[] {1, 2, 3}, 0);                    // IllegalArgumentException
+```
+
+#### `void putInt(byte[] data, int offset, int value)`
+
+把 value 按大端写入 4 个字节。`0x01020304` 写成 `01 02 03 04`。`Integer.MIN_VALUE` 写成 `80 00 00 00`。越界或 data 为 null 时抛出 `IllegalArgumentException`，不写入部分字节。只修改目标数组中的这 4 个字节。
+
+```java
+byte[] data = new byte[4];
+EndianUtil.putInt(data, 0, 0x01020304);           // data 变成 {1, 2, 3, 4}
+EndianUtil.getInt(data, 0);                       // 0x01020304
+```
+
+### 已有类新增
+
+#### `int TimeUtil.secondOfUtcMinute(long millis)`
+
+返回该 UTC 分钟内的秒，0 到 59。按 floor，不是向 0 截断。`0` 是 0，`1000` 是 1，`59999` 是 59，`60000` 是 0，`-1` 是 59。不使用设备时区，不抛异常。不改变 `minuteOfUtcHour`。
+
+```java
+TimeUtil.secondOfUtcMinute(0L);     // 0
+TimeUtil.secondOfUtcMinute(1000L);  // 1
+TimeUtil.secondOfUtcMinute(59999L); // 59
+TimeUtil.secondOfUtcMinute(-1L);    // 59
+```
+
+#### `int ColorUtil.opaque(int color)`
+
+把 alpha 设为 255，红绿蓝不变。`opaque(0)` 是 `0xFF000000`，`opaque(0x80ABCDEF)` 是 `0xFFABCDEF`。已经不透明时返回原值。不改变 `blue` 的读取规则。
+
+```java
+ColorUtil.opaque(0);            // 0xFF000000
+ColorUtil.opaque(0x80ABCDEF);   // 0xFFABCDEF
+ColorUtil.blue(ColorUtil.opaque(0x000000AA)); // 170
+```
+
+#### `long ArrayUtil.sum(int[] data)`
+
+用 long 累加 int 数组。`Integer.MAX_VALUE` 加 1 得到 `2147483648`，不会在 int 里溢出。null 或空数组抛出 `IllegalArgumentException`。不修改原数组。不改变 `max`。
+
+```java
+ArrayUtil.sum(new int[] {Integer.MAX_VALUE, 1}); // 2147483648
+ArrayUtil.sum(new int[] {Integer.MIN_VALUE});    // Integer.MIN_VALUE 的 long 值
+ArrayUtil.sum(new int[0]);                       // IllegalArgumentException
+```
+
+#### `int BitUtil.lowestSetBit(long value)`
+
+返回最低的那个 1 的位号。`lowestSetBit(1)` 是 0，`lowestSetBit(8)` 是 3，`lowestSetBit(Long.MIN_VALUE)` 是 63。value 为 0 时返回 -1，不抛异常。不改变 `testBit`。
+
+```java
+BitUtil.lowestSetBit(1L);              // 0
+BitUtil.lowestSetBit(8L);              // 3
+BitUtil.lowestSetBit(Long.MIN_VALUE);  // 63
+BitUtil.lowestSetBit(0L);              // -1
+```
+
+#### `<T> T CollectionUtil.only(List<T> list)`
+
+返回列表里唯一的元素。list 为 null，或元素个数不是 1 时抛出 `IllegalArgumentException`。唯一元素本身是 null 时返回 null。不修改列表。`isSingleton` 的返回值不变。
+
+```java
+CollectionUtil.only(Collections.singletonList("a"));   // "a"
+CollectionUtil.only(Collections.singletonList(null));  // null
+CollectionUtil.only(null);                             // IllegalArgumentException
+CollectionUtil.only(Arrays.asList("a", "b"));          // IllegalArgumentException
+```
+
+#### `long MathematicsUtil.addExact(long left, long right)`
+
+返回两个 long 的精确和。结果超出 long 时抛出 `ArithmeticException`。`addExact(Long.MAX_VALUE, 1)` 和 `addExact(Long.MIN_VALUE, -1)` 都会溢出。不调用 `Math.addExact`。不改变 `signum`。
+
+```java
+MathematicsUtil.addExact(1L, 2L);            // 3
+MathematicsUtil.addExact(Long.MAX_VALUE, 0L); // Long.MAX_VALUE
+MathematicsUtil.addExact(Long.MAX_VALUE, 1L); // ArithmeticException
+```
+
+#### `int ObjectUtil.countNull(Object... values)`
+
+统计参数里的 null 元素。数组本身为 null 或没有参数时返回 0；这个 null 是数组，不是元素。`countNull((Object) null)` 是 1。`countNull("a", null, "b")` 是 1。不改变 `countNonNull`。
+
+```java
+ObjectUtil.countNull((Object[]) null);     // 0
+ObjectUtil.countNull((Object) null);       // 1
+ObjectUtil.countNull("a", null, "b");      // 1
+ObjectUtil.countNonNull("a", null);        // 1
+```
+
+#### `boolean IntervalUtil.overlaps(long leftStart, long leftEnd, long rightStart, long rightEnd)`
+
+判断两个半开区间是否有公共点。只在端点相接时不算重叠：`[0, 2)` 与 `[2, 4)` 返回 false，`[0, 3)` 与 `[2, 4)` 返回 true。空区间不与任何区间重叠。任一边上界小于下界时抛出 `IllegalArgumentException`，不交换边界。不改变 `contains`。
+
+```java
+IntervalUtil.overlaps(0L, 2L, 2L, 4L); // false
+IntervalUtil.overlaps(0L, 3L, 2L, 4L); // true
+IntervalUtil.overlaps(2L, 2L, 0L, 4L); // false
+IntervalUtil.overlaps(3L, 1L, 0L, 2L); // IllegalArgumentException
 ```
 
 ## 1.0.12 新增

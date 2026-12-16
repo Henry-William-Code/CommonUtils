@@ -162,4 +162,13 @@ public class ColorUtilTest {
         assertEquals(0, ColorUtil.blue(0x00FF0000));
         assertEquals(255, ColorUtil.green(0x0000FF00));
     }
+
+    @Test
+    public void opaque_setsOnlyAlpha() {
+        assertEquals(0xFF000000, ColorUtil.opaque(0));
+        assertEquals(0xFFABCDEF, ColorUtil.opaque(0x80ABCDEF));
+        assertEquals(0xFF0000FF, ColorUtil.opaque(0xFF0000FF));
+        assertEquals(170, ColorUtil.blue(ColorUtil.opaque(0x000000AA)));
+        assertEquals(255, ColorUtil.alpha(ColorUtil.opaque(0x00ABCDEF)));
+    }
 }

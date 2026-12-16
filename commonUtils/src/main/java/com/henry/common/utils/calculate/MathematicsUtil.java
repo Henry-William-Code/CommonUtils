@@ -123,6 +123,24 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回两个 long 的和。
+     * 结果超出 long 时抛出 {@link ArithmeticException}。
+     * {@code addExact(Long.MAX_VALUE, 1)} 和 {@code addExact(Long.MIN_VALUE, -1)} 都会溢出。
+     * 不调用 {@code Math.addExact}。不修改 {@link #abs(long)} 和 {@link #signum(long)}。
+     *
+     * @param left  左加数
+     * @param right 右加数
+     * @return 精确的和
+     */
+    public static long addExact(long left, long right) {
+        long sum = left + right;
+        if (((left ^ sum) & (right ^ sum)) < 0L) {
+            throw new ArithmeticException("long overflow");
+        }
+        return sum;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

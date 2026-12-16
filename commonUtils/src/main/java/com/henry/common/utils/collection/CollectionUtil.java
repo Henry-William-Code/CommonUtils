@@ -424,4 +424,24 @@ public class CollectionUtil {
     public static boolean isSingleton(Collection<?> data) {
         return data != null && data.size() == 1;
     }
+
+    /**
+     * 返回列表里唯一的元素。
+     * list 为 null 时抛出 {@link IllegalArgumentException}。元素个数不是 1 时同样抛出。
+     * 唯一元素本身是 null 时返回 null。不修改 list。
+     * 不修改 {@link #isSingleton(Collection)}。
+     *
+     * @param list 原列表，必须恰好有一个元素
+     * @param <T>  元素类型
+     * @return 唯一元素
+     */
+    public static <T> T only(List<T> list) {
+        if (list == null) {
+            throw new IllegalArgumentException("list is null");
+        }
+        if (list.size() != 1) {
+            throw new IllegalArgumentException("list size is not 1");
+        }
+        return list.get(0);
+    }
 }

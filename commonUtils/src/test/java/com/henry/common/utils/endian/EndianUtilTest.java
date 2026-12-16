@@ -1,0 +1,44 @@
+package com.henry.common.utils.endian;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+
+public class EndianUtilTest {
+
+    @Test
+    public void getInt_readsBigEndian() {
+        assertEquals(1, EndianUtil.getInt(new byte[] {0, 0, 0, 1}, 0));
+        assertEquals(0xFF000000, EndianUtil.getInt(new byte[] {(byte) 0xff, 0, 0, 0}, 0));
+        assertEquals(0x01020304, EndianUtil.getInt(new byte[] {0, 1, 2, 3, 4}, 1));
+        byte[] data = new byte[] {9, 1, 2, 3, 4};
+        assertEquals(0x01020304, EndianUtil.getInt(data, 1));
+        assertEquals(9, data[0]);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getInt_rejectsNull() {
+        EndianUtil.getInt(null, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getInt_rejectsShortTail() {
+        EndianUtil.getInt(new byte[] {1, 2, 3}, 0);
+    }
+
+    @Test
+    public void putInt_writesBigEndian() {
+        byte[] data = new byte[] {9, 0, 0, 0, 0, 8};
+        EndianUtil.putInt(data, 1, 0x01020304);
+        assertArrayEquals(new byte[] {9, 1, 2, 3, 4, 8}, data);
+        EndianUtil.putInt(data, 1, Integer.MIN_VALUE);
+        assertArrayEquals(new byte[] {9, (byte) 0x80, 0, 0, 0, 8}, data);
+        assertEquals(Integer.MIN_VALUE, EndianUtil.getInt(data, 1));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void putInt_rejectsNegativeOffset() {
+        EndianUtil.putInt(new byte[4], -1, 1);
+    }
+}

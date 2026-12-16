@@ -134,6 +134,18 @@ public class ColorUtil {
         return color & 0xff;
     }
 
+    /**
+     * 把 alpha 设为不透明，红绿蓝保持不变。
+     * {@code opaque(0)} 是 {@code 0xFF000000}，{@code opaque(0x80ABCDEF)} 是 {@code 0xFFABCDEF}。
+     * 已经不透明时返回原值。不修改 {@link #alpha(int)}、{@link #red(int)}、{@link #green(int)} 和 {@link #blue(int)}。
+     *
+     * @param color ARGB int
+     * @return alpha 为 255 的颜色
+     */
+    public static int opaque(int color) {
+        return color | 0xFF000000;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

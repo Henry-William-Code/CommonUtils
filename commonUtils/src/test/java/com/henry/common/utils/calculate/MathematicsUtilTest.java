@@ -301,4 +301,23 @@ public class MathematicsUtilTest {
     public void floorDiv_rejectsMinValueDividedByNegativeOne() {
         MathematicsUtil.floorDiv(Long.MIN_VALUE, -1L);
     }
+
+    @Test
+    public void addExact_returnsTheSum() {
+        assertEquals(3L, MathematicsUtil.addExact(1L, 2L));
+        assertEquals(0L, MathematicsUtil.addExact(-1L, 1L));
+        assertEquals(Long.MAX_VALUE, MathematicsUtil.addExact(Long.MAX_VALUE, 0L));
+        assertEquals(Long.MIN_VALUE + 1L, MathematicsUtil.addExact(Long.MIN_VALUE, 1L));
+        assertEquals(-1, MathematicsUtil.signum(Long.MIN_VALUE));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void addExact_rejectsMaxPlusOne() {
+        MathematicsUtil.addExact(Long.MAX_VALUE, 1L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void addExact_rejectsMinMinusOne() {
+        MathematicsUtil.addExact(Long.MIN_VALUE, -1L);
+    }
 }

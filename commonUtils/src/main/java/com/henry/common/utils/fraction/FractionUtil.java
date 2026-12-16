@@ -1,0 +1,78 @@
+package com.henry.common.utils.fraction;
+
+import java.math.BigInteger;
+
+/**
+ * 整数分数。约分和比较都用精确整数，不转成浮点。
+ * 已发布的 1.0.12 没有这个类。不使用 Android API。
+ */
+public class FractionUtil {
+
+    private static final BigInteger LONG_MIN = BigInteger.valueOf(Long.MIN_VALUE);
+    private static final BigInteger LONG_MAX = BigInteger.valueOf(Long.MAX_VALUE);
+
+    private FractionUtil() {
+    }
+
+    /**
+     * 把分数约成最简形式，分母为正。
+     * {@code reduce(2, 4)} 是 {@code {1, 2}}，{@code reduce(-2, 4)} 和 {@code reduce(2, -4)} 都是 {@code {-1, 2}}。
+     * {@code reduce(0, -5)} 是 {@code {0, 1}}。分母为 0 时抛出 {@link IllegalArgumentException}。
+     * 约分后的分子或分母超出 long 时同样抛出 {@link IllegalArgumentException}，例如 {@code Long.MIN_VALUE} 除以 -1。
+     * 每次返回新数组。
+     *
+     * @param numerator   分子
+     * @param denominator 分母，不能为 0
+     * @return 长度为 2 的数组，下标 0 是分子，下标 1 是正分母
+     */
+    public static long[] reduce(long numerator, long denominator) {
+        if (denominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        BigInteger numeratorValue = BigInteger.valueOf(numerator);
+        BigInteger denominatorValue = BigInteger.valueOf(denominator);
+        if (denominatorValue.signum() < 0) {
+            numeratorValue = numeratorValue.negate();
+            denominatorValue = denominatorValue.negate();
+        }
+        BigInteger divisor = numeratorValue.gcd(denominatorValue);
+        return new long[] {
+                toLong(numeratorValue.divide(divisor)),
+                toLong(denominatorValue.divide(divisor))
+        };
+    }
+
+    /**
+     * 比较两个分数。
+     * 左分数小于右分数时返回 -1，相等返回 0，大于返回 1。
+     * 任一分母为 0 时抛出 {@link IllegalArgumentException}。符号随各自的分子分母，不先约分到 long。
+     * {@code compare(1, 2, 2, 4)} 是 0，{@code compare(-1, 2, 1, -2)} 也是 0。
+     * 不修改 {@link #reduce(long, long)}。
+     *
+     * @param leftNumerator    左分子
+     * @param leftDenominator  左分母，不能为 0
+     * @param rightNumerator   右分子
+     * @param rightDenominator 右分母，不能为 0
+     * @return -1、0 或 1
+     */
+    public static int compare(long leftNumerator, long leftDenominator,
+            long rightNumerator, long rightDenominator) {
+        if (leftDenominator == 0L || rightDenominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        BigInteger left = BigInteger.valueOf(leftNumerator).multiply(BigInteger.valueOf(rightDenominator));
+        BigInteger right = BigInteger.valueOf(rightNumerator).multiply(BigInteger.valueOf(leftDenominator));
+        int comparison = left.compareTo(right);
+        if ((leftDenominator < 0L) != (rightDenominator < 0L)) {
+            comparison = -comparison;
+        }
+        return comparison;
+    }
+
+    private static long toLong(BigInteger value) {
+        if (value.compareTo(LONG_MIN) < 0 || value.compareTo(LONG_MAX) > 0) {
+            throw new IllegalArgumentException("fraction is out of range");
+        }
+        return value.longValue();
+    }
+}

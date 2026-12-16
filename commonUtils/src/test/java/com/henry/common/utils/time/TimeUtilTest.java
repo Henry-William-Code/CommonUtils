@@ -755,6 +755,18 @@ public class TimeUtilTest {
         assertEquals(0, TimeUtil.hourOfUtcDay(0L));
     }
 
+    @Test
+    public void secondOfUtcMinute_usesFloorMinuteBoundary() {
+        assertEquals(0, TimeUtil.secondOfUtcMinute(0L));
+        assertEquals(1, TimeUtil.secondOfUtcMinute(1000L));
+        assertEquals(59, TimeUtil.secondOfUtcMinute(59999L));
+        assertEquals(0, TimeUtil.secondOfUtcMinute(60000L));
+        assertEquals(59, TimeUtil.secondOfUtcMinute(-1L));
+        assertEquals(59, TimeUtil.secondOfUtcMinute(-1000L));
+        assertEquals(0, TimeUtil.secondOfUtcMinute(-60000L));
+        assertEquals(0, TimeUtil.minuteOfUtcHour(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

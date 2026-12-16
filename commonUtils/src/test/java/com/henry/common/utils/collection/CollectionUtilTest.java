@@ -365,4 +365,29 @@ public class CollectionUtilTest {
         assertEquals("a", data.get(0));
         assertTrue(CollectionUtil.isEmpty((Collection<?>) null));
     }
+
+    @Test
+    public void only_returnsTheSingleElement() {
+        assertEquals("a", CollectionUtil.only(Collections.singletonList("a")));
+        assertEquals(null, CollectionUtil.only(Collections.singletonList(null)));
+        List<String> data = Collections.singletonList("a");
+        assertEquals("a", CollectionUtil.only(data));
+        assertEquals("a", data.get(0));
+        assertTrue(CollectionUtil.isSingleton(data));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void only_rejectsNull() {
+        CollectionUtil.only(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void only_rejectsEmpty() {
+        CollectionUtil.only(Collections.emptyList());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void only_rejectsTwoElements() {
+        CollectionUtil.only(Arrays.asList("a", "b"));
+    }
 }

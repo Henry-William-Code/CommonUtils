@@ -146,4 +146,14 @@ public class ObjectUtilTest {
         assertTrue(ObjectUtil.allNonNull((Object[]) null));
         assertFalse(ObjectUtil.anyNull((Object[]) null));
     }
+
+    @Test
+    public void countNull_countsOnlyNullElements() {
+        assertEquals(0, ObjectUtil.countNull((Object[]) null));
+        assertEquals(0, ObjectUtil.countNull());
+        assertEquals(1, ObjectUtil.countNull((Object) null));
+        assertEquals(1, ObjectUtil.countNull("a", null, "b"));
+        assertEquals(0, ObjectUtil.countNull("a"));
+        assertEquals(1, ObjectUtil.countNonNull("a", null));
+    }
 }

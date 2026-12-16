@@ -433,6 +433,26 @@ public class ArrayUtil {
     }
 
     /**
+     * 返回 int 数组元素之和，用 long 累加，避免 int 溢出。
+     * data 为 null 或长度为 0 时抛出 {@link IllegalArgumentException}。
+     * {@code Integer.MAX_VALUE} 加 1 得到 {@code 2147483648}。不修改 data。
+     * 不修改 {@link #max(int[])} 和 {@link #min(int[])}。
+     *
+     * @param data 原数组，不能为 null 或空
+     * @return 元素之和
+     */
+    public static long sum(int[] data) {
+        if (data == null || data.length == 0) {
+            throw new IllegalArgumentException("array is empty");
+        }
+        long total = 0L;
+        for (int i = 0; i < data.length; i++) {
+            total += data[i];
+        }
+        return total;
+    }
+
+    /**
      * 返回 int 数组的逆序副本。
      * 不修改 data。data 为 null 时返回 null。
      * 空数组返回新的空数组，不是传入的那个引用。单元素返回只含该元素的新数组。
