@@ -214,6 +214,22 @@ public class VersionUtilTest {
         VersionUtil.segmentCount("1.");
     }
 
+    @Test
+    public void normalize_stripsLeadingZeros() {
+        assertEquals("1.2.0", VersionUtil.normalize("01.002.0"));
+        assertEquals("0", VersionUtil.normalize("00"));
+        assertEquals("1.2", VersionUtil.normalize("1.2"));
+        String canonical = "1.2";
+        assertTrue(VersionUtil.normalize(canonical) == canonical);
+        assertEquals(3L, VersionUtil.patch("1.2.03"));
+        assertEquals(2, VersionUtil.segmentCount("01.2"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void normalize_rejectsBlank() {
+        VersionUtil.normalize(" ");
+    }
+
     private static void assertIllegal(String version, String minimum) {
         try {
             VersionUtil.isAtLeast(version, minimum);

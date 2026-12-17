@@ -167,6 +167,22 @@ public class UuidUtilTest {
         assertFalse(UuidUtil.isValid("00000000000000000000000000000000"));
     }
 
+    @Test
+    public void variant_readsTheFourthGroupNibble() {
+        assertEquals(0, UuidUtil.variant("00000000-0000-0000-0000-000000000000"));
+        assertEquals(2, UuidUtil.variant("00000000-0000-0000-8000-000000000000"));
+        assertEquals(2, UuidUtil.variant("00000000-0000-0000-B000-000000000000"));
+        assertEquals(6, UuidUtil.variant("00000000-0000-0000-C000-000000000000"));
+        assertEquals(7, UuidUtil.variant("00000000-0000-0000-E000-000000000000"));
+        assertEquals(4, UuidUtil.version("00000000-0000-4000-8000-000000000000"));
+        assertTrue(UuidUtil.isNil("00000000-0000-0000-0000-000000000000"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void variant_rejectsNull() {
+        UuidUtil.variant(null);
+    }
+
     private static void assertIllegalUuid(String text) {
         try {
             UuidUtil.normalize(text);

@@ -130,6 +130,33 @@ public class UuidUtil {
         return digit - 'a' + 10;
     }
 
+    /**
+     * 返回 UUID 的变体。
+     * 标准文本第四组的高半字节：高位是 0 时返回 0，高两位是 {@code 10} 时返回 2，
+     * 高三位是 {@code 110} 时返回 6，高三位是 {@code 111} 时返回 7。
+     * 接受的输入与 {@link #version(String)} 相同。全 0 的 nil UUID 返回 0。
+     * null、空串或格式不合法时抛出 {@link IllegalArgumentException}。不 trim。
+     * 不修改 {@link #version(String)} 和 {@link #isNil(String)}。
+     *
+     * @param text 待读取的 UUID 文本，不能为 null
+     * @return 0、2、6 或 7
+     */
+    public static int variant(String text) {
+        String normalized = normalize(text);
+        char digit = normalized.charAt(19);
+        int nibble = digit <= '9' ? digit - '0' : digit - 'a' + 10;
+        if ((nibble & 0x8) == 0) {
+            return 0;
+        }
+        if ((nibble & 0xC) == 0x8) {
+            return 2;
+        }
+        if ((nibble & 0xE) == 0xC) {
+            return 6;
+        }
+        return 7;
+    }
+
     private static boolean isHex(String text) {
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);

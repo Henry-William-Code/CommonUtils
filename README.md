@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`）、`ZoneOffsetUtil`（包 `com.henry.common.utils.zone`）、`RectUtil`（包 `com.henry.common.utils.rect`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`、`TimeUtil.dayOfUtcWeek`、`BitUtil.highestSetBit`、`ColorUtil.withAlpha`、`MathematicsUtil.subtractExact`、`ConvertUtil.isByte`、`VersionUtil.normalize`、`QueryStringUtil.size`、`UuidUtil.variant`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
@@ -45,7 +45,7 @@ dependencies {
 
 `1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -73,6 +73,16 @@ dependencies {
 - `MathematicsUtil.addExact`
 - `ObjectUtil.countNull`
 - `IntervalUtil.overlaps`
+- 新类 `ZoneOffsetUtil`：`toTotalMinutes`、`format`
+- 新类 `RectUtil`：`contains`、`intersects`
+- `TimeUtil.dayOfUtcWeek`
+- `BitUtil.highestSetBit`
+- `ColorUtil.withAlpha`
+- `MathematicsUtil.subtractExact`
+- `ConvertUtil.isByte`
+- `VersionUtil.normalize`
+- `QueryStringUtil.size`
+- `UuidUtil.variant`
 
 ### 新类 AngleUtil
 
@@ -374,6 +384,144 @@ IntervalUtil.overlaps(0L, 2L, 2L, 4L); // false
 IntervalUtil.overlaps(0L, 3L, 2L, 4L); // true
 IntervalUtil.overlaps(2L, 2L, 0L, 4L); // false
 IntervalUtil.overlaps(3L, 1L, 0L, 2L); // IllegalArgumentException
+```
+
+### 新类 ZoneOffsetUtil
+
+包名 `com.henry.common.utils.zone`。把 UTC 偏移和总分钟数互转，不使用 `java.time`。东区为正。类不能实例化。`1.0.12` 没有这个类。
+
+#### `int toTotalMinutes(String text)`
+
+把偏移文本换成相对 UTC 的总分钟数，范围是 -1080 到 1080。
+
+- `Z` 和 `z` 是 0。`+08:00`、`+0800` 和 `+08` 都是 480。`-05:30` 是 -330。`+18:00` 是 1080。
+- 小时必须是两位，00 到 18。分钟 00 到 59。小时为 18 时分钟只能是 00。
+- 不 trim。null、空串、缺少正负号、位数不对或超出范围时抛出 `IllegalArgumentException`。
+
+```java
+ZoneOffsetUtil.toTotalMinutes("Z");       // 0
+ZoneOffsetUtil.toTotalMinutes("+08:00");  // 480
+ZoneOffsetUtil.toTotalMinutes("+0800");   // 480
+ZoneOffsetUtil.toTotalMinutes("-05:30");  // -330
+ZoneOffsetUtil.toTotalMinutes("08:00");   // IllegalArgumentException
+```
+
+#### `String format(int totalMinutes)`
+
+0 返回 `Z`。正数返回 `+HH:mm`，负数返回 `-HH:mm`。`format(480)` 是 `+08:00`，`format(-330)` 是 `-05:30`。超出 -1080 到 1080 时抛出 `IllegalArgumentException`。不改变 `toTotalMinutes`。
+
+```java
+ZoneOffsetUtil.format(0);     // "Z"
+ZoneOffsetUtil.format(480);   // "+08:00"
+ZoneOffsetUtil.format(-330);  // "-05:30"
+ZoneOffsetUtil.format(1081);  // IllegalArgumentException
+```
+
+### 新类 RectUtil
+
+包名 `com.henry.common.utils.rect`。半开矩形 `[left, right) × [top, bottom)`，与 `IntervalUtil` 的一维区间不同。类不能实例化。`1.0.12` 没有这个类。
+
+#### `boolean contains(long x, long y, long left, long top, long right, long bottom)`
+
+点落在矩形内时返回 true。x 含 left、不含 right；y 含 top、不含 bottom。宽或高为 0 时返回 false。right 小于 left，或 bottom 小于 top 时抛出 `IllegalArgumentException`，不交换边界。
+
+```java
+RectUtil.contains(0L, 0L, 0L, 0L, 2L, 3L); // true
+RectUtil.contains(2L, 1L, 0L, 0L, 2L, 3L); // false
+RectUtil.contains(0L, 0L, 0L, 0L, 0L, 1L); // false
+```
+
+#### `boolean intersects(long left, long top, long right, long bottom, long otherLeft, long otherTop, long otherRight, long otherBottom)`
+
+两个半开矩形有公共点时返回 true。只在边相接时不算相交。空矩形不与任何矩形相交。任一边反向时抛出 `IllegalArgumentException`，不交换边界。不改变 `contains`。
+
+```java
+RectUtil.intersects(0L, 0L, 2L, 2L, 2L, 0L, 4L, 2L); // false
+RectUtil.intersects(0L, 0L, 3L, 2L, 2L, 1L, 4L, 3L); // true
+```
+
+### 已有类新增
+
+#### `int TimeUtil.dayOfUtcWeek(long millis)`
+
+返回 ISO 星期，周一是 1，周日是 7。1970-01-01 是周四，所以 `dayOfUtcWeek(0)` 是 4。按 floor 取日界。`-1` 仍是周三，返回 3。不使用设备时区，不抛异常。不改变 `dayOfUtcYear`。
+
+```java
+TimeUtil.dayOfUtcWeek(0L);         // 4
+TimeUtil.dayOfUtcWeek(86400000L);  // 5
+TimeUtil.dayOfUtcWeek(-1L);        // 3
+```
+
+#### `int BitUtil.highestSetBit(long value)`
+
+返回最高的那个 1 的位号。`highestSetBit(1)` 是 0，`highestSetBit(8)` 是 3，`highestSetBit(Long.MIN_VALUE)` 和 `highestSetBit(-1)` 都是 63。value 为 0 时返回 -1，不抛异常。不改变 `lowestSetBit`。
+
+```java
+BitUtil.highestSetBit(1L);              // 0
+BitUtil.highestSetBit(8L);              // 3
+BitUtil.highestSetBit(Long.MIN_VALUE);  // 63
+BitUtil.highestSetBit(0L);              // -1
+```
+
+#### `int ColorUtil.withAlpha(int color, int alpha)`
+
+替换 alpha，红绿蓝不变。alpha 只能是 0 到 255，否则抛出 `IllegalArgumentException`。`withAlpha(0x80ABCDEF, 0)` 是 `0x00ABCDEF`。不改变 `opaque`：`opaque` 仍会把 alpha 设成 255。
+
+```java
+ColorUtil.withAlpha(0x80ABCDEF, 0);    // 0x00ABCDEF
+ColorUtil.withAlpha(0x80ABCDEF, 255);  // 0xFFABCDEF
+ColorUtil.withAlpha(0, 256);           // IllegalArgumentException
+```
+
+#### `long MathematicsUtil.subtractExact(long left, long right)`
+
+返回精确的差。`subtractExact(5, 3)` 是 2。`Long.MIN_VALUE - 1`、`Long.MAX_VALUE - -1` 和 `0 - Long.MIN_VALUE` 抛出 `ArithmeticException`。不调用 `Math.subtractExact`。不改变 `addExact`。
+
+```java
+MathematicsUtil.subtractExact(5L, 3L);            // 2
+MathematicsUtil.subtractExact(Long.MIN_VALUE, 1L); // ArithmeticException
+```
+
+#### `boolean ConvertUtil.isByte(String text)`
+
+文本能否按十进制解析成 byte。去掉首尾空白，允许 ASCII 正负号。`127` 和 `-128` 为 true，`128` 和 `-129` 为 false。null、空白、小数或十六进制为 false，不抛异常。不改变 `isShort`：`isShort("128")` 仍为 true。
+
+```java
+ConvertUtil.isByte("127");   // true
+ConvertUtil.isByte("-128");  // true
+ConvertUtil.isByte("128");   // false
+ConvertUtil.isByte(null);    // false
+```
+
+#### `String VersionUtil.normalize(String version)`
+
+去掉每一段的前导零。`normalize("01.002.0")` 是 `1.2.0`，`normalize("00")` 是 `0`。本来没有前导零时返回原字符串。不 trim。空白、空段、非数字或超出 long 时抛出 `IllegalArgumentException`。不改变 `patch`：`patch("1.2.03")` 仍是 3。
+
+```java
+VersionUtil.normalize("01.002.0"); // "1.2.0"
+VersionUtil.normalize("1.2");      // "1.2"
+VersionUtil.normalize(" ");        // IllegalArgumentException
+```
+
+#### `int QueryStringUtil.size(String query)`
+
+返回解码后不同键的个数。重复键只算一次。null、空串、只有 `?` 或空段返回 0。`a=1&b=` 是 2，`a=1&a=2` 是 1。解码失败时异常原样抛出。不改变 `containsKey`。
+
+```java
+QueryStringUtil.size(null);       // 0
+QueryStringUtil.size("a=1&b=");   // 2
+QueryStringUtil.size("a=1&a=2");  // 1
+```
+
+#### `int UuidUtil.variant(String text)`
+
+返回 UUID 变体：高位是 0 时返回 0，高两位是 `10` 时返回 2，高三位是 `110` 时返回 6，高三位是 `111` 时返回 7。全 0 的 nil UUID 返回 0。接受的输入与 `version` 相同。不合法时抛出 `IllegalArgumentException`，不 trim。不改变 `version` 和 `isNil`。
+
+```java
+UuidUtil.variant("00000000-0000-0000-0000-000000000000"); // 0
+UuidUtil.variant("00000000-0000-0000-8000-000000000000"); // 2
+UuidUtil.variant("00000000-0000-0000-C000-000000000000"); // 6
+UuidUtil.variant(null);                                   // IllegalArgumentException
 ```
 
 ## 1.0.12 新增

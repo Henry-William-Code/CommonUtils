@@ -320,4 +320,28 @@ public class MathematicsUtilTest {
     public void addExact_rejectsMinMinusOne() {
         MathematicsUtil.addExact(Long.MIN_VALUE, -1L);
     }
+
+    @Test
+    public void subtractExact_returnsTheDifference() {
+        assertEquals(2L, MathematicsUtil.subtractExact(5L, 3L));
+        assertEquals(0L, MathematicsUtil.subtractExact(0L, 0L));
+        assertEquals(Long.MIN_VALUE, MathematicsUtil.subtractExact(Long.MIN_VALUE, 0L));
+        assertEquals(Long.MAX_VALUE - 1L, MathematicsUtil.subtractExact(Long.MAX_VALUE, 1L));
+        assertEquals(3L, MathematicsUtil.addExact(1L, 2L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void subtractExact_rejectsMinMinusOne() {
+        MathematicsUtil.subtractExact(Long.MIN_VALUE, 1L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void subtractExact_rejectsMaxMinusNegativeOne() {
+        MathematicsUtil.subtractExact(Long.MAX_VALUE, -1L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void subtractExact_rejectsZeroMinusMin() {
+        MathematicsUtil.subtractExact(0L, Long.MIN_VALUE);
+    }
 }

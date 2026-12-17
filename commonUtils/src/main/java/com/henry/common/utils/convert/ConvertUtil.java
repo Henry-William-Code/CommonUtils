@@ -48,6 +48,23 @@ public class ConvertUtil {
     }
 
     /**
+     * 判断文本能否按十进制规则解析成 byte。
+     * null、空白、非法格式或超出 byte 范围时返回 false，不抛异常。
+     * 去掉首尾空白。允许 ASCII 正负号。不接受小数点、千分位或十六进制。
+     * {@code 127} 和 {@code -128} 返回 true，{@code 128} 和 {@code -129} 返回 false。
+     * 不修改 {@link #isShort(String)}。
+     *
+     * @param text 十进制文本，允许为 null
+     * @return 能完整解析成 byte 时返回 true
+     */
+    public static boolean isByte(String text) {
+        Long parsed = parseDecimal(text);
+        return parsed != null
+                && parsed.longValue() >= Byte.MIN_VALUE
+                && parsed.longValue() <= Byte.MAX_VALUE;
+    }
+
+    /**
      * 判断文本能否按 {@link #parseInt(String, int)} 的规则解析成 int。
      * null、空白、非法格式或超出 int 范围时返回 false，不抛异常。
      * 去掉首尾空白。允许 ASCII 正负号。不接受小数点、千分位或十六进制。

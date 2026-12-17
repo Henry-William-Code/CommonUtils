@@ -141,6 +141,25 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回 {@code left - right} 的精确差。
+     * 结果超出 long 时抛出 {@link ArithmeticException}。
+     * {@code subtractExact(Long.MIN_VALUE, 1)} 和 {@code subtractExact(Long.MAX_VALUE, -1)} 都会溢出。
+     * {@code subtractExact(0, Long.MIN_VALUE)} 也会溢出。
+     * 不调用 {@code Math.subtractExact}。不修改 {@link #addExact(long, long)}。
+     *
+     * @param left  被减数
+     * @param right 减数
+     * @return 精确的差
+     */
+    public static long subtractExact(long left, long right) {
+        long difference = left - right;
+        if (((left ^ right) & (left ^ difference)) < 0L) {
+            throw new ArithmeticException("long overflow");
+        }
+        return difference;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

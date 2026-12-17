@@ -727,6 +727,29 @@ public class TimeUtil {
         return (int) (remainder / 1000L);
     }
 
+    /**
+     * 返回 millis 所在 UTC 日的 ISO 星期，周一是 1，周日是 7。
+     * 1970-01-01 是周四，因此 {@code dayOfUtcWeek(0)} 是 4。
+     * 日界与 {@link #dayOfUtcMonth(long)} 相同，是 floor，不是向 0 截断。{@code -1} 仍是周三，返回 3。
+     * 不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcYear(long)} 和 {@link #secondOfUtcMinute(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 1 到 7
+     */
+    public static int dayOfUtcWeek(long millis) {
+        long days = millis / 86400000L;
+        if (millis < 0L && millis % 86400000L != 0L) {
+            days--;
+        }
+        long shifted = days + 3L;
+        long remainder = shifted % 7L;
+        if (remainder < 0L) {
+            remainder += 7L;
+        }
+        return (int) remainder + 1;
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

@@ -767,6 +767,18 @@ public class TimeUtilTest {
         assertEquals(0, TimeUtil.minuteOfUtcHour(0L));
     }
 
+    @Test
+    public void dayOfUtcWeek_usesIsoMondayAndFloorDay() {
+        assertEquals(4, TimeUtil.dayOfUtcWeek(0L));
+        assertEquals(5, TimeUtil.dayOfUtcWeek(86400000L));
+        assertEquals(7, TimeUtil.dayOfUtcWeek(3L * 86400000L));
+        assertEquals(1, TimeUtil.dayOfUtcWeek(4L * 86400000L));
+        assertEquals(3, TimeUtil.dayOfUtcWeek(-1L));
+        assertEquals(3, TimeUtil.dayOfUtcWeek(-86400000L));
+        assertEquals(2, TimeUtil.dayOfUtcWeek(-86400001L));
+        assertEquals(1, TimeUtil.dayOfUtcYear(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

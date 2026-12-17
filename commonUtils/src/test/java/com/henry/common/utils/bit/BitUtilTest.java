@@ -78,4 +78,15 @@ public class BitUtilTest {
         assertEquals(-1, BitUtil.lowestSetBit(0L));
         assertTrue(BitUtil.testBit(8L, 3));
     }
+
+    @Test
+    public void highestSetBit_returnsLeadingOne() {
+        assertEquals(0, BitUtil.highestSetBit(1L));
+        assertEquals(3, BitUtil.highestSetBit(8L));
+        assertEquals(62, BitUtil.highestSetBit(Long.MAX_VALUE));
+        assertEquals(63, BitUtil.highestSetBit(Long.MIN_VALUE));
+        assertEquals(63, BitUtil.highestSetBit(-1L));
+        assertEquals(-1, BitUtil.highestSetBit(0L));
+        assertEquals(3, BitUtil.lowestSetBit(8L));
+    }
 }

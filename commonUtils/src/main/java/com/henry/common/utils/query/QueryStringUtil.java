@@ -123,6 +123,19 @@ public class QueryStringUtil {
         return parse(query).containsKey(key);
     }
 
+    /**
+     * 返回解码后不同键的个数。
+     * 解析规则与 {@link #parse(String)} 相同。重复键只算一次。空段不计入。
+     * query 为 null、空串或只有 {@code ?} 时返回 0。解码失败时异常原样抛出。
+     * 不修改 {@link #containsKey(String, String)} 和 {@link #get(String, String)}。
+     *
+     * @param query 查询串，允许为 null
+     * @return 键的个数
+     */
+    public static int size(String query) {
+        return parse(query).size();
+    }
+
     private static void putSegment(Map<String, String> out, String segment) {
         int eq = segment.indexOf('=');
         String rawKey;

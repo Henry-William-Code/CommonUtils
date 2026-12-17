@@ -85,6 +85,22 @@ public class BitUtil {
         return Long.numberOfTrailingZeros(value);
     }
 
+    /**
+     * 返回最高的那个 1 所在的位号。
+     * {@code highestSetBit(1)} 是 0，{@code highestSetBit(8)} 是 3，{@code highestSetBit(Long.MIN_VALUE)} 是 63。
+     * {@code highestSetBit(-1)} 是 63。value 为 0 时返回 -1，不抛异常。
+     * 不修改 {@link #lowestSetBit(long)} 和 {@link #testBit(long, int)}。
+     *
+     * @param value 原值
+     * @return 0 到 63；没有 1 时返回 -1
+     */
+    public static int highestSetBit(long value) {
+        if (value == 0L) {
+            return -1;
+        }
+        return 63 - Long.numberOfLeadingZeros(value);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

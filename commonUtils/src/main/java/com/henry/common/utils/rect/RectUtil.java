@@ -1,0 +1,52 @@
+package com.henry.common.utils.rect;
+
+import com.henry.common.utils.interval.IntervalUtil;
+
+/**
+ * 半开矩形 {@code [left, right) × [top, bottom)}。
+ * 与 {@link IntervalUtil} 的一维区间不同。已发布的 1.0.12 没有这个类。
+ */
+public class RectUtil {
+
+    private RectUtil() {
+    }
+
+    /**
+     * 判断点是否落在半开矩形内。
+     * x 含 left、不含 right；y 含 top、不含 bottom。宽或高为 0 时矩形为空，返回 false。
+     * right 小于 left，或 bottom 小于 top 时抛出 {@link IllegalArgumentException}，不交换边界。
+     *
+     * @param x      点的横坐标
+     * @param y      点的纵坐标
+     * @param left   左边界，包含
+     * @param top    上边界，包含
+     * @param right  右边界，不包含
+     * @param bottom 下边界，不包含
+     * @return 点在矩形内时返回 true
+     */
+    public static boolean contains(long x, long y, long left, long top, long right, long bottom) {
+        return IntervalUtil.contains(x, left, right) && IntervalUtil.contains(y, top, bottom);
+    }
+
+    /**
+     * 判断两个半开矩形是否有公共点。
+     * 只在边相接时不算相交。空矩形不与任何矩形相交。
+     * 任一边的右界小于左界，或下界小于上界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 不修改 {@link #contains(long, long, long, long, long, long)}。
+     *
+     * @param left        左边界，包含
+     * @param top         上边界，包含
+     * @param right       右边界，不包含
+     * @param bottom      下边界，不包含
+     * @param otherLeft   另一矩形的左边界，包含
+     * @param otherTop    另一矩形的上边界，包含
+     * @param otherRight  另一矩形的右边界，不包含
+     * @param otherBottom 另一矩形的下边界，不包含
+     * @return 有公共点时返回 true
+     */
+    public static boolean intersects(long left, long top, long right, long bottom,
+            long otherLeft, long otherTop, long otherRight, long otherBottom) {
+        return IntervalUtil.overlaps(left, right, otherLeft, otherRight)
+                && IntervalUtil.overlaps(top, bottom, otherTop, otherBottom);
+    }
+}

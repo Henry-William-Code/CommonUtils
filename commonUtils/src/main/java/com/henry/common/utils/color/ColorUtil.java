@@ -146,6 +146,23 @@ public class ColorUtil {
         return color | 0xFF000000;
     }
 
+    /**
+     * 替换 alpha，红绿蓝保持不变。
+     * alpha 只能是 0 到 255。超出范围抛出 {@link IllegalArgumentException}。
+     * {@code withAlpha(0x80ABCDEF, 0)} 是 {@code 0x00ABCDEF}。
+     * 不修改 {@link #opaque(int)}、{@link #alpha(int)} 和 {@link #blue(int)}。
+     *
+     * @param color ARGB int
+     * @param alpha 0 到 255
+     * @return 替换 alpha 后的颜色
+     */
+    public static int withAlpha(int color, int alpha) {
+        if (alpha < 0 || alpha > 255) {
+            throw new IllegalArgumentException("alpha is invalid");
+        }
+        return (color & 0x00FFFFFF) | (alpha << 24);
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

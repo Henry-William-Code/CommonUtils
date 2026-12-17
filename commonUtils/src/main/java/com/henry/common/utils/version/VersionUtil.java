@@ -153,6 +153,37 @@ public class VersionUtil {
         return parse(version).length;
     }
 
+    /**
+     * 去掉每一段的前导零。
+     * {@code normalize("01.002.0")} 是 {@code 1.2.0}，{@code normalize("00")} 是 {@code 0}。
+     * 本来没有前导零时返回原字符串。解析规则与 {@link #segmentCount(String)} 相同。不 trim。
+     * null、空串、只含空白、空段、非数字或某一段超出 long 范围时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #patch(String)} 和 {@link #segmentCount(String)}。
+     *
+     * @param version 点号版本，不能为 null
+     * @return 去掉前导零后的版本；本来已规范时返回原字符串
+     */
+    public static String normalize(String version) {
+        long[] parts = parse(version);
+        String[] raw = version.split("\\.", -1);
+        StringBuilder out = new StringBuilder(version.length());
+        boolean canonical = true;
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                out.append('.');
+            }
+            String rendered = Long.toString(parts[i]);
+            out.append(rendered);
+            if (!rendered.equals(raw[i])) {
+                canonical = false;
+            }
+        }
+        if (canonical) {
+            return version;
+        }
+        return out.toString();
+    }
+
     private static long[] parse(String version) {
         if (StringUtil.isBlank(version)) {
             throw new IllegalArgumentException("version is empty");

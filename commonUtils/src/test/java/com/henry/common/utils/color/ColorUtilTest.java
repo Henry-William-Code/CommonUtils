@@ -171,4 +171,18 @@ public class ColorUtilTest {
         assertEquals(170, ColorUtil.blue(ColorUtil.opaque(0x000000AA)));
         assertEquals(255, ColorUtil.alpha(ColorUtil.opaque(0x00ABCDEF)));
     }
+
+    @Test
+    public void withAlpha_replacesOnlyAlpha() {
+        assertEquals(0x00ABCDEF, ColorUtil.withAlpha(0x80ABCDEF, 0));
+        assertEquals(0xFFABCDEF, ColorUtil.withAlpha(0x80ABCDEF, 255));
+        assertEquals(0x80000000, ColorUtil.withAlpha(0, 128));
+        assertEquals(170, ColorUtil.blue(ColorUtil.withAlpha(0x000000AA, 16)));
+        assertEquals(0xFFABCDEF, ColorUtil.opaque(ColorUtil.withAlpha(0x80ABCDEF, 0)));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void withAlpha_rejectsOutOfRange() {
+        ColorUtil.withAlpha(0, 256);
+    }
 }

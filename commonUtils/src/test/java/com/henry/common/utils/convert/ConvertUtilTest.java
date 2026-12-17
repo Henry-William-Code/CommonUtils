@@ -266,4 +266,17 @@ public class ConvertUtilTest {
         assertFalse(ConvertUtil.isShort("1.0"));
         assertFalse(ConvertUtil.isShort("+"));
     }
+
+    @Test
+    public void isByte_matchesDecimalRulesInsideByteRange() {
+        assertFalse(ConvertUtil.isByte(null));
+        assertFalse(ConvertUtil.isByte(""));
+        assertTrue(ConvertUtil.isByte("  +12\t"));
+        assertTrue(ConvertUtil.isByte("-128"));
+        assertTrue(ConvertUtil.isByte("127"));
+        assertFalse(ConvertUtil.isByte("128"));
+        assertFalse(ConvertUtil.isByte("-129"));
+        assertTrue(ConvertUtil.isShort("128"));
+        assertFalse(ConvertUtil.isByte("1.0"));
+    }
 }

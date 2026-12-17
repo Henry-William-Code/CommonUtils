@@ -150,4 +150,15 @@ public class QueryStringUtilTest {
         assertTrue(QueryStringUtil.containsKey("?a=1&b=2", "b"));
         assertEquals("", QueryStringUtil.get("a=", "a"));
     }
+
+    @Test
+    public void size_countsDistinctDecodedKeys() {
+        assertEquals(0, QueryStringUtil.size(null));
+        assertEquals(0, QueryStringUtil.size(""));
+        assertEquals(0, QueryStringUtil.size("?"));
+        assertEquals(0, QueryStringUtil.size("&&"));
+        assertEquals(2, QueryStringUtil.size("a=1&b="));
+        assertEquals(1, QueryStringUtil.size("a=1&a=2"));
+        assertTrue(QueryStringUtil.containsKey("a=1", "a"));
+    }
 }
