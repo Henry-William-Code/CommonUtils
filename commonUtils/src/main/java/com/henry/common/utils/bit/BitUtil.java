@@ -101,6 +101,24 @@ public class BitUtil {
         return 63 - Long.numberOfLeadingZeros(value);
     }
 
+    /**
+     * 把 value 循环左移 distance 位。
+     * 移出的高位从低位补回。distance 只取低 6 位，因此 64 与 0 相同，-1 等于左移 63 位。
+     * {@code rotateLeft(1, 1)} 是 2，{@code rotateLeft(1, 63)} 是 {@link Long#MIN_VALUE}。
+     * 不抛异常。不修改 {@link #highestSetBit(long)}。
+     *
+     * @param value    原值
+     * @param distance 移位量，按 64 取模
+     * @return 循环左移后的值
+     */
+    public static long rotateLeft(long value, int distance) {
+        int shift = distance & 63;
+        if (shift == 0) {
+            return value;
+        }
+        return (value << shift) | (value >>> (64 - shift));
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

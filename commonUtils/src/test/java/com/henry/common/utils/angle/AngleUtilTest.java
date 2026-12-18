@@ -30,4 +30,14 @@ public class AngleUtilTest {
         assertEquals(105, AngleUtil.shortestDelta(Integer.MAX_VALUE, Integer.MIN_VALUE));
         assertEquals(10, AngleUtil.normalizeDegrees(370));
     }
+
+    @Test
+    public void opposite_addsHalfTurnWithoutOverflow() {
+        assertEquals(180, AngleUtil.opposite(0));
+        assertEquals(0, AngleUtil.opposite(180));
+        assertEquals(190, AngleUtil.opposite(10));
+        assertEquals(179, AngleUtil.opposite(-1));
+        assertEquals(52, AngleUtil.opposite(Integer.MIN_VALUE));
+        assertEquals(0, AngleUtil.normalizeDegrees(360));
+    }
 }

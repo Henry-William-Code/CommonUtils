@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`）、`ZoneOffsetUtil`（包 `com.henry.common.utils.zone`）、`RectUtil`（包 `com.henry.common.utils.rect`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`、`TimeUtil.dayOfUtcWeek`、`BitUtil.highestSetBit`、`ColorUtil.withAlpha`、`MathematicsUtil.subtractExact`、`ConvertUtil.isByte`、`VersionUtil.normalize`、`QueryStringUtil.size`、`UuidUtil.variant`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`）、`ZoneOffsetUtil`（包 `com.henry.common.utils.zone`）、`RectUtil`（包 `com.henry.common.utils.rect`）、`PageUtil`（包 `com.henry.common.utils.page`）、`AspectUtil`（包 `com.henry.common.utils.aspect`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`、`TimeUtil.dayOfUtcWeek`、`BitUtil.highestSetBit`、`ColorUtil.withAlpha`、`MathematicsUtil.subtractExact`、`ConvertUtil.isByte`、`VersionUtil.normalize`、`QueryStringUtil.size`、`UuidUtil.variant`、`TimeUtil.weekOfUtcYear`、`BitUtil.rotateLeft`、`ColorUtil.grayscale`、`MathematicsUtil.multiplyExact`、`FractionUtil.isInteger`、`EndianUtil.getShort`、`AngleUtil.opposite`、`PercentUtil.of`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
@@ -45,7 +45,7 @@ dependencies {
 
 `1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -83,6 +83,16 @@ dependencies {
 - `VersionUtil.normalize`
 - `QueryStringUtil.size`
 - `UuidUtil.variant`
+- 新类 `PageUtil`：`pageCount`、`offset`
+- 新类 `AspectUtil`：`fits`、`contain`
+- `TimeUtil.weekOfUtcYear`
+- `BitUtil.rotateLeft`
+- `ColorUtil.grayscale`
+- `MathematicsUtil.multiplyExact`
+- `FractionUtil.isInteger`
+- `EndianUtil.getShort`
+- `AngleUtil.opposite`
+- `PercentUtil.of`
 
 ### 新类 AngleUtil
 
@@ -522,6 +532,140 @@ UuidUtil.variant("00000000-0000-0000-0000-000000000000"); // 0
 UuidUtil.variant("00000000-0000-0000-8000-000000000000"); // 2
 UuidUtil.variant("00000000-0000-0000-C000-000000000000"); // 6
 UuidUtil.variant(null);                                   // IllegalArgumentException
+```
+
+### 新类 PageUtil
+
+包名 `com.henry.common.utils.page`。从 0 开始的分页。类不能实例化。`1.0.12` 没有这个类。
+
+#### `int pageCount(int total, int pageSize)`
+
+返回总页数。`pageCount(0, 10)` 是 0，`pageCount(10, 10)` 是 1，`pageCount(11, 10)` 是 2。total 小于 0，或 pageSize 小于等于 0 时抛出 `IllegalArgumentException`。用 long 做除法，结果落在 int 内。
+
+```java
+PageUtil.pageCount(0, 10);  // 0
+PageUtil.pageCount(11, 10); // 2
+PageUtil.pageCount(1, 0);   // IllegalArgumentException
+```
+
+#### `int offset(int page, int pageSize)`
+
+返回这一页第一条的下标。页号从 0 开始。`offset(0, 10)` 是 0，`offset(2, 10)` 是 20。page 小于 0、pageSize 小于等于 0，或乘积超出 int 时抛出 `IllegalArgumentException`。不改变 `pageCount`。
+
+```java
+PageUtil.offset(0, 10);                  // 0
+PageUtil.offset(2, 10);                  // 20
+PageUtil.offset(Integer.MAX_VALUE, 2);   // IllegalArgumentException
+```
+
+### 新类 AspectUtil
+
+包名 `com.henry.common.utils.aspect`。把整数宽高缩进限制框，不放大。类不能实例化。`1.0.12` 没有这个类。
+
+#### `boolean fits(long width, long height, long maxWidth, long maxHeight)`
+
+四个数都必须大于 0，否则抛出 `IllegalArgumentException`。宽和高都小于等于上限时返回 true。
+
+```java
+AspectUtil.fits(10L, 10L, 40L, 40L);  // true
+AspectUtil.fits(100L, 50L, 40L, 40L); // false
+AspectUtil.fits(0L, 1L, 1L, 1L);      // IllegalArgumentException
+```
+
+#### `long[] contain(long width, long height, long maxWidth, long maxHeight)`
+
+已经放得下时返回原宽高，不放大。更宽时宽取最大宽，高按比例向下取整；更高时高取最大高，宽按比例向下取整。取整后另一边变成 0 时抛出 `IllegalArgumentException`。每次返回新数组。不改变 `fits`。
+
+```java
+AspectUtil.contain(10L, 10L, 40L, 40L);   // {10, 10}
+AspectUtil.contain(100L, 50L, 40L, 40L);  // {40, 20}
+AspectUtil.contain(50L, 100L, 40L, 40L);  // {20, 40}
+AspectUtil.contain(3L, 1L, 1L, 100L);     // IllegalArgumentException
+```
+
+### 已有类新增
+
+#### `int TimeUtil.weekOfUtcYear(long millis)`
+
+返回 ISO 周数，1 到 53。一周从周一开始，由该周的周四决定周数。1970-01-01 是第 1 周，1970-01-05 是第 2 周。`-1` 仍是 1969-12-31，这一周的周四是 1970-01-01，所以返回 1。不使用设备时区，不抛异常。不改变 `dayOfUtcWeek`。
+
+```java
+TimeUtil.weekOfUtcYear(0L);              // 1
+TimeUtil.weekOfUtcYear(4L * 86400000L);  // 2
+TimeUtil.weekOfUtcYear(-1L);             // 1
+```
+
+#### `long BitUtil.rotateLeft(long value, int distance)`
+
+循环左移。移出的高位从低位补回。distance 只取低 6 位，64 与 0 相同，-1 等于左移 63 位。`rotateLeft(1, 1)` 是 2，`rotateLeft(1, 63)` 是 `Long.MIN_VALUE`。不抛异常。不改变 `highestSetBit`。
+
+```java
+BitUtil.rotateLeft(1L, 1);   // 2
+BitUtil.rotateLeft(1L, 63);  // Long.MIN_VALUE
+BitUtil.rotateLeft(1L, 64);  // 1
+BitUtil.rotateLeft(1L, -1);  // Long.MIN_VALUE
+```
+
+#### `int ColorUtil.grayscale(int color)`
+
+按 `(77 * red + 150 * green + 29 * blue) / 256` 收成灰色，alpha 不变。三个权重加起来是 256，向下取整。`grayscale(0xFFFF0000)` 的红绿蓝都是 76。不改变 `red` 和 `withAlpha`。
+
+```java
+ColorUtil.grayscale(0);            // 0
+ColorUtil.grayscale(0xFFFF0000);   // 0xFF4C4C4C
+ColorUtil.grayscale(0x80FFFFFF);   // 0x80FFFFFF
+```
+
+#### `long MathematicsUtil.multiplyExact(long left, long right)`
+
+返回精确的积。`multiplyExact(2, 3)` 是 6。任一乘数为 0 时返回 0。`Long.MAX_VALUE * 2` 和 `Long.MIN_VALUE * -1` 抛出 `ArithmeticException`。不调用 `Math.multiplyExact`。不改变 `subtractExact`。
+
+```java
+MathematicsUtil.multiplyExact(2L, 3L);             // 6
+MathematicsUtil.multiplyExact(0L, Long.MIN_VALUE); // 0
+MathematicsUtil.multiplyExact(Long.MAX_VALUE, 2L); // ArithmeticException
+```
+
+#### `boolean FractionUtil.isInteger(long numerator, long denominator)`
+
+分母能整除分子时返回 true。`isInteger(4, 2)`、`isInteger(0, -5)` 和 `isInteger(Long.MIN_VALUE, -1)` 为 true，`isInteger(2, 4)` 为 false。分母为 0 时抛出 `IllegalArgumentException`。不要求约分结果落在 long 里。`reduce(Long.MIN_VALUE, -1)` 仍然会因为超出 long 而抛异常。
+
+```java
+FractionUtil.isInteger(4L, 2L);              // true
+FractionUtil.isInteger(2L, 4L);              // false
+FractionUtil.isInteger(Long.MIN_VALUE, -1L); // true
+FractionUtil.isInteger(1L, 0L);              // IllegalArgumentException
+```
+
+#### `short EndianUtil.getShort(byte[] data, int offset)`
+
+从 offset 起读 2 个字节，按大端解释成 short。`getShort(new byte[] {0, 1}, 0)` 是 1。最高字节是 `(byte) 0xff` 时结果为负。data 为 null、offset 小于 0 或剩余不足 2 字节时抛出 `IllegalArgumentException`。不修改数组。不改变 `getInt`。
+
+```java
+EndianUtil.getShort(new byte[] {0, 1}, 0);                    // 1
+EndianUtil.getShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0); // -1
+EndianUtil.getShort(new byte[] {1}, 0);                       // IllegalArgumentException
+```
+
+#### `int AngleUtil.opposite(int degrees)`
+
+再转 180 度后折进 `[0, 360)`。`opposite(0)` 是 180，`opposite(180)` 是 0，`opposite(10)` 是 190。先按 long 加 180，`Integer.MIN_VALUE` 得到 52，不抛异常。不改变 `normalizeDegrees`。
+
+```java
+AngleUtil.opposite(0);                 // 180
+AngleUtil.opposite(180);               // 0
+AngleUtil.opposite(Integer.MIN_VALUE); // 52
+```
+
+#### `long PercentUtil.of(long percent, long amount)`
+
+返回 amount 的 percent%。`of(25, 200)` 是 50，`of(100, 5)` 是 5，`of(-25, 8)` 是 -2。不能被 100 整除，或结果超出 long 时抛出 `IllegalArgumentException`，不四舍五入。不改变 `percent` 和 `basisPoints`。
+
+```java
+PercentUtil.of(25L, 200L);            // 50
+PercentUtil.of(-25L, 8L);             // -2
+PercentUtil.of(1L, 3L);               // IllegalArgumentException
+PercentUtil.of(200L, Long.MAX_VALUE); // IllegalArgumentException
 ```
 
 ## 1.0.12 新增

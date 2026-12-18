@@ -20,7 +20,7 @@ public class EndianUtil {
      * @return 大端 int
      */
     public static int getInt(byte[] data, int offset) {
-        check(data, offset);
+        check(data, offset, 4);
         return ((data[offset] & 0xff) << 24)
                 | ((data[offset + 1] & 0xff) << 16)
                 | ((data[offset + 2] & 0xff) << 8)
@@ -38,18 +38,33 @@ public class EndianUtil {
      * @param value  要写入的 int
      */
     public static void putInt(byte[] data, int offset, int value) {
-        check(data, offset);
+        check(data, offset, 4);
         data[offset] = (byte) (value >>> 24);
         data[offset + 1] = (byte) (value >>> 16);
         data[offset + 2] = (byte) (value >>> 8);
         data[offset + 3] = (byte) value;
     }
 
-    private static void check(byte[] data, int offset) {
+    /**
+     * 从 data 的 offset 起读取 2 个字节，按大端解释成 short。
+     * {@code getShort(new byte[] {0, 1}, 0)} 是 1。最高字节是 {@code (byte) 0xff} 时结果为负。
+     * data 为 null，或 offset 小于 0，或剩余字节不足 2 个时抛出 {@link IllegalArgumentException}。
+     * 不修改 data。不修改 {@link #getInt(byte[], int)}。
+     *
+     * @param data   原数组，不能为 null
+     * @param offset 起始下标
+     * @return 大端 short
+     */
+    public static short getShort(byte[] data, int offset) {
+        check(data, offset, 2);
+        return (short) (((data[offset] & 0xff) << 8) | (data[offset + 1] & 0xff));
+    }
+
+    private static void check(byte[] data, int offset, int width) {
         if (data == null) {
             throw new IllegalArgumentException("array is null");
         }
-        if (offset < 0 || offset > data.length - 4) {
+        if (offset < 0 || offset > data.length - width) {
             throw new IllegalArgumentException("offset is invalid");
         }
     }

@@ -1,5 +1,7 @@
 package com.henry.common.utils.calculate;
 
+import java.math.BigInteger;
+
 /**
  * =============================================
  * 时间：2021-06-28 19:21 </br>
@@ -157,6 +159,26 @@ public class MathematicsUtil {
             throw new ArithmeticException("long overflow");
         }
         return difference;
+    }
+
+    /**
+     * 返回两个 long 的精确积。
+     * 结果超出 long 时抛出 {@link ArithmeticException}。
+     * {@code multiplyExact(Long.MAX_VALUE, 2)} 和 {@code multiplyExact(Long.MIN_VALUE, -1)} 都会溢出。
+     * 任一乘数为 0 时返回 0，包括 {@code Long.MIN_VALUE}。
+     * 不调用 {@code Math.multiplyExact}。不修改 {@link #subtractExact(long, long)}。
+     *
+     * @param left  左乘数
+     * @param right 右乘数
+     * @return 精确的积
+     */
+    public static long multiplyExact(long left, long right) {
+        BigInteger product = BigInteger.valueOf(left).multiply(BigInteger.valueOf(right));
+        if (product.compareTo(BigInteger.valueOf(Long.MIN_VALUE)) < 0
+                || product.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return product.longValue();
     }
 
     /**

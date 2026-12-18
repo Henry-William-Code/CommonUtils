@@ -344,4 +344,22 @@ public class MathematicsUtilTest {
     public void subtractExact_rejectsZeroMinusMin() {
         MathematicsUtil.subtractExact(0L, Long.MIN_VALUE);
     }
+
+    @Test
+    public void multiplyExact_returnsTheProduct() {
+        assertEquals(6L, MathematicsUtil.multiplyExact(2L, 3L));
+        assertEquals(1L, MathematicsUtil.multiplyExact(-1L, -1L));
+        assertEquals(0L, MathematicsUtil.multiplyExact(0L, Long.MIN_VALUE));
+        assertEquals(2L, MathematicsUtil.subtractExact(5L, 3L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void multiplyExact_rejectsMaxTimesTwo() {
+        MathematicsUtil.multiplyExact(Long.MAX_VALUE, 2L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void multiplyExact_rejectsMinTimesNegativeOne() {
+        MathematicsUtil.multiplyExact(Long.MIN_VALUE, -1L);
+    }
 }

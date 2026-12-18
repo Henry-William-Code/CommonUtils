@@ -46,4 +46,22 @@ public class AngleUtil {
         }
         return (int) remainder;
     }
+
+    /**
+     * 返回相反方向，也就是再转 180 度后折进 {@code [0, 360)}。
+     * {@code opposite(0)} 是 180，{@code opposite(180)} 是 0，{@code opposite(10)} 是 190。
+     * 先按 long 加 180，因此 {@link Integer#MIN_VALUE} 得到 52，不抛异常。
+     * 不修改 {@link #normalizeDegrees(int)}。
+     *
+     * @param degrees 任意整数角度
+     * @return 0 到 359
+     */
+    public static int opposite(int degrees) {
+        long shifted = (long) degrees + 180L;
+        int remainder = (int) (shifted % 360L);
+        if (remainder < 0) {
+            remainder += 360;
+        }
+        return remainder;
+    }
 }

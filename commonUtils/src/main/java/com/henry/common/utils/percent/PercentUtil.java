@@ -43,6 +43,28 @@ public class PercentUtil {
         return scaled(numerator, denominator, TEN_THOUSAND);
     }
 
+    /**
+     * 返回 amount 的 percent%。
+     * {@code of(25, 200)} 是 50，{@code of(100, 5)} 是 5，{@code of(0, 5)} 是 0。
+     * 结果符号与乘积相同。{@code of(-25, 8)} 是 -2。
+     * 不能被 100 整除，或结果超出 long 时抛出 {@link IllegalArgumentException}。不四舍五入。
+     * 不修改 {@link #percent(long, long)} 和 {@link #basisPoints(long, long)}。
+     *
+     * @param percent 百分数，可以大于 100，也可以为负
+     * @param amount  被取百分比的数
+     * @return 精确的整数结果
+     */
+    public static long of(long percent, long amount) {
+        BigInteger[] divided = BigInteger.valueOf(percent).multiply(BigInteger.valueOf(amount))
+                .divideAndRemainder(ONE_HUNDRED);
+        if (divided[1].signum() != 0
+                || divided[0].compareTo(LONG_MIN) < 0
+                || divided[0].compareTo(LONG_MAX) > 0) {
+            throw new IllegalArgumentException("percent is not exact");
+        }
+        return divided[0].longValue();
+    }
+
     private static long scaled(long numerator, long denominator, BigInteger scale) {
         if (denominator == 0L) {
             throw new IllegalArgumentException("denominator is zero");

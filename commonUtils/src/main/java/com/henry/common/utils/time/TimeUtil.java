@@ -750,6 +750,28 @@ public class TimeUtil {
         return (int) remainder + 1;
     }
 
+    /**
+     * 返回 millis 所在 UTC 日的 ISO 周数，范围是 1 到 53。
+     * 一周从周一开始。该周的周四决定周数，因此 1970-01-01 返回 1，1970-01-05 返回 2。
+     * {@code -1} 仍落在 1969-12-31，这一周的周四是 1970-01-01，所以返回 1。
+     * 日界与 {@link #dayOfUtcWeek(long)} 相同。不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcWeek(long)} 和 {@link #dayOfUtcYear(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 1 到 53 的 ISO 周数
+     */
+    public static int weekOfUtcYear(long millis) {
+        long day = utcDayIndex(millis);
+        int weekday = dayOfUtcWeek(millis);
+        long thursday = day + (4L - weekday);
+        long[] date = civilFromUnixDay(thursday);
+        int ordinal = (int) date[2];
+        for (int month = 1; month < date[1]; month++) {
+            ordinal += utcMonthLength(date[0], month);
+        }
+        return (ordinal - 1) / 7 + 1;
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

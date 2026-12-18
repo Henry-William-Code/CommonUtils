@@ -69,6 +69,24 @@ public class FractionUtil {
         return comparison;
     }
 
+    /**
+     * 判断分数是不是整数。
+     * 分母能整除分子时返回 true，包括 {@code isInteger(0, -5)} 和 {@code isInteger(Long.MIN_VALUE, -1)}。
+     * {@code isInteger(2, 4)} 返回 false。分母为 0 时抛出 {@link IllegalArgumentException}。
+     * 不要求约分后的值落在 long 里。不修改 {@link #reduce(long, long)}。
+     *
+     * @param numerator   分子
+     * @param denominator 分母，不能为 0
+     * @return 分数是整数时返回 true
+     */
+    public static boolean isInteger(long numerator, long denominator) {
+        if (denominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        BigInteger divisor = BigInteger.valueOf(denominator).abs();
+        return BigInteger.valueOf(numerator).remainder(divisor).signum() == 0;
+    }
+
     private static long toLong(BigInteger value) {
         if (value.compareTo(LONG_MIN) < 0 || value.compareTo(LONG_MAX) > 0) {
             throw new IllegalArgumentException("fraction is out of range");

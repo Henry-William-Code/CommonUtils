@@ -89,4 +89,15 @@ public class BitUtilTest {
         assertEquals(-1, BitUtil.highestSetBit(0L));
         assertEquals(3, BitUtil.lowestSetBit(8L));
     }
+
+    @Test
+    public void rotateLeft_wrapsHighBitsAndMasksDistance() {
+        assertEquals(2L, BitUtil.rotateLeft(1L, 1));
+        assertEquals(Long.MIN_VALUE, BitUtil.rotateLeft(1L, 63));
+        assertEquals(1L, BitUtil.rotateLeft(1L, 64));
+        assertEquals(Long.MIN_VALUE, BitUtil.rotateLeft(1L, -1));
+        assertEquals(0L, BitUtil.rotateLeft(0L, 5));
+        assertEquals(1L, BitUtil.rotateLeft(Long.MIN_VALUE, 1));
+        assertEquals(3, BitUtil.highestSetBit(8L));
+    }
 }

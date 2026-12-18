@@ -4,6 +4,8 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class FractionUtilTest {
 
@@ -43,5 +45,20 @@ public class FractionUtilTest {
     @Test(expected = IllegalArgumentException.class)
     public void compare_rejectsZeroDenominator() {
         FractionUtil.compare(1L, 0L, 1L, 1L);
+    }
+
+    @Test
+    public void isInteger_acceptsExactQuotientsIncludingMinValue() {
+        assertTrue(FractionUtil.isInteger(4L, 2L));
+        assertTrue(FractionUtil.isInteger(-4L, 2L));
+        assertTrue(FractionUtil.isInteger(0L, -5L));
+        assertTrue(FractionUtil.isInteger(Long.MIN_VALUE, -1L));
+        assertFalse(FractionUtil.isInteger(2L, 4L));
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.reduce(2L, 4L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void isInteger_rejectsZeroDenominator() {
+        FractionUtil.isInteger(1L, 0L);
     }
 }

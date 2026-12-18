@@ -163,6 +163,20 @@ public class ColorUtil {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
+    /**
+     * 按整数亮度把颜色收成灰色，alpha 保持不变。
+     * 亮度是 {@code (77 * red + 150 * green + 29 * blue) / 256}，三个权重加起来是 256。
+     * {@code grayscale(0xFFFF0000)} 的红绿蓝都是 76。不四舍五入。
+     * 不修改 {@link #red(int)}、{@link #green(int)}、{@link #blue(int)} 和 {@link #withAlpha(int, int)}。
+     *
+     * @param color ARGB int
+     * @return alpha 不变、红绿蓝相等的颜色
+     */
+    public static int grayscale(int color) {
+        int luma = (red(color) * 77 + green(color) * 150 + blue(color) * 29) >> 8;
+        return (color & 0xFF000000) | (luma << 16) | (luma << 8) | luma;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

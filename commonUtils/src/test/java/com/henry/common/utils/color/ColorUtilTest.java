@@ -185,4 +185,13 @@ public class ColorUtilTest {
     public void withAlpha_rejectsOutOfRange() {
         ColorUtil.withAlpha(0, 256);
     }
+
+    @Test
+    public void grayscale_keepsAlphaAndUsesIntegerLuma() {
+        assertEquals(0, ColorUtil.grayscale(0));
+        assertEquals(0xFF4C4C4C, ColorUtil.grayscale(0xFFFF0000));
+        assertEquals(0x80FFFFFF, ColorUtil.grayscale(0x80FFFFFF));
+        assertEquals(255, ColorUtil.red(0xFFFF0000));
+        assertEquals(0x00ABCDEF, ColorUtil.withAlpha(0x80ABCDEF, 0));
+    }
 }
