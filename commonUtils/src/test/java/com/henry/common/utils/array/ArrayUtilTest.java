@@ -391,4 +391,20 @@ public class ArrayUtilTest {
     public void sum_rejectsEmpty() {
         ArrayUtil.sum(new int[0]);
     }
+
+    @Test
+    public void count_countsMatchesAndKeepsInput() {
+        int[] data = new int[] {1, Integer.MIN_VALUE, 1};
+        assertEquals(2, ArrayUtil.count(data, 1));
+        assertEquals(1, ArrayUtil.count(data, Integer.MIN_VALUE));
+        assertEquals(0, ArrayUtil.count(data, 2));
+        assertEquals(0, ArrayUtil.count(new int[0], 0));
+        assertEquals(1, data[0]);
+        assertEquals(2L, ArrayUtil.sum(new int[] {1, 1}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void count_rejectsNull() {
+        ArrayUtil.count(null, 0);
+    }
 }

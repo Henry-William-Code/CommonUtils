@@ -156,4 +156,14 @@ public class ObjectUtilTest {
         assertEquals(0, ObjectUtil.countNull("a"));
         assertEquals(1, ObjectUtil.countNonNull("a", null));
     }
+
+    @Test
+    public void firstNullIndex_returnsTheFirstNullOrMinusOne() {
+        assertEquals(-1, ObjectUtil.firstNullIndex((Object[]) null));
+        assertEquals(-1, ObjectUtil.firstNullIndex());
+        assertEquals(0, ObjectUtil.firstNullIndex((Object) null));
+        assertEquals(1, ObjectUtil.firstNullIndex("a", null, "b"));
+        assertEquals(-1, ObjectUtil.firstNullIndex("a"));
+        assertEquals(1, ObjectUtil.countNull("a", null));
+    }
 }

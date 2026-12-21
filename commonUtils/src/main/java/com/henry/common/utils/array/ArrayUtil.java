@@ -453,6 +453,28 @@ public class ArrayUtil {
     }
 
     /**
+     * 统计 int 数组里等于 value 的元素个数。
+     * data 为 null 时抛出 {@link IllegalArgumentException}。空数组返回 0。
+     * 不修改 data。不修改 {@link #sum(int[])}。
+     *
+     * @param data  原数组，不能为 null
+     * @param value 要统计的值
+     * @return 相等元素的个数
+     */
+    public static int count(int[] data, int value) {
+        if (data == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        int count = 0;
+        for (int i = 0; i < data.length; i++) {
+            if (data[i] == value) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * 返回 int 数组的逆序副本。
      * 不修改 data。data 为 null 时返回 null。
      * 空数组返回新的空数组，不是传入的那个引用。单元素返回只含该元素的新数组。

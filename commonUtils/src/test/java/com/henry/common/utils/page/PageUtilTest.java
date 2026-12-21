@@ -42,4 +42,23 @@ public class PageUtilTest {
     public void offset_rejectsOverflow() {
         PageUtil.offset(Integer.MAX_VALUE, 2);
     }
+
+    @Test
+    public void pageOf_usesTruncatedDivision() {
+        assertEquals(0, PageUtil.pageOf(0, 10));
+        assertEquals(0, PageUtil.pageOf(9, 10));
+        assertEquals(1, PageUtil.pageOf(10, 10));
+        assertEquals(Integer.MAX_VALUE, PageUtil.pageOf(Integer.MAX_VALUE, 1));
+        assertEquals(20, PageUtil.offset(2, 10));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void pageOf_rejectsNegativeIndex() {
+        PageUtil.pageOf(-1, 10);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void pageOf_rejectsZeroPageSize() {
+        PageUtil.pageOf(0, 0);
+    }
 }

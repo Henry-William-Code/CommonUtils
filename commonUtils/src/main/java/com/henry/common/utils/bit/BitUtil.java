@@ -119,6 +119,24 @@ public class BitUtil {
         return (value << shift) | (value >>> (64 - shift));
     }
 
+    /**
+     * 把 value 循环右移 distance 位。
+     * 移出的低位从高位补回。distance 只取低 6 位，因此 64 与 0 相同，-1 等于右移 63 位。
+     * {@code rotateRight(1, 1)} 是 {@link Long#MIN_VALUE}，{@code rotateRight(Long.MIN_VALUE, 1)} 是 {@code 1L << 62}。
+     * 不抛异常。不修改 {@link #rotateLeft(long, int)}。
+     *
+     * @param value    原值
+     * @param distance 移位量，按 64 取模
+     * @return 循环右移后的值
+     */
+    public static long rotateRight(long value, int distance) {
+        int shift = distance & 63;
+        if (shift == 0) {
+            return value;
+        }
+        return (value >>> shift) | (value << (64 - shift));
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

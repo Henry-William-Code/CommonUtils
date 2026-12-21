@@ -194,4 +194,13 @@ public class ColorUtilTest {
         assertEquals(255, ColorUtil.red(0xFFFF0000));
         assertEquals(0x00ABCDEF, ColorUtil.withAlpha(0x80ABCDEF, 0));
     }
+
+    @Test
+    public void invert_flipsRgbAndKeepsAlpha() {
+        assertEquals(0x00FFFFFF, ColorUtil.invert(0));
+        assertEquals(0x8000FFFF, ColorUtil.invert(0x80FF0000));
+        assertEquals(0xFF000000, ColorUtil.invert(0xFFFFFFFF));
+        assertEquals(255, ColorUtil.red(0xFFFF0000));
+        assertEquals(0, ColorUtil.grayscale(0));
+    }
 }

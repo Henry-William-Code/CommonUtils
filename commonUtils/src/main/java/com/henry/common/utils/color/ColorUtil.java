@@ -177,6 +177,18 @@ public class ColorUtil {
         return (color & 0xFF000000) | (luma << 16) | (luma << 8) | luma;
     }
 
+    /**
+     * 反转红绿蓝，alpha 保持不变。
+     * {@code invert(0)} 是 {@code 0x00FFFFFF}，{@code invert(0x80FF0000)} 是 {@code 0x8000FFFF}。
+     * 不修改 {@link #grayscale(int)}、{@link #red(int)} 和 {@link #withAlpha(int, int)}。
+     *
+     * @param color ARGB int
+     * @return alpha 不变、红绿蓝取反的颜色
+     */
+    public static int invert(int color) {
+        return (color & 0xFF000000) | (~color & 0x00FFFFFF);
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

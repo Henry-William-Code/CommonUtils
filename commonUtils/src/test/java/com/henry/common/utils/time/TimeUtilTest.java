@@ -791,6 +791,17 @@ public class TimeUtilTest {
         assertEquals(4, TimeUtil.dayOfUtcWeek(0L));
     }
 
+    @Test
+    public void quarterOfUtcYear_splitsTheYearIntoFour() {
+        assertEquals(1, TimeUtil.quarterOfUtcYear(0L));
+        assertEquals(2, TimeUtil.quarterOfUtcYear(90L * 86400000L));
+        assertEquals(3, TimeUtil.quarterOfUtcYear(181L * 86400000L));
+        assertEquals(4, TimeUtil.quarterOfUtcYear(273L * 86400000L));
+        assertEquals(4, TimeUtil.quarterOfUtcYear(-1L));
+        assertEquals(1, TimeUtil.dayOfUtcMonth(0L));
+        assertEquals(1, TimeUtil.weekOfUtcYear(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

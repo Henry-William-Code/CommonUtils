@@ -60,6 +60,22 @@ public class EndianUtil {
         return (short) (((data[offset] & 0xff) << 8) | (data[offset + 1] & 0xff));
     }
 
+    /**
+     * 把 value 的低 16 位按大端写入 data 的 offset 起的 2 个字节。
+     * {@code 0x0102} 写成 {@code 01 02}。{@code -1} 写成 {@code FF FF}。
+     * data 为 null，或 offset 越界时抛出 {@link IllegalArgumentException}，不写入部分字节。
+     * 不修改 {@link #getShort(byte[], int)} 的读取规则。
+     *
+     * @param data   目标数组，不能为 null
+     * @param offset 起始下标
+     * @param value  要写入的 short
+     */
+    public static void putShort(byte[] data, int offset, short value) {
+        check(data, offset, 2);
+        data[offset] = (byte) (value >>> 8);
+        data[offset + 1] = (byte) value;
+    }
+
     private static void check(byte[] data, int offset, int width) {
         if (data == null) {
             throw new IllegalArgumentException("array is null");

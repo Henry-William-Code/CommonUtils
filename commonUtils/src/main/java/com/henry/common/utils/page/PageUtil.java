@@ -56,4 +56,24 @@ public class PageUtil {
         }
         return (int) product;
     }
+
+    /**
+     * 返回下标所在的页号。页号从 0 开始。
+     * {@code pageOf(0, 10)} 和 {@code pageOf(9, 10)} 是 0，{@code pageOf(10, 10)} 是 1。
+     * index 小于 0，或 pageSize 小于等于 0 时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #offset(int, int)} 和 {@link #pageCount(int, int)}。
+     *
+     * @param index    条目下标，不能为负
+     * @param pageSize 每页条数，必须为正
+     * @return 页号
+     */
+    public static int pageOf(int index, int pageSize) {
+        if (index < 0) {
+            throw new IllegalArgumentException("index is negative");
+        }
+        if (pageSize <= 0) {
+            throw new IllegalArgumentException("page size is invalid");
+        }
+        return index / pageSize;
+    }
 }

@@ -362,4 +362,17 @@ public class MathematicsUtilTest {
     public void multiplyExact_rejectsMinTimesNegativeOne() {
         MathematicsUtil.multiplyExact(Long.MIN_VALUE, -1L);
     }
+
+    @Test
+    public void negateExact_returnsTheOpposite() {
+        assertEquals(0L, MathematicsUtil.negateExact(0L));
+        assertEquals(5L, MathematicsUtil.negateExact(-5L));
+        assertEquals(-Long.MAX_VALUE, MathematicsUtil.negateExact(Long.MAX_VALUE));
+        assertEquals(6L, MathematicsUtil.multiplyExact(2L, 3L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void negateExact_rejectsMinValue() {
+        MathematicsUtil.negateExact(Long.MIN_VALUE);
+    }
 }

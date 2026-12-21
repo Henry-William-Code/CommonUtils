@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`）、`ZoneOffsetUtil`（包 `com.henry.common.utils.zone`）、`RectUtil`（包 `com.henry.common.utils.rect`）、`PageUtil`（包 `com.henry.common.utils.page`）、`AspectUtil`（包 `com.henry.common.utils.aspect`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`、`TimeUtil.dayOfUtcWeek`、`BitUtil.highestSetBit`、`ColorUtil.withAlpha`、`MathematicsUtil.subtractExact`、`ConvertUtil.isByte`、`VersionUtil.normalize`、`QueryStringUtil.size`、`UuidUtil.variant`、`TimeUtil.weekOfUtcYear`、`BitUtil.rotateLeft`、`ColorUtil.grayscale`、`MathematicsUtil.multiplyExact`、`FractionUtil.isInteger`、`EndianUtil.getShort`、`AngleUtil.opposite`、`PercentUtil.of`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.12`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.12` 调用：新类 `AngleUtil`（包 `com.henry.common.utils.angle`）、`TemperatureUtil`（包 `com.henry.common.utils.temperature`）、`FractionUtil`（包 `com.henry.common.utils.fraction`）、`EndianUtil`（包 `com.henry.common.utils.endian`）、`ZoneOffsetUtil`（包 `com.henry.common.utils.zone`）、`RectUtil`（包 `com.henry.common.utils.rect`）、`PageUtil`（包 `com.henry.common.utils.page`）、`AspectUtil`（包 `com.henry.common.utils.aspect`）、`AlignUtil`（包 `com.henry.common.utils.align`）、`BomUtil`（包 `com.henry.common.utils.bom`），以及 `ColorUtil.blue`、`ArrayUtil.max`、`BitUtil.toggleBit`、`TimeUtil.minuteOfUtcHour`、`MathematicsUtil.floorDiv`、`CollectionUtil.isSingleton`、`VersionUtil.segmentCount`、`BytesUtil.reverse`、`TimeUtil.secondOfUtcMinute`、`ColorUtil.opaque`、`ArrayUtil.sum`、`BitUtil.lowestSetBit`、`CollectionUtil.only`、`MathematicsUtil.addExact`、`ObjectUtil.countNull`、`IntervalUtil.overlaps`、`TimeUtil.dayOfUtcWeek`、`BitUtil.highestSetBit`、`ColorUtil.withAlpha`、`MathematicsUtil.subtractExact`、`ConvertUtil.isByte`、`VersionUtil.normalize`、`QueryStringUtil.size`、`UuidUtil.variant`、`TimeUtil.weekOfUtcYear`、`BitUtil.rotateLeft`、`ColorUtil.grayscale`、`MathematicsUtil.multiplyExact`、`FractionUtil.isInteger`、`EndianUtil.getShort`、`AngleUtil.opposite`、`PercentUtil.of`、`TimeUtil.quarterOfUtcYear`、`BitUtil.rotateRight`、`ColorUtil.invert`、`ArrayUtil.count`、`MathematicsUtil.negateExact`、`ObjectUtil.firstNullIndex`、`PageUtil.pageOf`、`EndianUtil.putShort`。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.12` 调用 | `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil`、`AlignUtil`、`BomUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
 | 已发布 `1.0.10` | JitPack `CommonUtils:1.0.10` | 包含 `1.0.9` 的全部方法，以及「1.0.10 新增」一节 |
@@ -45,7 +45,7 @@ dependencies {
 
 `1.0.12` 包含到「1.0.12 新增」为止的全部已发布方法。仍使用 `1.0.11` 的工程不能调用「1.0.12 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.12'`。`1.0.12` 不包含下面「main 上尚未发布」里的 `AngleUtil`、`TemperatureUtil`、`FractionUtil`、`EndianUtil`、`ZoneOffsetUtil`、`RectUtil`、`PageUtil`、`AspectUtil`、`AlignUtil`、`BomUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -93,6 +93,16 @@ dependencies {
 - `EndianUtil.getShort`
 - `AngleUtil.opposite`
 - `PercentUtil.of`
+- 新类 `AlignUtil`：`alignDown`、`alignUp`
+- 新类 `BomUtil`：`length`、`charset`
+- `TimeUtil.quarterOfUtcYear`
+- `BitUtil.rotateRight`
+- `ColorUtil.invert`
+- `ArrayUtil.count`
+- `MathematicsUtil.negateExact`
+- `ObjectUtil.firstNullIndex`
+- `PageUtil.pageOf`
+- `EndianUtil.putShort`
 
 ### 新类 AngleUtil
 
@@ -666,6 +676,135 @@ PercentUtil.of(25L, 200L);            // 50
 PercentUtil.of(-25L, 8L);             // -2
 PercentUtil.of(1L, 3L);               // IllegalArgumentException
 PercentUtil.of(200L, Long.MAX_VALUE); // IllegalArgumentException
+```
+
+### 新类 AlignUtil
+
+包名 `com.henry.common.utils.align`。把整数对齐到正的 2 的幂。类不能实例化。`1.0.12` 没有这个类。
+
+#### `long alignDown(long value, long alignment)`
+
+向下对齐，结果是不大于 value 的最大倍数。`alignDown(0, 8)` 是 0，`alignDown(9, 8)` 是 8，`alignDown(-1, 8)` 是 -8。已经对齐时返回原值。alignment 不是正的 2 的幂时抛出 `IllegalArgumentException`。
+
+```java
+AlignUtil.alignDown(9L, 8L);  // 8
+AlignUtil.alignDown(-1L, 8L); // -8
+AlignUtil.alignDown(8L, 6L);  // IllegalArgumentException
+```
+
+#### `long alignUp(long value, long alignment)`
+
+向上对齐，结果是不小于 value 的最小倍数。`alignUp(1, 8)` 是 8，`alignUp(-1, 8)` 是 0。已经对齐时返回原值。加法溢出时抛出 `ArithmeticException`，例如 `alignUp(Long.MAX_VALUE, 2)`。不改变 `alignDown`。
+
+```java
+AlignUtil.alignUp(1L, 8L);              // 8
+AlignUtil.alignUp(-1L, 8L);             // 0
+AlignUtil.alignUp(Long.MAX_VALUE, 2L);  // ArithmeticException
+```
+
+### 新类 BomUtil
+
+包名 `com.henry.common.utils.bom`。只识别开头的字节序标记，不解码正文。类不能实例化。`1.0.12` 没有这个类。
+
+#### `int length(byte[] data)`
+
+返回 BOM 字节数。UTF-8 是 3，UTF-16 是 2，UTF-32 是 4。没有 BOM 时返回 0。`FF FE 00 00` 按 UTF-32LE 算 4，不是 UTF-16LE。data 为 null 时抛出 `IllegalArgumentException`。空数组返回 0。不修改数组。
+
+```java
+BomUtil.length(new byte[] {(byte) 0xef, (byte) 0xbb, (byte) 0xbf}); // 3
+BomUtil.length(new byte[] {(byte) 0xff, (byte) 0xfe, 0x00, 0x00});  // 4
+BomUtil.length(new byte[] {0x41});                                  // 0
+BomUtil.length(null);                                               // IllegalArgumentException
+```
+
+#### `String charset(byte[] data)`
+
+返回 `UTF-8`、`UTF-16LE`、`UTF-16BE`、`UTF-32LE` 或 `UTF-32BE`。没有 BOM 时返回空串。规则与 `length` 相同。不修改数组。
+
+```java
+BomUtil.charset(new byte[] {(byte) 0xef, (byte) 0xbb, (byte) 0xbf}); // "UTF-8"
+BomUtil.charset(new byte[] {(byte) 0xff, (byte) 0xfe});              // "UTF-16LE"
+BomUtil.charset(new byte[] {0x41});                                  // ""
+```
+
+### 已有类新增
+
+#### `int TimeUtil.quarterOfUtcYear(long millis)`
+
+返回 UTC 年的季度，1 到 4。1 月到 3 月是 1，10 月到 12 月是 4。`0` 是 1970-01-01，返回 1。`-1` 是 1969-12-31，返回 4。不使用设备时区，不抛异常。不改变 `dayOfUtcMonth` 和 `weekOfUtcYear`。
+
+```java
+TimeUtil.quarterOfUtcYear(0L);               // 1
+TimeUtil.quarterOfUtcYear(90L * 86400000L);  // 2
+TimeUtil.quarterOfUtcYear(-1L);              // 4
+```
+
+#### `long BitUtil.rotateRight(long value, int distance)`
+
+循环右移。移出的低位从高位补回。distance 只取低 6 位。`rotateRight(1, 1)` 是 `Long.MIN_VALUE`。不抛异常。不改变 `rotateLeft`。
+
+```java
+BitUtil.rotateRight(1L, 1);               // Long.MIN_VALUE
+BitUtil.rotateRight(Long.MIN_VALUE, 1);   // 1L << 62
+BitUtil.rotateRight(1L, 64);              // 1
+```
+
+#### `int ColorUtil.invert(int color)`
+
+反转红绿蓝，alpha 不变。`invert(0)` 是 `0x00FFFFFF`，`invert(0x80FF0000)` 是 `0x8000FFFF`。不改变 `red` 和 `grayscale`。
+
+```java
+ColorUtil.invert(0);            // 0x00FFFFFF
+ColorUtil.invert(0x80FF0000);   // 0x8000FFFF
+```
+
+#### `int ArrayUtil.count(int[] data, int value)`
+
+统计等于 value 的元素个数。null 抛出 `IllegalArgumentException`。空数组返回 0。不修改原数组。不改变 `sum`。
+
+```java
+ArrayUtil.count(new int[] {1, 1, 2}, 1); // 2
+ArrayUtil.count(new int[0], 0);          // 0
+ArrayUtil.count(null, 0);                // IllegalArgumentException
+```
+
+#### `long MathematicsUtil.negateExact(long value)`
+
+返回相反数。`negateExact(0)` 是 0，`negateExact(-5)` 是 5。`Long.MIN_VALUE` 抛出 `ArithmeticException`。不调用 `Math.negateExact`。`abs(Long.MIN_VALUE)` 仍抛出 `IllegalArgumentException`。
+
+```java
+MathematicsUtil.negateExact(-5L);          // 5
+MathematicsUtil.negateExact(Long.MIN_VALUE); // ArithmeticException
+```
+
+#### `int ObjectUtil.firstNullIndex(Object... values)`
+
+返回第一个 null 元素的下标，没有时返回 -1。数组本身为 null 或没有参数时返回 -1。`firstNullIndex((Object) null)` 是 0。不改变 `countNull`。
+
+```java
+ObjectUtil.firstNullIndex("a", null, "b"); // 1
+ObjectUtil.firstNullIndex((Object) null);  // 0
+ObjectUtil.firstNullIndex("a");            // -1
+```
+
+#### `int PageUtil.pageOf(int index, int pageSize)`
+
+返回下标所在的页号，从 0 开始。`pageOf(9, 10)` 是 0，`pageOf(10, 10)` 是 1。index 小于 0 或 pageSize 小于等于 0 时抛出 `IllegalArgumentException`。不改变 `offset`。
+
+```java
+PageUtil.pageOf(9, 10);  // 0
+PageUtil.pageOf(10, 10); // 1
+PageUtil.pageOf(-1, 10); // IllegalArgumentException
+```
+
+#### `void EndianUtil.putShort(byte[] data, int offset, short value)`
+
+把 short 的低 16 位按大端写入 2 个字节。`0x0102` 写成 `01 02`，`-1` 写成 `FF FF`。越界或 data 为 null 时抛出 `IllegalArgumentException`，不写入部分字节。不改变 `getShort` 的读取规则。
+
+```java
+byte[] data = new byte[2];
+EndianUtil.putShort(data, 0, (short) 0x0102); // data 变成 {1, 2}
+EndianUtil.getShort(data, 0);                 // 0x0102
 ```
 
 ## 1.0.12 新增

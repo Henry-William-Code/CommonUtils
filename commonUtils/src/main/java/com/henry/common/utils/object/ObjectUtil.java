@@ -135,6 +135,27 @@ public class ObjectUtil {
     }
 
     /**
+     * 返回第一个 null 元素的下标。
+     * 没有 null 元素时返回 -1。values 本身为 null 或没有参数时返回 -1。
+     * 这时 null 表示数组本身，不是一个元素。{@code firstNullIndex((Object) null)} 返回 0。
+     * 不调用元素的方法。不修改 {@link #countNull(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 第一个 null 的下标；没有时返回 -1
+     */
+    public static int firstNullIndex(Object... values) {
+        if (values == null) {
+            return -1;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
      * 判断参数是否全部不是 null。
      * 任一元素为 null 时返回 false。全部元素都不是 null 时返回 true。
      * values 本身为 null，或没有参数（空数组）时返回 true。这是空集合上的全称命题。

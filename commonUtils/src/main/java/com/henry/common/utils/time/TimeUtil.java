@@ -772,6 +772,21 @@ public class TimeUtil {
         return (ordinal - 1) / 7 + 1;
     }
 
+    /**
+     * 返回 millis 所在 UTC 年的季度，范围是 1 到 4。
+     * 1 月到 3 月是 1，4 月到 6 月是 2，7 月到 9 月是 3，10 月到 12 月是 4。
+     * {@code 0} 是 1970-01-01，返回 1。{@code -1} 是 1969-12-31，返回 4。
+     * 日历与 {@link #dayOfUtcMonth(long)} 相同。不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #weekOfUtcYear(long)} 和 {@link #dayOfUtcMonth(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 1 到 4
+     */
+    public static int quarterOfUtcYear(long millis) {
+        int month = (int) civilFromUnixDay(utcDayIndex(millis))[1];
+        return (month - 1) / 3 + 1;
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

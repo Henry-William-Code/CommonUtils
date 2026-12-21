@@ -182,6 +182,22 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回 value 的相反数。
+     * {@code negateExact(0)} 是 0，{@code negateExact(-5)} 是 5。
+     * {@link Long#MIN_VALUE} 的相反数无法用 long 表示，抛出 {@link ArithmeticException}。
+     * 不调用 {@code Math.negateExact}。不修改 {@link #abs(long)}：绝对值溢出仍抛出 {@link IllegalArgumentException}。
+     *
+     * @param value 原值
+     * @return 相反数
+     */
+    public static long negateExact(long value) {
+        if (value == Long.MIN_VALUE) {
+            throw new ArithmeticException("long overflow");
+        }
+        return -value;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。
