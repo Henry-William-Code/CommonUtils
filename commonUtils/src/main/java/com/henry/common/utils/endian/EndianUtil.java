@@ -76,6 +76,25 @@ public class EndianUtil {
         data[offset + 1] = (byte) value;
     }
 
+    /**
+     * 从 data 的 offset 起读取 8 个字节，按大端解释成 long。
+     * 末字节是 1、其余是 0 时返回 1。最高字节是 {@code (byte) 0x80}、其余是 0 时返回 {@link Long#MIN_VALUE}。
+     * data 为 null，或 offset 小于 0，或剩余字节不足 8 个时抛出 {@link IllegalArgumentException}。
+     * 不修改 data。不修改 {@link #getInt(byte[], int)} 和 {@link #getShort(byte[], int)}。
+     *
+     * @param data   原数组，不能为 null
+     * @param offset 起始下标
+     * @return 大端 long
+     */
+    public static long getLong(byte[] data, int offset) {
+        check(data, offset, 8);
+        long value = 0L;
+        for (int i = 0; i < 8; i++) {
+            value = (value << 8) | (data[offset + i] & 0xffL);
+        }
+        return value;
+    }
+
     private static void check(byte[] data, int offset, int width) {
         if (data == null) {
             throw new IllegalArgumentException("array is null");

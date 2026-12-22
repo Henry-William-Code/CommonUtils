@@ -1,5 +1,7 @@
 package com.henry.common.utils.collection;
 
+import com.henry.common.utils.object.ObjectUtil;
+
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -389,5 +391,16 @@ public class CollectionUtilTest {
     @Test(expected = IllegalArgumentException.class)
     public void only_rejectsTwoElements() {
         CollectionUtil.only(Arrays.asList("a", "b"));
+    }
+
+    @Test
+    public void countNull_countsNullElements() {
+        assertEquals(0, CollectionUtil.countNull(null));
+        assertEquals(0, CollectionUtil.countNull(Collections.emptyList()));
+        List<String> data = Arrays.asList("a", null, null);
+        assertEquals(2, CollectionUtil.countNull(data));
+        assertEquals("a", data.get(0));
+        assertTrue(CollectionUtil.isEmpty((Collection<?>) null));
+        assertEquals(1, ObjectUtil.countNull("a", null));
     }
 }

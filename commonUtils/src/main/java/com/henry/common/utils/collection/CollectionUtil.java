@@ -444,4 +444,26 @@ public class CollectionUtil {
         }
         return list.get(0);
     }
+
+    /**
+     * 统计集合里的 null 元素个数。
+     * data 为 null 或空时返回 0。不修改 data。
+     * 不修改 {@link #isEmpty(Collection)}：{@code isEmpty(null)} 仍是 true。
+     * 这和 {@code ObjectUtil.countNull(Object...)} 不是同一个方法。
+     *
+     * @param data 允许为 null
+     * @return null 元素的个数
+     */
+    public static int countNull(Collection<?> data) {
+        if (data == null) {
+            return 0;
+        }
+        int count = 0;
+        for (Object value : data) {
+            if (value == null) {
+                count++;
+            }
+        }
+        return count;
+    }
 }

@@ -286,4 +286,20 @@ public class BytesUtilTest {
         assertArrayEquals(new byte[] {7}, BytesUtil.reverse(new byte[] {7}));
         assertArrayEquals(new byte[] {(byte) 0xff, 0x0f}, BytesUtil.xor(new byte[] {(byte) 0xff, 0x0f}, new byte[] {0, 0}));
     }
+
+    @Test
+    public void count_countsMatchingBytesAndKeepsInput() {
+        byte[] data = new byte[] {1, (byte) 0xff, 1};
+        assertEquals(2, BytesUtil.count(data, (byte) 1));
+        assertEquals(1, BytesUtil.count(data, (byte) -1));
+        assertEquals(0, BytesUtil.count(data, (byte) 2));
+        assertEquals(0, BytesUtil.count(new byte[0], (byte) 0));
+        assertEquals(1, data[0]);
+        assertNull(BytesUtil.reverse(null));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void count_rejectsNull() {
+        BytesUtil.count(null, (byte) 0);
+    }
 }

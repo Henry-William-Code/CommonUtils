@@ -1,5 +1,7 @@
 package com.henry.common.utils.interval;
 
+import com.henry.common.utils.calculate.MathematicsUtil;
+
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -49,5 +51,25 @@ public class IntervalUtilTest {
     @Test(expected = IllegalArgumentException.class)
     public void overlaps_rejectsReversedEnds() {
         IntervalUtil.overlaps(3L, 1L, 0L, 2L);
+    }
+
+    @Test
+    public void clamp_staysInsideTheHalfOpenInterval() {
+        assertEquals(5L, IntervalUtil.clamp(5L, 0L, 10L));
+        assertEquals(0L, IntervalUtil.clamp(-1L, 0L, 10L));
+        assertEquals(9L, IntervalUtil.clamp(10L, 0L, 10L));
+        assertEquals(0L, IntervalUtil.clamp(0L, 0L, 1L));
+        assertTrue(IntervalUtil.contains(5L, 0L, 10L));
+        assertEquals(5L, MathematicsUtil.clamp(5L, 0L, 10L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void clamp_rejectsEmptyInterval() {
+        IntervalUtil.clamp(0L, 1L, 1L);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void clamp_rejectsReversedEnds() {
+        IntervalUtil.clamp(0L, 2L, 1L);
     }
 }

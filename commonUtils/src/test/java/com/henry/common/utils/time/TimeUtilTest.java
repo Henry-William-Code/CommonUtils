@@ -768,6 +768,16 @@ public class TimeUtilTest {
     }
 
     @Test
+    public void millisOfUtcSecond_usesFloorSecondBoundary() {
+        assertEquals(0, TimeUtil.millisOfUtcSecond(0L));
+        assertEquals(999, TimeUtil.millisOfUtcSecond(999L));
+        assertEquals(0, TimeUtil.millisOfUtcSecond(1000L));
+        assertEquals(999, TimeUtil.millisOfUtcSecond(-1L));
+        assertEquals(0, TimeUtil.millisOfUtcSecond(-1000L));
+        assertEquals(0, TimeUtil.secondOfUtcMinute(0L));
+    }
+
+    @Test
     public void dayOfUtcWeek_usesIsoMondayAndFloorDay() {
         assertEquals(4, TimeUtil.dayOfUtcWeek(0L));
         assertEquals(5, TimeUtil.dayOfUtcWeek(86400000L));

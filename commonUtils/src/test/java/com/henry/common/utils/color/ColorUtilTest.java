@@ -203,4 +203,18 @@ public class ColorUtilTest {
         assertEquals(255, ColorUtil.red(0xFFFF0000));
         assertEquals(0, ColorUtil.grayscale(0));
     }
+
+    @Test
+    public void withRed_replacesOnlyRed() {
+        assertEquals(0x8001CDEF, ColorUtil.withRed(0x80ABCDEF, 1));
+        assertEquals(0x00FF0000, ColorUtil.withRed(0, 255));
+        assertEquals(1, ColorUtil.red(ColorUtil.withRed(0x80ABCDEF, 1)));
+        assertEquals(0xCD, ColorUtil.green(ColorUtil.withRed(0x80ABCDEF, 1)));
+        assertEquals(0x00FFFFFF, ColorUtil.invert(0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void withRed_rejectsOutOfRange() {
+        ColorUtil.withRed(0, 256);
+    }
 }

@@ -198,6 +198,25 @@ public class MathematicsUtil {
     }
 
     /**
+     * 判断 divisor 能否整除 dividend。
+     * {@code divides(2, 4)} 和 {@code divides(-2, 4)} 返回 true，{@code divides(3, 4)} 返回 false。
+     * {@code divides(1, 0)} 返回 true。{@code divides(-1, Long.MIN_VALUE)} 返回 true。
+     * divisor 为 0 时抛出 {@link IllegalArgumentException}。
+     * 不使用会在 {@code Long.MIN_VALUE / -1} 上抛异常的 {@code %}。
+     * 不修改 {@link #negateExact(long)}。
+     *
+     * @param divisor  除数，不能为 0
+     * @param dividend 被除数
+     * @return 能整除时返回 true
+     */
+    public static boolean divides(long divisor, long dividend) {
+        if (divisor == 0L) {
+            throw new IllegalArgumentException("divisor is zero");
+        }
+        return BigInteger.valueOf(dividend).remainder(BigInteger.valueOf(divisor).abs()).signum() == 0;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

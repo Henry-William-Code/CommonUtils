@@ -728,6 +728,24 @@ public class TimeUtil {
     }
 
     /**
+     * 返回 millis 在所在 UTC 秒内的毫秒，范围是 0 到 999。
+     * 秒界与 {@link #secondOfUtcMinute(long)} 相同，是 floor，不是向 0 截断。
+     * {@code 0} 返回 0，{@code 999} 返回 999，{@code 1000} 返回 0，{@code -1} 返回 999。
+     * 不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #secondOfUtcMinute(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 0 到 999 的毫秒
+     */
+    public static int millisOfUtcSecond(long millis) {
+        long remainder = millis % 1000L;
+        if (millis < 0L && remainder != 0L) {
+            remainder += 1000L;
+        }
+        return (int) remainder;
+    }
+
+    /**
      * 返回 millis 所在 UTC 日的 ISO 星期，周一是 1，周日是 7。
      * 1970-01-01 是周四，因此 {@code dayOfUtcWeek(0)} 是 4。
      * 日界与 {@link #dayOfUtcMonth(long)} 相同，是 floor，不是向 0 截断。{@code -1} 仍是周三，返回 3。

@@ -375,4 +375,19 @@ public class MathematicsUtilTest {
     public void negateExact_rejectsMinValue() {
         MathematicsUtil.negateExact(Long.MIN_VALUE);
     }
+
+    @Test
+    public void divides_usesExactRemainder() {
+        assertTrue(MathematicsUtil.divides(2L, 4L));
+        assertTrue(MathematicsUtil.divides(-2L, 4L));
+        assertFalse(MathematicsUtil.divides(3L, 4L));
+        assertTrue(MathematicsUtil.divides(1L, 0L));
+        assertTrue(MathematicsUtil.divides(-1L, Long.MIN_VALUE));
+        assertEquals(0L, MathematicsUtil.negateExact(0L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void divides_rejectsZeroDivisor() {
+        MathematicsUtil.divides(0L, 1L);
+    }
 }

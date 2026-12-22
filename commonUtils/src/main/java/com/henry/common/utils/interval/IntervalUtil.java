@@ -67,4 +67,32 @@ public class IntervalUtil {
         long end = leftEnd < rightEnd ? leftEnd : rightEnd;
         return start < end;
     }
+
+    /**
+     * 把 value 收进半开区间。
+     * 小于 startInclusive 时返回 startInclusive。大于等于 endExclusive 时返回 endExclusive - 1。
+     * 空区间，或上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 这与 {@code MathematicsUtil.clamp} 的闭区间不同。
+     * 不修改 {@link #contains(long, long, long)} 和 {@link #overlaps(long, long, long, long)}。
+     *
+     * @param value          原值
+     * @param startInclusive 下界，包含
+     * @param endExclusive   上界，不包含
+     * @return 落在区间内的值
+     */
+    public static long clamp(long value, long startInclusive, long endExclusive) {
+        if (endExclusive < startInclusive) {
+            throw new IllegalArgumentException("end is before start");
+        }
+        if (endExclusive == startInclusive) {
+            throw new IllegalArgumentException("interval is empty");
+        }
+        if (value < startInclusive) {
+            return startInclusive;
+        }
+        if (value >= endExclusive) {
+            return endExclusive - 1L;
+        }
+        return value;
+    }
 }

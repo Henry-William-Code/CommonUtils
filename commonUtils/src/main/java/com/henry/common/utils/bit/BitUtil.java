@@ -137,6 +137,19 @@ public class BitUtil {
         return (value >>> shift) | (value << (64 - shift));
     }
 
+    /**
+     * 返回 value 里 1 的个数，范围是 0 到 64。
+     * {@code bitCount(0)} 是 0，{@code bitCount(1)} 是 1，{@code bitCount(-1)} 是 64。
+     * {@code bitCount(Long.MIN_VALUE)} 是 1。不抛异常。
+     * 不修改 {@link #rotateRight(long, int)} 和 {@link #testBit(long, int)}。
+     *
+     * @param value 原值
+     * @return 1 的个数
+     */
+    public static int bitCount(long value) {
+        return Long.bitCount(value);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

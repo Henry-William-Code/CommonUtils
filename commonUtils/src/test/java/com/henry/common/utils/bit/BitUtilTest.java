@@ -110,4 +110,14 @@ public class BitUtilTest {
         assertEquals(2L, BitUtil.rotateRight(1L, -1));
         assertEquals(2L, BitUtil.rotateLeft(1L, 1));
     }
+
+    @Test
+    public void bitCount_countsSetBits() {
+        assertEquals(0, BitUtil.bitCount(0L));
+        assertEquals(1, BitUtil.bitCount(1L));
+        assertEquals(1, BitUtil.bitCount(Long.MIN_VALUE));
+        assertEquals(64, BitUtil.bitCount(-1L));
+        assertEquals(2, BitUtil.bitCount(3L));
+        assertEquals(Long.MIN_VALUE, BitUtil.rotateRight(1L, 1));
+    }
 }

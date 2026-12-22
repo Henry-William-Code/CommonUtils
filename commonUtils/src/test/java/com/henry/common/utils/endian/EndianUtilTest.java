@@ -74,4 +74,20 @@ public class EndianUtilTest {
     public void putShort_rejectsShortTail() {
         EndianUtil.putShort(new byte[] {1}, 0, (short) 1);
     }
+
+    @Test
+    public void getLong_readsBigEndian() {
+        assertEquals(1L, EndianUtil.getLong(new byte[] {0, 0, 0, 0, 0, 0, 0, 1}, 0));
+        assertEquals(Long.MIN_VALUE, EndianUtil.getLong(new byte[] {
+                (byte) 0x80, 0, 0, 0, 0, 0, 0, 0}, 0));
+        byte[] data = new byte[] {9, 0, 0, 0, 0, 0, 0, 0, 1};
+        assertEquals(1L, EndianUtil.getLong(data, 1));
+        assertEquals(9, data[0]);
+        assertEquals(1, EndianUtil.getInt(new byte[] {0, 0, 0, 1}, 0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getLong_rejectsShortTail() {
+        EndianUtil.getLong(new byte[] {1, 2, 3, 4, 5, 6, 7}, 0);
+    }
 }

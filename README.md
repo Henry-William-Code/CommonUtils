@@ -2,12 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.13`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
@@ -21,7 +22,7 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.13` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.13` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.13` 的任何一个 tag 调用。
 
 ## 依赖 1.0.13
 
@@ -44,6 +45,152 @@ dependencies {
 ```
 
 `1.0.13` 包含到「1.0.13 新增」为止的全部已发布方法。仍使用 `1.0.12` 的工程不能调用「1.0.13 新增」。
+
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil` 和该节的已有类新方法。
+
+## main 上尚未发布
+
+这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.13` 调用。`1.0.13` 已发布方法的签名和返回值没有改。
+
+这一节的目录：
+
+- 新类 `GridUtil`：`column`、`row`
+- 新类 `NewlineUtil`：`toLf`、`toCrlf`
+- `TimeUtil.millisOfUtcSecond`
+- `BitUtil.bitCount`
+- `ColorUtil.withRed`
+- `BytesUtil.count`
+- `MathematicsUtil.divides`
+- `CollectionUtil.countNull`
+- `IntervalUtil.clamp`
+- `EndianUtil.getLong`
+
+### 新类 GridUtil
+
+包名 `com.henry.common.utils.grid`。把从 0 开始的一维下标拆成行和列。类不能实例化。`1.0.13` 没有这个类。
+
+#### `int column(int index, int width)`
+
+返回列号，范围是 0 到 width - 1。`column(0, 3)` 是 0，`column(4, 3)` 是 1。index 小于 0，或 width 小于等于 0 时抛出 `IllegalArgumentException`。
+
+```java
+GridUtil.column(0, 3);  // 0
+GridUtil.column(4, 3);  // 1
+GridUtil.column(-1, 3); // IllegalArgumentException
+```
+
+#### `int row(int index, int width)`
+
+返回行号。`row(2, 3)` 是 0，`row(3, 3)` 是 1。拒绝规则与 `column` 相同。不改变 `column`。
+
+```java
+GridUtil.row(2, 3); // 0
+GridUtil.row(4, 3); // 1
+GridUtil.row(1, 0); // IllegalArgumentException
+```
+
+### 新类 NewlineUtil
+
+包名 `com.henry.common.utils.newline`。只统一 CR 和 LF，不改其他字符，也不 trim。类不能实例化。`1.0.13` 没有这个类。
+
+#### `String toLf(String text)`
+
+把 CR 和 CRLF 收成 LF。没有 CR 时返回原字符串。null 返回 null。
+
+```java
+NewlineUtil.toLf("a\r\nb"); // "a\nb"
+NewlineUtil.toLf("a\rb");   // "a\nb"
+NewlineUtil.toLf(null);     // null
+```
+
+#### `String toCrlf(String text)`
+
+把 CR、LF 和 CRLF 收成 CRLF。已经是 CRLF 的一段保持一对。没有 CR 或 LF 时返回原字符串。null 返回 null。不改变 `toLf`。
+
+```java
+NewlineUtil.toCrlf("a\nb");   // "a\r\nb"
+NewlineUtil.toCrlf("a\r\nb"); // "a\r\nb"
+NewlineUtil.toCrlf(null);     // null
+```
+
+### 已有类新增
+
+#### `int TimeUtil.millisOfUtcSecond(long millis)`
+
+返回该 UTC 秒内的毫秒，0 到 999。按 floor。`0` 是 0，`999` 是 999，`1000` 是 0，`-1` 是 999。不抛异常。不改变 `secondOfUtcMinute`。
+
+```java
+TimeUtil.millisOfUtcSecond(0L);    // 0
+TimeUtil.millisOfUtcSecond(999L);  // 999
+TimeUtil.millisOfUtcSecond(-1L);   // 999
+```
+
+#### `int BitUtil.bitCount(long value)`
+
+返回 1 的个数，0 到 64。`bitCount(0)` 是 0，`bitCount(-1)` 是 64，`bitCount(Long.MIN_VALUE)` 是 1。不抛异常。不改变 `rotateRight`。
+
+```java
+BitUtil.bitCount(0L);              // 0
+BitUtil.bitCount(-1L);             // 64
+BitUtil.bitCount(Long.MIN_VALUE);  // 1
+```
+
+#### `int ColorUtil.withRed(int color, int red)`
+
+替换红色，alpha、绿和蓝不变。red 只能是 0 到 255，否则抛出 `IllegalArgumentException`。`withRed(0x80ABCDEF, 1)` 是 `0x8001CDEF`。不改变 `red` 和 `invert`。
+
+```java
+ColorUtil.withRed(0x80ABCDEF, 1); // 0x8001CDEF
+ColorUtil.withRed(0, 256);        // IllegalArgumentException
+```
+
+#### `int BytesUtil.count(byte[] data, byte value)`
+
+统计相等字节的个数。null 抛出 `IllegalArgumentException`。空数组返回 0。`(byte) 0xff` 与 `(byte) -1` 相等。不修改原数组。不改变 `reverse`。
+
+```java
+BytesUtil.count(new byte[] {1, 1, 2}, (byte) 1); // 2
+BytesUtil.count(new byte[0], (byte) 0);          // 0
+BytesUtil.count(null, (byte) 0);                 // IllegalArgumentException
+```
+
+#### `boolean MathematicsUtil.divides(long divisor, long dividend)`
+
+divisor 能整除 dividend 时返回 true。`divides(2, 4)` 和 `divides(-2, 4)` 为 true，`divides(3, 4)` 为 false，`divides(1, 0)` 为 true。`divides(-1, Long.MIN_VALUE)` 为 true。divisor 为 0 抛出 `IllegalArgumentException`。不使用会在 `Long.MIN_VALUE / -1` 上抛异常的 `%`。不改变 `negateExact`。
+
+```java
+MathematicsUtil.divides(2L, 4L);                 // true
+MathematicsUtil.divides(-1L, Long.MIN_VALUE);    // true
+MathematicsUtil.divides(0L, 1L);                 // IllegalArgumentException
+```
+
+#### `int CollectionUtil.countNull(Collection<?> data)`
+
+统计集合里的 null 元素。data 为 null 或空时返回 0。不修改集合。`isEmpty(null)` 仍是 true。这和 `ObjectUtil.countNull(Object...)` 不是同一个方法。
+
+```java
+CollectionUtil.countNull(null);                          // 0
+CollectionUtil.countNull(Arrays.asList("a", null));      // 1
+```
+
+#### `long IntervalUtil.clamp(long value, long startInclusive, long endExclusive)`
+
+把 value 收进半开区间。小于下界时返回下界，大于等于上界时返回上界减 1。空区间或上界小于下界时抛出 `IllegalArgumentException`，不交换边界。这与 `MathematicsUtil.clamp` 的闭区间不同。不改变 `contains`。
+
+```java
+IntervalUtil.clamp(5L, 0L, 10L);  // 5
+IntervalUtil.clamp(10L, 0L, 10L); // 9
+IntervalUtil.clamp(0L, 1L, 1L);   // IllegalArgumentException
+```
+
+#### `long EndianUtil.getLong(byte[] data, int offset)`
+
+从 offset 起读 8 个字节，按大端解释成 long。末字节是 1、其余是 0 时返回 1。最高字节是 `(byte) 0x80`、其余是 0 时返回 `Long.MIN_VALUE`。null、负偏移或剩余不足 8 字节时抛出 `IllegalArgumentException`。不修改数组。不改变 `getInt`。
+
+```java
+EndianUtil.getLong(new byte[] {0, 0, 0, 0, 0, 0, 0, 1}, 0); // 1
+EndianUtil.getLong(new byte[] {1, 2, 3, 4, 5, 6, 7}, 0);    // IllegalArgumentException
+```
 
 ## 1.0.13 新增
 

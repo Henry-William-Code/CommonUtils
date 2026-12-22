@@ -345,4 +345,27 @@ public class BytesUtil {
         }
         return out;
     }
+
+    /**
+     * 统计 byte 数组里等于 value 的元素个数。
+     * data 为 null 时抛出 {@link IllegalArgumentException}。空数组返回 0。
+     * {@code (byte) 0xff} 与 {@code (byte) -1} 相等。不修改 data。
+     * 不修改 {@link #reverse(byte[])}。
+     *
+     * @param data  原数组，不能为 null
+     * @param value 要统计的字节
+     * @return 相等元素的个数
+     */
+    public static int count(byte[] data, byte value) {
+        if (data == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        int count = 0;
+        for (int i = 0; i < data.length; i++) {
+            if (data[i] == value) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
