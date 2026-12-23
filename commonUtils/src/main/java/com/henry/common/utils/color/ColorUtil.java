@@ -206,6 +206,23 @@ public class ColorUtil {
         return (color & 0xFF00FFFF) | (red << 16);
     }
 
+    /**
+     * 替换绿色分量，alpha、红和蓝保持不变。
+     * green 只能是 0 到 255。超出范围抛出 {@link IllegalArgumentException}。
+     * {@code withGreen(0x80ABCDEF, 1)} 是 {@code 0x80AB01EF}。
+     * 不修改 {@link #green(int)}、{@link #withRed(int, int)} 和 {@link #withAlpha(int, int)}。
+     *
+     * @param color ARGB int
+     * @param green 0 到 255
+     * @return 替换绿色后的颜色
+     */
+    public static int withGreen(int color, int green) {
+        if (green < 0 || green > 255) {
+            throw new IllegalArgumentException("green is invalid");
+        }
+        return (color & 0xFFFF00FF) | (green << 8);
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

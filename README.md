@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
@@ -46,7 +46,7 @@ dependencies {
 
 `1.0.13` 包含到「1.0.13 新增」为止的全部已发布方法。仍使用 `1.0.12` 的工程不能调用「1.0.13 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -64,6 +64,16 @@ dependencies {
 - `CollectionUtil.countNull`
 - `IntervalUtil.clamp`
 - `EndianUtil.getLong`
+- 新类 `DisplayWidthUtil`：`width`、`isWide`
+- 新类 `StatsUtil`：`median`、`mode`
+- `TimeUtil.weekYear`
+- `BitUtil.evenParity`
+- `ColorUtil.withGreen`
+- `ArrayUtil.indexOfMin`
+- `BytesUtil.hamming`
+- `MathematicsUtil.isSquare`
+- `IntervalUtil.intersectionLength`
+- `EndianUtil.putLong`
 
 ### 新类 GridUtil
 
@@ -190,6 +200,134 @@ IntervalUtil.clamp(0L, 1L, 1L);   // IllegalArgumentException
 ```java
 EndianUtil.getLong(new byte[] {0, 0, 0, 0, 0, 0, 0, 1}, 0); // 1
 EndianUtil.getLong(new byte[] {1, 2, 3, 4, 5, 6, 7}, 0);    // IllegalArgumentException
+```
+
+### 新类 DisplayWidthUtil
+
+包名 `com.henry.common.utils.width`。按显示宽度估算字符串。宽字符占 2，组合记号和 C0/C1 控制符占 0，其余占 1。这是固定范围的近似，不是完整的 Unicode East Asian Width 表。类不能实例化。`1.0.13` 没有这个类。
+
+#### `int width(String text)`
+
+返回显示宽度。null 或空串返回 0。按码点计算。不成对的代理项按宽度 1，不抛异常。
+
+```java
+DisplayWidthUtil.width("ab");     // 2
+DisplayWidthUtil.width("中");     // 2
+DisplayWidthUtil.width("a中");    // 3
+DisplayWidthUtil.width("e\u0301"); // 1
+DisplayWidthUtil.width(null);     // 0
+```
+
+#### `boolean isWide(int codePoint)`
+
+宽字符返回 true。组合记号、控制符和超出 Unicode 范围的码点返回 false，不抛异常。不改变 `width`。
+
+```java
+DisplayWidthUtil.isWide('中'); // true
+DisplayWidthUtil.isWide('a');  // false
+DisplayWidthUtil.isWide(-1);   // false
+```
+
+### 新类 StatsUtil
+
+包名 `com.henry.common.utils.stats`。计算 int 数组的中位数和众数，不修改入参。类不能实例化。`1.0.13` 没有这个类。
+
+#### `int median(int[] data)`
+
+先复制再排序。奇数长度返回正中间。偶数长度返回较小的那个中间值，不做平均。`median({3, 1, 2})` 是 2，`median({4, 1, 3, 2})` 是 2。null 或空数组抛出 `IllegalArgumentException`。
+
+```java
+StatsUtil.median(new int[] {3, 1, 2});    // 2
+StatsUtil.median(new int[] {4, 1, 3, 2}); // 2
+StatsUtil.median(new int[0]);             // IllegalArgumentException
+```
+
+#### `int mode(int[] data)`
+
+返回出现次数最多的值。次数相同时返回较小的那个。`mode({1, 2, 2, 3})` 是 2，`mode({2, 1, 2, 1})` 是 1。null 或空数组抛出 `IllegalArgumentException`。不改变 `median`。
+
+```java
+StatsUtil.mode(new int[] {1, 2, 2, 3}); // 2
+StatsUtil.mode(new int[] {2, 1, 2, 1}); // 1
+```
+
+### 已有类新增
+
+#### `long TimeUtil.weekYear(long millis)`
+
+返回 ISO 周年，由该周的周四决定，可以和日历年不同。`weekYear(0)` 是 1970。`-1` 是 1969-12-31，周年仍是 1970。2021-01-01 的周年是 2020。不抛异常。不改变 `weekOfUtcYear`。
+
+```java
+TimeUtil.weekYear(0L);                    // 1970
+TimeUtil.weekYear(-1L);                   // 1970
+TimeUtil.weekYear(18628L * 86400000L);    // 2020
+```
+
+#### `boolean BitUtil.evenParity(long value)`
+
+1 的个数为偶数时返回 true。`evenParity(0)` 和 `evenParity(3)` 为 true，`evenParity(1)` 为 false，`evenParity(-1)` 为 true。不抛异常。不改变 `bitCount`。
+
+```java
+BitUtil.evenParity(0L); // true
+BitUtil.evenParity(1L); // false
+BitUtil.evenParity(3L); // true
+```
+
+#### `int ColorUtil.withGreen(int color, int green)`
+
+替换绿色，alpha、红和蓝不变。green 只能是 0 到 255，否则抛出 `IllegalArgumentException`。`withGreen(0x80ABCDEF, 1)` 是 `0x80AB01EF`。不改变 `withRed`。
+
+```java
+ColorUtil.withGreen(0x80ABCDEF, 1); // 0x80AB01EF
+ColorUtil.withGreen(0, -1);         // IllegalArgumentException
+```
+
+#### `int ArrayUtil.indexOfMin(int[] data)`
+
+返回第一个最小值的下标。`indexOfMin({3, 1, 1})` 是 1。null 或空数组抛出 `IllegalArgumentException`。不修改原数组。不改变 `min`。
+
+```java
+ArrayUtil.indexOfMin(new int[] {3, 1, 1}); // 1
+ArrayUtil.indexOfMin(new int[0]);          // IllegalArgumentException
+```
+
+#### `int BytesUtil.hamming(byte[] left, byte[] right)`
+
+返回等长数组中不同字节的个数。这是普通比较。`(byte) 0xff` 与 `(byte) -1` 相同。null 或长度不同抛出 `IllegalArgumentException`。两个空数组返回 0。不修改入参。不改变 `equals`。
+
+```java
+BytesUtil.hamming(new byte[] {1, 2, 3}, new byte[] {1, 9, 8}); // 2
+BytesUtil.hamming(new byte[] {1}, new byte[] {1, 2});          // IllegalArgumentException
+```
+
+#### `boolean MathematicsUtil.isSquare(long value)`
+
+完全平方数返回 true。0 和 1 为 true，负数和 2 为 false。`Long.MAX_VALUE` 为 false。不抛异常。不改变 `divides`。
+
+```java
+MathematicsUtil.isSquare(9L);  // true
+MathematicsUtil.isSquare(2L);  // false
+MathematicsUtil.isSquare(-1L); // false
+```
+
+#### `long IntervalUtil.intersectionLength(long leftStart, long leftEnd, long rightStart, long rightEnd)`
+
+返回两个半开区间重叠部分的长度。没有公共点时返回 0，包括端点相接和空区间。上界小于下界时抛出 `IllegalArgumentException`。重叠长度超出 long 时抛出 `ArithmeticException`。不改变 `overlaps`。
+
+```java
+IntervalUtil.intersectionLength(0L, 5L, 3L, 8L); // 2
+IntervalUtil.intersectionLength(0L, 2L, 2L, 4L); // 0
+IntervalUtil.intersectionLength(2L, 1L, 0L, 2L); // IllegalArgumentException
+```
+
+#### `void EndianUtil.putLong(byte[] data, int offset, long value)`
+
+按大端写入 8 个字节。`1` 写成末字节 1、其余 0。`Long.MIN_VALUE` 写成 `80` 后面 7 个 0。null 或越界时抛出 `IllegalArgumentException`，不写入部分字节。不改变 `getLong` 的读取规则。
+
+```java
+byte[] data = new byte[8];
+EndianUtil.putLong(data, 0, 1L); // 末字节是 1
+EndianUtil.getLong(data, 0);     // 1
 ```
 
 ## 1.0.13 新增

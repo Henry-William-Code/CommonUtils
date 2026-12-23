@@ -407,4 +407,23 @@ public class ArrayUtilTest {
     public void count_rejectsNull() {
         ArrayUtil.count(null, 0);
     }
+
+    @Test
+    public void indexOfMin_returnsTheLeftmostMinimum() {
+        int[] data = new int[] {3, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        assertEquals(1, ArrayUtil.indexOfMin(data));
+        assertEquals(3, data[0]);
+        assertEquals(0, ArrayUtil.indexOfMin(new int[] {7}));
+        assertEquals(Integer.MIN_VALUE, ArrayUtil.min(data));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void indexOfMin_rejectsNull() {
+        ArrayUtil.indexOfMin(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void indexOfMin_rejectsEmpty() {
+        ArrayUtil.indexOfMin(new int[0]);
+    }
 }

@@ -120,4 +120,14 @@ public class BitUtilTest {
         assertEquals(2, BitUtil.bitCount(3L));
         assertEquals(Long.MIN_VALUE, BitUtil.rotateRight(1L, 1));
     }
+
+    @Test
+    public void evenParity_isTrueForAnEvenBitCount() {
+        assertTrue(BitUtil.evenParity(0L));
+        assertFalse(BitUtil.evenParity(1L));
+        assertTrue(BitUtil.evenParity(3L));
+        assertTrue(BitUtil.evenParity(-1L));
+        assertFalse(BitUtil.evenParity(Long.MIN_VALUE));
+        assertEquals(2, BitUtil.bitCount(3L));
+    }
 }

@@ -72,4 +72,24 @@ public class IntervalUtilTest {
     public void clamp_rejectsReversedEnds() {
         IntervalUtil.clamp(0L, 2L, 1L);
     }
+
+    @Test
+    public void intersectionLength_isZeroWhenIntervalsOnlyTouch() {
+        assertEquals(2L, IntervalUtil.intersectionLength(0L, 5L, 3L, 8L));
+        assertEquals(0L, IntervalUtil.intersectionLength(0L, 2L, 2L, 4L));
+        assertEquals(0L, IntervalUtil.intersectionLength(1L, 1L, 0L, 4L));
+        assertEquals(1L, IntervalUtil.intersectionLength(Long.MIN_VALUE, Long.MAX_VALUE, 0L, 1L));
+        assertTrue(IntervalUtil.overlaps(0L, 5L, 3L, 8L));
+        assertEquals(9L, IntervalUtil.clamp(10L, 0L, 10L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void intersectionLength_rejectsReversedEnds() {
+        IntervalUtil.intersectionLength(2L, 1L, 0L, 2L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void intersectionLength_rejectsOverflow() {
+        IntervalUtil.intersectionLength(Long.MIN_VALUE, Long.MAX_VALUE, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
 }

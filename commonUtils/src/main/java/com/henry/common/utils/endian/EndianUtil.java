@@ -95,6 +95,23 @@ public class EndianUtil {
         return value;
     }
 
+    /**
+     * 把 value 按大端写入 data 的 offset 起的 8 个字节。
+     * {@code 1} 写成末字节 1、其余 0。{@code Long.MIN_VALUE} 写成 {@code 80} 后面 7 个 0。
+     * data 为 null，或 offset 越界时抛出 {@link IllegalArgumentException}，不写入部分字节。
+     * 不修改 {@link #getLong(byte[], int)} 的读取规则。
+     *
+     * @param data   目标数组，不能为 null
+     * @param offset 起始下标
+     * @param value  要写入的 long
+     */
+    public static void putLong(byte[] data, int offset, long value) {
+        check(data, offset, 8);
+        for (int i = 0; i < 8; i++) {
+            data[offset + i] = (byte) (value >>> (56 - 8 * i));
+        }
+    }
+
     private static void check(byte[] data, int offset, int width) {
         if (data == null) {
             throw new IllegalArgumentException("array is null");

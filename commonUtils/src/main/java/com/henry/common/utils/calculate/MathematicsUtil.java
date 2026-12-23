@@ -217,6 +217,38 @@ public class MathematicsUtil {
     }
 
     /**
+     * 判断 value 是不是完全平方数。
+     * 0 和 1 返回 true。负数返回 false。{@code isSquare(4)} 返回 true，{@code isSquare(2)} 返回 false。
+     * {@code Long.MAX_VALUE} 返回 false。不抛异常。
+     * 不修改 {@link #divides(long, long)}。
+     *
+     * @param value 原值
+     * @return 完全平方数时返回 true
+     */
+    public static boolean isSquare(long value) {
+        if (value < 0L) {
+            return false;
+        }
+        if (value < 2L) {
+            return true;
+        }
+        long low = 1L;
+        long high = 3037000499L;
+        while (low <= high) {
+            long mid = (low + high) >>> 1;
+            if (mid <= value / mid) {
+                if (mid * mid == value) {
+                    return true;
+                }
+                low = mid + 1L;
+            } else {
+                high = mid - 1L;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

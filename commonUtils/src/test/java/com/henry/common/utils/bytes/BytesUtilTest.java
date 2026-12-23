@@ -302,4 +302,25 @@ public class BytesUtilTest {
     public void count_rejectsNull() {
         BytesUtil.count(null, (byte) 0);
     }
+
+    @Test
+    public void hamming_countsDifferingBytes() {
+        assertEquals(0, BytesUtil.hamming(new byte[0], new byte[0]));
+        assertEquals(0, BytesUtil.hamming(new byte[] {(byte) 0xff}, new byte[] {(byte) -1}));
+        assertEquals(2, BytesUtil.hamming(new byte[] {1, 2, 3}, new byte[] {1, 9, 8}));
+        byte[] left = new byte[] {1, 2};
+        assertEquals(1, BytesUtil.hamming(left, new byte[] {1, 3}));
+        assertEquals(1, left[0]);
+        assertTrue(BytesUtil.equals(left, new byte[] {1, 2}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void hamming_rejectsNull() {
+        BytesUtil.hamming(null, new byte[] {1});
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void hamming_rejectsDifferentLengths() {
+        BytesUtil.hamming(new byte[] {1}, new byte[] {1, 2});
+    }
 }

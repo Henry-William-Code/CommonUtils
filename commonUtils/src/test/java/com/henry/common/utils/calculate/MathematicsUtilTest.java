@@ -390,4 +390,17 @@ public class MathematicsUtilTest {
     public void divides_rejectsZeroDivisor() {
         MathematicsUtil.divides(0L, 1L);
     }
+
+    @Test
+    public void isSquare_acceptsPerfectSquares() {
+        assertTrue(MathematicsUtil.isSquare(0L));
+        assertTrue(MathematicsUtil.isSquare(1L));
+        assertTrue(MathematicsUtil.isSquare(4L));
+        assertTrue(MathematicsUtil.isSquare(9L));
+        assertTrue(MathematicsUtil.isSquare(9223372030926249001L));
+        assertFalse(MathematicsUtil.isSquare(2L));
+        assertFalse(MathematicsUtil.isSquare(-1L));
+        assertFalse(MathematicsUtil.isSquare(Long.MAX_VALUE));
+        assertTrue(MathematicsUtil.divides(2L, 4L));
+    }
 }

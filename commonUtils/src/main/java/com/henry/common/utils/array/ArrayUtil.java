@@ -493,4 +493,26 @@ public class ArrayUtil {
         }
         return out;
     }
+
+    /**
+     * 返回第一个最小值的下标。
+     * 有多个最小值时返回最左边的那个。{@code indexOfMin(new int[] {3, 1, 1})} 是 1。
+     * data 为 null 或长度为 0 时抛出 {@link IllegalArgumentException}。不修改 data。
+     * 不修改 {@link #min(int[])}。
+     *
+     * @param data 原数组，不能为 null 或空
+     * @return 最小值的下标
+     */
+    public static int indexOfMin(int[] data) {
+        if (data == null || data.length == 0) {
+            throw new IllegalArgumentException("array is empty");
+        }
+        int best = 0;
+        for (int i = 1; i < data.length; i++) {
+            if (data[i] < data[best]) {
+                best = i;
+            }
+        }
+        return best;
+    }
 }

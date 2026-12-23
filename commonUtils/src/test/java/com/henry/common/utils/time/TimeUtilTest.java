@@ -812,6 +812,16 @@ public class TimeUtilTest {
         assertEquals(1, TimeUtil.weekOfUtcYear(0L));
     }
 
+    @Test
+    public void weekYear_usesTheThursdayOfTheWeek() {
+        assertEquals(1970L, TimeUtil.weekYear(0L));
+        assertEquals(1970L, TimeUtil.weekYear(-1L));
+        assertEquals(1970L, TimeUtil.weekYear(-86400000L));
+        assertEquals(2020L, TimeUtil.weekYear(18628L * 86400000L));
+        assertEquals(53, TimeUtil.weekOfUtcYear(18628L * 86400000L));
+        assertEquals(1, TimeUtil.quarterOfUtcYear(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

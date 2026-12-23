@@ -150,6 +150,19 @@ public class BitUtil {
         return Long.bitCount(value);
     }
 
+    /**
+     * 判断 value 里 1 的个数是不是偶数。
+     * {@code evenParity(0)} 和 {@code evenParity(3)} 返回 true。{@code evenParity(1)} 返回 false。
+     * {@code evenParity(-1)} 返回 true，因为 64 是偶数。不抛异常。
+     * 不修改 {@link #bitCount(long)}。
+     *
+     * @param value 原值
+     * @return 1 的个数为偶数时返回 true
+     */
+    public static boolean evenParity(long value) {
+        return (Long.bitCount(value) & 1) == 0;
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

@@ -805,6 +805,23 @@ public class TimeUtil {
         return (month - 1) / 3 + 1;
     }
 
+    /**
+     * 返回 millis 所在 ISO 周的周年。
+     * 周年由该周的周四决定，因此可以和日历年不同。
+     * {@code weekYear(0)} 是 1970。{@code -1} 是 1969-12-31，这一周的周四是 1970-01-01，所以返回 1970。
+     * 2021-01-01 的周年是 2020。日界与 {@link #weekOfUtcYear(long)} 相同。不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #weekOfUtcYear(long)} 和 {@link #quarterOfUtcYear(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return ISO 周年
+     */
+    public static long weekYear(long millis) {
+        long day = utcDayIndex(millis);
+        int weekday = dayOfUtcWeek(millis);
+        long thursday = day + (4L - weekday);
+        return civilFromUnixDay(thursday)[0];
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

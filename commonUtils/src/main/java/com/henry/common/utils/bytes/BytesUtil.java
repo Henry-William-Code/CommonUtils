@@ -368,4 +368,31 @@ public class BytesUtil {
         }
         return count;
     }
+
+    /**
+     * 返回两个等长 byte 数组中不同字节的个数。
+     * 这是普通比较，不是密码学比较。{@code (byte) 0xff} 与 {@code (byte) -1} 相同。
+     * 任一边为 null，或两边长度不同时抛出 {@link IllegalArgumentException}。
+     * 两边都是空数组时返回 0。不修改入参。
+     * 不修改 {@link #equals(byte[], byte[])} 和 {@link #count(byte[], byte)}。
+     *
+     * @param left  左数组，不能为 null
+     * @param right 右数组，不能为 null
+     * @return 不同字节的个数
+     */
+    public static int hamming(byte[] left, byte[] right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        if (left.length != right.length) {
+            throw new IllegalArgumentException("array lengths differ");
+        }
+        int distance = 0;
+        for (int i = 0; i < left.length; i++) {
+            if (left[i] != right[i]) {
+                distance++;
+            }
+        }
+        return distance;
+    }
 }

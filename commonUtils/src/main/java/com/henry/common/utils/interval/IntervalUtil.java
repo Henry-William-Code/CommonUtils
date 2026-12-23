@@ -95,4 +95,29 @@ public class IntervalUtil {
         }
         return value;
     }
+
+    /**
+     * 返回两个半开区间重叠部分的长度。
+     * 没有公共点时返回 0，包括只在端点相接和空区间。
+     * 任一边的上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 重叠长度无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #overlaps(long, long, long, long)} 和 {@link #clamp(long, long, long)}。
+     *
+     * @param leftStart  左下界，包含
+     * @param leftEnd    左上界，不包含
+     * @param rightStart 右下界，包含
+     * @param rightEnd   右上界，不包含
+     * @return 重叠长度；没有重叠时返回 0
+     */
+    public static long intersectionLength(long leftStart, long leftEnd, long rightStart, long rightEnd) {
+        if (leftEnd < leftStart || rightEnd < rightStart) {
+            throw new IllegalArgumentException("end is before start");
+        }
+        long start = leftStart > rightStart ? leftStart : rightStart;
+        long end = leftEnd < rightEnd ? leftEnd : rightEnd;
+        if (start >= end) {
+            return 0L;
+        }
+        return length(start, end);
+    }
 }
