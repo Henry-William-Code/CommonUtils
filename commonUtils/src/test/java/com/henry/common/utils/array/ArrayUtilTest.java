@@ -426,4 +426,23 @@ public class ArrayUtilTest {
     public void indexOfMin_rejectsEmpty() {
         ArrayUtil.indexOfMin(new int[0]);
     }
+
+    @Test
+    public void indexOfMax_returnsTheLeftmostMaximum() {
+        int[] data = new int[] {1, Integer.MAX_VALUE, Integer.MAX_VALUE};
+        assertEquals(1, ArrayUtil.indexOfMax(data));
+        assertEquals(1, data[0]);
+        assertEquals(0, ArrayUtil.indexOfMax(new int[] {7}));
+        assertEquals(1, ArrayUtil.indexOfMin(new int[] {3, 1, 1}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void indexOfMax_rejectsNull() {
+        ArrayUtil.indexOfMax(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void indexOfMax_rejectsEmpty() {
+        ArrayUtil.indexOfMax(new int[0]);
+    }
 }

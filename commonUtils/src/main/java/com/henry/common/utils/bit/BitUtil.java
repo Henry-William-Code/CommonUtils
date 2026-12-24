@@ -163,6 +163,19 @@ public class BitUtil {
         return (Long.bitCount(value) & 1) == 0;
     }
 
+    /**
+     * 返回从最高位起连续 0 的个数，范围是 0 到 64。
+     * {@code leadingZeros(0)} 是 64，{@code leadingZeros(1)} 是 63，{@code leadingZeros(-1)} 是 0。
+     * {@code leadingZeros(Long.MIN_VALUE)} 是 0。不抛异常。
+     * 不修改 {@link #highestSetBit(long)} 和 {@link #evenParity(long)}。
+     *
+     * @param value 原值
+     * @return 前导零的个数
+     */
+    public static int leadingZeros(long value) {
+        return Long.numberOfLeadingZeros(value);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

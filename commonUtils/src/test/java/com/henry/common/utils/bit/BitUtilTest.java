@@ -130,4 +130,14 @@ public class BitUtilTest {
         assertFalse(BitUtil.evenParity(Long.MIN_VALUE));
         assertEquals(2, BitUtil.bitCount(3L));
     }
+
+    @Test
+    public void leadingZeros_countsFromTheHighBit() {
+        assertEquals(64, BitUtil.leadingZeros(0L));
+        assertEquals(63, BitUtil.leadingZeros(1L));
+        assertEquals(0, BitUtil.leadingZeros(-1L));
+        assertEquals(0, BitUtil.leadingZeros(Long.MIN_VALUE));
+        assertEquals(62, BitUtil.leadingZeros(2L));
+        assertTrue(BitUtil.evenParity(0L));
+    }
 }

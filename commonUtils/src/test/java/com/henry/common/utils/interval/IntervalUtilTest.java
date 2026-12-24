@@ -92,4 +92,20 @@ public class IntervalUtilTest {
     public void intersectionLength_rejectsOverflow() {
         IntervalUtil.intersectionLength(Long.MIN_VALUE, Long.MAX_VALUE, Long.MIN_VALUE, Long.MAX_VALUE);
     }
+
+    @Test
+    public void containsInterval_requiresTheInnerRangeToFit() {
+        assertTrue(IntervalUtil.containsInterval(0L, 10L, 2L, 5L));
+        assertTrue(IntervalUtil.containsInterval(0L, 10L, 0L, 10L));
+        assertFalse(IntervalUtil.containsInterval(0L, 10L, 2L, 11L));
+        assertTrue(IntervalUtil.containsInterval(0L, 10L, 0L, 0L));
+        assertFalse(IntervalUtil.containsInterval(0L, 10L, 10L, 10L));
+        assertTrue(IntervalUtil.contains(2L, 0L, 10L));
+        assertEquals(2L, IntervalUtil.intersectionLength(0L, 5L, 3L, 8L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void containsInterval_rejectsReversedEnds() {
+        IntervalUtil.containsInterval(0L, 10L, 5L, 2L);
+    }
 }

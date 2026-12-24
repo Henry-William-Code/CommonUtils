@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`）、`TimeOfDayUtil`（包 `com.henry.common.utils.clock`）、`EditDistanceUtil`（包 `com.henry.common.utils.edit`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`、`TimeUtil.secondOfUtcDay`、`BitUtil.leadingZeros`、`ColorUtil.withBlue`、`ArrayUtil.indexOfMax`、`MathematicsUtil.absDiff`、`IntervalUtil.containsInterval`、`FractionUtil.add`、`RectUtil.width`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
@@ -46,7 +46,7 @@ dependencies {
 
 `1.0.13` 包含到「1.0.13 新增」为止的全部已发布方法。仍使用 `1.0.12` 的工程不能调用「1.0.13 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -74,6 +74,16 @@ dependencies {
 - `MathematicsUtil.isSquare`
 - `IntervalUtil.intersectionLength`
 - `EndianUtil.putLong`
+- 新类 `TimeOfDayUtil`：`isValid`、`toSecondOfDay`
+- 新类 `EditDistanceUtil`：`distance`、`within`
+- `TimeUtil.secondOfUtcDay`
+- `BitUtil.leadingZeros`
+- `ColorUtil.withBlue`
+- `ArrayUtil.indexOfMax`
+- `MathematicsUtil.absDiff`
+- `IntervalUtil.containsInterval`
+- `FractionUtil.add`
+- `RectUtil.width`
 
 ### 新类 GridUtil
 
@@ -328,6 +338,136 @@ IntervalUtil.intersectionLength(2L, 1L, 0L, 2L); // IllegalArgumentException
 byte[] data = new byte[8];
 EndianUtil.putLong(data, 0, 1L); // 末字节是 1
 EndianUtil.getLong(data, 0);     // 1
+```
+
+### 新类 TimeOfDayUtil
+
+包名 `com.henry.common.utils.clock`。判断一天内的时分秒，并换成从 00:00:00 起的秒数。小时 0 到 23，分和秒 0 到 59。类不能实例化。`1.0.13` 没有这个类。
+
+#### `boolean isValid(int hour, int minute, int second)`
+
+时分秒落在一天之内时返回 true。小时必须是 0 到 23，分和秒必须是 0 到 59。超出范围返回 false，不抛异常。
+
+```java
+TimeOfDayUtil.isValid(0, 0, 0);    // true
+TimeOfDayUtil.isValid(23, 59, 59); // true
+TimeOfDayUtil.isValid(24, 0, 0);   // false
+```
+
+#### `int toSecondOfDay(int hour, int minute, int second)`
+
+返回当天秒数，范围是 0 到 86399。`toSecondOfDay(1, 2, 3)` 是 3723。`isValid` 为 false 时抛出 `IllegalArgumentException`。不改变 `isValid`。
+
+```java
+TimeOfDayUtil.toSecondOfDay(1, 2, 3);    // 3723
+TimeOfDayUtil.toSecondOfDay(23, 59, 59); // 86399
+TimeOfDayUtil.toSecondOfDay(24, 0, 0);   // IllegalArgumentException
+```
+
+### 新类 EditDistanceUtil
+
+包名 `com.henry.common.utils.edit`。按 UTF-16 码元计算 Levenshtein 编辑距离。插入、删除、替换的代价都是 1。类不能实例化。`1.0.13` 没有这个类。
+
+#### `int distance(String left, String right)`
+
+返回把 left 改成 right 的最少编辑次数。`distance("kitten", "sitting")` 是 3。空串到 `abc` 是 3。相同文本是 0。任一边为 null 时抛出 `IllegalArgumentException`。
+
+```java
+EditDistanceUtil.distance("kitten", "sitting"); // 3
+EditDistanceUtil.distance("", "abc");           // 3
+EditDistanceUtil.distance(null, "a");           // IllegalArgumentException
+```
+
+#### `boolean within(String left, String right, int max)`
+
+编辑距离不超过 max 时返回 true。`within("a", "a", 0)` 为 true，`within("a", "b", 0)` 为 false。max 小于 0，或任一边为 null 时抛出 `IllegalArgumentException`。不改变 `distance`。
+
+```java
+EditDistanceUtil.within("a", "a", 0); // true
+EditDistanceUtil.within("a", "b", 0); // false
+EditDistanceUtil.within("a", "b", -1); // IllegalArgumentException
+```
+
+### 已有类新增
+
+#### `int TimeUtil.secondOfUtcDay(long millis)`
+
+返回 millis 在所在 UTC 日内的秒，范围是 0 到 86399。日界是 floor，不是向 0 截断。`0` 返回 0，`1000` 返回 1，`-1` 返回 86399。不抛出 `ArithmeticException`。不改变 `weekYear`。
+
+```java
+TimeUtil.secondOfUtcDay(0L);         // 0
+TimeUtil.secondOfUtcDay(1000L);      // 1
+TimeUtil.secondOfUtcDay(-1L);        // 86399
+```
+
+#### `int BitUtil.leadingZeros(long value)`
+
+返回从最高位起连续 0 的个数，范围是 0 到 64。`leadingZeros(0)` 是 64，`leadingZeros(1)` 是 63，`leadingZeros(-1)` 是 0。不抛异常。不改变 `evenParity`。
+
+```java
+BitUtil.leadingZeros(0L);  // 64
+BitUtil.leadingZeros(1L);  // 63
+BitUtil.leadingZeros(-1L); // 0
+```
+
+#### `int ColorUtil.withBlue(int color, int blue)`
+
+替换蓝色分量，alpha、红和绿保持不变。blue 只能是 0 到 255，否则抛出 `IllegalArgumentException`。`withBlue(0x80ABCDEF, 1)` 是 `0x80ABCD01`。不改变 `withGreen`。
+
+```java
+ColorUtil.withBlue(0x80ABCDEF, 1); // 0x80ABCD01
+ColorUtil.withBlue(0, 255);        // 0x000000FF
+ColorUtil.withBlue(0, 256);        // IllegalArgumentException
+```
+
+#### `int ArrayUtil.indexOfMax(int[] data)`
+
+返回第一个最大值的下标。有多个最大值时返回最左边的那个。`indexOfMax(new int[] {1, 3, 3})` 是 1。null 或空数组抛出 `IllegalArgumentException`。不修改 data。不改变 `indexOfMin`。
+
+```java
+ArrayUtil.indexOfMax(new int[] {1, 3, 3}); // 1
+ArrayUtil.indexOfMax(new int[] {7});      // 0
+ArrayUtil.indexOfMax(new int[0]);         // IllegalArgumentException
+```
+
+#### `long MathematicsUtil.absDiff(long left, long right)`
+
+返回两个 long 的绝对差。`absDiff(5, 2)` 和 `absDiff(2, 5)` 都是 3。差值无法用 long 表示时抛出 `ArithmeticException`，例如 `absDiff(Long.MIN_VALUE, Long.MAX_VALUE)`。不改变 `isSquare`。
+
+```java
+MathematicsUtil.absDiff(5L, 2L);                         // 3
+MathematicsUtil.absDiff(Long.MIN_VALUE, -1L);            // 9223372036854775807
+MathematicsUtil.absDiff(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
+```
+
+#### `boolean IntervalUtil.containsInterval(long outerStart, long outerEnd, long innerStart, long innerEnd)`
+
+判断内区间是否落在外区间里。非空内区间要求下界不小于外下界，且上界不大于外上界。空内区间在其下界落在外区间内时返回 true。`[10, 10)` 不在 `[0, 10)` 里。任一边的上界小于下界时抛出 `IllegalArgumentException`。不改变 `contains`。
+
+```java
+IntervalUtil.containsInterval(0L, 10L, 2L, 5L);  // true
+IntervalUtil.containsInterval(0L, 10L, 10L, 10L); // false
+IntervalUtil.containsInterval(0L, 10L, 5L, 2L);  // IllegalArgumentException
+```
+
+#### `long[] FractionUtil.add(long leftNumerator, long leftDenominator, long rightNumerator, long rightDenominator)`
+
+返回两个分数的和，并约成最简形式，分母为正。`add(1, 2, 1, 2)` 是 `{1, 1}`。`add(1, 3, 1, 6)` 是 `{1, 2}`。任一分母为 0，或约分后的分子分母超出 long 时抛出 `IllegalArgumentException`。每次返回新数组。不改变 `reduce`。
+
+```java
+FractionUtil.add(1L, 2L, 1L, 2L); // {1, 1}
+FractionUtil.add(1L, 3L, 1L, 6L); // {1, 2}
+FractionUtil.add(1L, 0L, 1L, 1L); // IllegalArgumentException
+```
+
+#### `long RectUtil.width(long left, long right)`
+
+返回半开矩形的宽度，也就是 right - left。左右相等时返回 0。right 小于 left 时抛出 `IllegalArgumentException`。差值无法用 long 表示时抛出 `ArithmeticException`。不改变 `contains`。
+
+```java
+RectUtil.width(0L, 5L);                         // 5
+RectUtil.width(5L, 5L);                         // 0
+RectUtil.width(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
 ```
 
 ## 1.0.13 新增

@@ -120,4 +120,27 @@ public class IntervalUtil {
         }
         return length(start, end);
     }
+
+    /**
+     * 判断内区间是否落在外区间里。
+     * 非空内区间要求下界不小于外下界，且上界不大于外上界。
+     * 空内区间在其下界落在外区间内时返回 true。{@code [10, 10)} 不在 {@code [0, 10)} 里。
+     * 任一边的上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 不修改 {@link #contains(long, long, long)} 和 {@link #intersectionLength(long, long, long, long)}。
+     *
+     * @param outerStart 外下界，包含
+     * @param outerEnd   外上界，不包含
+     * @param innerStart 内下界，包含
+     * @param innerEnd   内上界，不包含
+     * @return 内区间落在外区间里时返回 true
+     */
+    public static boolean containsInterval(long outerStart, long outerEnd, long innerStart, long innerEnd) {
+        if (outerEnd < outerStart || innerEnd < innerStart) {
+            throw new IllegalArgumentException("end is before start");
+        }
+        if (innerStart == innerEnd) {
+            return innerStart >= outerStart && innerStart < outerEnd;
+        }
+        return innerStart >= outerStart && innerEnd <= outerEnd;
+    }
 }

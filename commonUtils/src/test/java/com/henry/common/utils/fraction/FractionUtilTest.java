@@ -61,4 +61,18 @@ public class FractionUtilTest {
     public void isInteger_rejectsZeroDenominator() {
         FractionUtil.isInteger(1L, 0L);
     }
+
+    @Test
+    public void add_reducesTheSum() {
+        assertArrayEquals(new long[] {1L, 1L}, FractionUtil.add(1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.add(1L, 3L, 1L, 6L));
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.add(-1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {-1L, 2L}, FractionUtil.add(1L, -2L, 0L, 3L));
+        assertTrue(FractionUtil.isInteger(1L, 1L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void add_rejectsZeroDenominator() {
+        FractionUtil.add(1L, 0L, 1L, 1L);
+    }
 }

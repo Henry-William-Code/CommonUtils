@@ -403,4 +403,23 @@ public class MathematicsUtilTest {
         assertFalse(MathematicsUtil.isSquare(Long.MAX_VALUE));
         assertTrue(MathematicsUtil.divides(2L, 4L));
     }
+
+    @Test
+    public void absDiff_returnsTheNonNegativeDistance() {
+        assertEquals(3L, MathematicsUtil.absDiff(5L, 2L));
+        assertEquals(3L, MathematicsUtil.absDiff(2L, 5L));
+        assertEquals(0L, MathematicsUtil.absDiff(-4L, -4L));
+        assertEquals(Long.MAX_VALUE, MathematicsUtil.absDiff(Long.MIN_VALUE, -1L));
+        assertTrue(MathematicsUtil.isSquare(9L));
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void absDiff_rejectsMinAndMax() {
+        MathematicsUtil.absDiff(Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void absDiff_rejectsMinAndZero() {
+        MathematicsUtil.absDiff(Long.MIN_VALUE, 0L);
+    }
 }

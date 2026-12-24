@@ -49,4 +49,18 @@ public class RectUtil {
         return IntervalUtil.overlaps(left, right, otherLeft, otherRight)
                 && IntervalUtil.overlaps(top, bottom, otherTop, otherBottom);
     }
+
+    /**
+     * 返回半开矩形的宽度，也就是 right - left。
+     * 左右相等时返回 0。right 小于 left 时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 差值无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #contains(long, long, long, long, long, long)}。
+     *
+     * @param left  左边界，包含
+     * @param right 右边界，不包含
+     * @return 宽度
+     */
+    public static long width(long left, long right) {
+        return IntervalUtil.length(left, right);
+    }
 }

@@ -822,6 +822,24 @@ public class TimeUtil {
         return civilFromUnixDay(thursday)[0];
     }
 
+    /**
+     * 返回 millis 在所在 UTC 日内的秒，范围是 0 到 86399。
+     * 日界与 {@link #dayOfUtcMonth(long)} 相同，是 floor，不是向 0 截断。
+     * {@code 0} 返回 0，{@code 1000} 返回 1，{@code -1} 返回 86399。
+     * 不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #weekYear(long)} 和 {@link #millisOfUtcSecond(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 0 到 86399 的秒
+     */
+    public static int secondOfUtcDay(long millis) {
+        long remainder = millis % 86400000L;
+        if (millis < 0L && remainder != 0L) {
+            remainder += 86400000L;
+        }
+        return (int) (remainder / 1000L);
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

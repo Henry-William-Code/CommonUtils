@@ -515,4 +515,26 @@ public class ArrayUtil {
         }
         return best;
     }
+
+    /**
+     * 返回第一个最大值的下标。
+     * 有多个最大值时返回最左边的那个。{@code indexOfMax(new int[] {1, 3, 3})} 是 1。
+     * data 为 null 或长度为 0 时抛出 {@link IllegalArgumentException}。不修改 data。
+     * 不修改 {@link #max(int[])} 和 {@link #indexOfMin(int[])}。
+     *
+     * @param data 原数组，不能为 null 或空
+     * @return 最大值的下标
+     */
+    public static int indexOfMax(int[] data) {
+        if (data == null || data.length == 0) {
+            throw new IllegalArgumentException("array is empty");
+        }
+        int best = 0;
+        for (int i = 1; i < data.length; i++) {
+            if (data[i] > data[best]) {
+                best = i;
+            }
+        }
+        return best;
+    }
 }

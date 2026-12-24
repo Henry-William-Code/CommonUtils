@@ -249,6 +249,24 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回两个 long 的绝对差。
+     * {@code absDiff(5, 2)} 和 {@code absDiff(2, 5)} 都是 3。
+     * 差值无法用 long 表示时抛出 {@link ArithmeticException}，例如 {@code absDiff(Long.MIN_VALUE, Long.MAX_VALUE)}。
+     * 不修改 {@link #isSquare(long)} 和 {@link #abs(long)}。
+     *
+     * @param left  左值
+     * @param right 右值
+     * @return 非负的绝对差
+     */
+    public static long absDiff(long left, long right) {
+        BigInteger difference = BigInteger.valueOf(left).subtract(BigInteger.valueOf(right)).abs();
+        if (difference.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return difference.longValue();
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。
