@@ -840,6 +840,24 @@ public class TimeUtil {
         return (int) (remainder / 1000L);
     }
 
+    /**
+     * 返回 millis 在所在 UTC 日内的分钟，范围是 0 到 1439。
+     * 日界与 {@link #secondOfUtcDay(long)} 相同，是 floor，不是向 0 截断。
+     * {@code 0} 返回 0，{@code 60000} 返回 1，{@code -1} 返回 1439。
+     * 不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #secondOfUtcDay(long)} 和 {@link #minuteOfUtcHour(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 0 到 1439 的分钟
+     */
+    public static int minuteOfUtcDay(long millis) {
+        long remainder = millis % 86400000L;
+        if (millis < 0L && remainder != 0L) {
+            remainder += 86400000L;
+        }
+        return (int) (remainder / 60000L);
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

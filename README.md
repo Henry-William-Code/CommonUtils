@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`）、`TimeOfDayUtil`（包 `com.henry.common.utils.clock`）、`EditDistanceUtil`（包 `com.henry.common.utils.edit`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`、`TimeUtil.secondOfUtcDay`、`BitUtil.leadingZeros`、`ColorUtil.withBlue`、`ArrayUtil.indexOfMax`、`MathematicsUtil.absDiff`、`IntervalUtil.containsInterval`、`FractionUtil.add`、`RectUtil.width`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`）、`TimeOfDayUtil`（包 `com.henry.common.utils.clock`）、`EditDistanceUtil`（包 `com.henry.common.utils.edit`）、`Adler32Util`（包 `com.henry.common.utils.checksum`）、`CivilDateUtil`（包 `com.henry.common.utils.date`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`、`TimeUtil.secondOfUtcDay`、`BitUtil.leadingZeros`、`ColorUtil.withBlue`、`ArrayUtil.indexOfMax`、`MathematicsUtil.absDiff`、`IntervalUtil.containsInterval`、`FractionUtil.add`、`RectUtil.width`、`TimeUtil.minuteOfUtcDay`、`BitUtil.trailingZeros`、`ColorUtil.of`、`BytesUtil.mismatch`、`MathematicsUtil.midpoint`、`CollectionUtil.countNonNull`、`FractionUtil.subtract`、`RectUtil.height`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
@@ -46,7 +46,7 @@ dependencies {
 
 `1.0.13` 包含到「1.0.13 新增」为止的全部已发布方法。仍使用 `1.0.12` 的工程不能调用「1.0.13 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -84,6 +84,16 @@ dependencies {
 - `IntervalUtil.containsInterval`
 - `FractionUtil.add`
 - `RectUtil.width`
+- 新类 `Adler32Util`：`checksum`、`checksumUtf8`
+- 新类 `CivilDateUtil`：`isValid`、`daysInMonth`
+- `TimeUtil.minuteOfUtcDay`
+- `BitUtil.trailingZeros`
+- `ColorUtil.of`
+- `BytesUtil.mismatch`
+- `MathematicsUtil.midpoint`
+- `CollectionUtil.countNonNull`
+- `FractionUtil.subtract`
+- `RectUtil.height`
 
 ### 新类 GridUtil
 
@@ -468,6 +478,135 @@ FractionUtil.add(1L, 0L, 1L, 1L); // IllegalArgumentException
 RectUtil.width(0L, 5L);                         // 5
 RectUtil.width(5L, 5L);                         // 0
 RectUtil.width(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
+```
+
+### 新类 Adler32Util
+
+包名 `com.henry.common.utils.checksum`。计算 Adler-32，与同包的 `Crc32Util` 不是同一个算法。类不能实例化。`1.0.13` 没有这个类。
+
+#### `long checksum(byte[] data)`
+
+计算字节数组的 Adler-32。null 或空数组返回 1。结果放在 long 的低 32 位。ASCII `123456789` 的结果是 `0x091E01DE`。不修改 data。
+
+```java
+Adler32Util.checksum(null);          // 1
+Adler32Util.checksum(new byte[0]);   // 1
+Adler32Util.checksum("123456789".getBytes(java.nio.charset.StandardCharsets.US_ASCII)); // 0x091E01DE
+```
+
+#### `long checksumUtf8(String text)`
+
+按 UTF-8 计算文本的 Adler-32。null 或空串返回 1。`checksumUtf8("Wikipedia")` 是 `0x11E60398`。不改变 `checksum`。
+
+```java
+Adler32Util.checksumUtf8(null);        // 1
+Adler32Util.checksumUtf8("123456789"); // 0x091E01DE
+Adler32Util.checksumUtf8("Wikipedia"); // 0x11E60398
+```
+
+### 新类 CivilDateUtil
+
+包名 `com.henry.common.utils.date`。判断公历年月日，并返回某月天数。日历是 proleptic Gregorian，年可以是 0 或负数。类不能实例化。`1.0.13` 没有这个类。
+
+#### `boolean isValid(int year, int month, int day)`
+
+年月日合法时返回 true。月必须是 1 到 12，日必须落在该月天数内。闰年 2 月可以是 29 日。不抛异常。
+
+```java
+CivilDateUtil.isValid(2024, 2, 29); // true
+CivilDateUtil.isValid(2023, 2, 29); // false
+CivilDateUtil.isValid(2024, 13, 1); // false
+```
+
+#### `int daysInMonth(int year, int month)`
+
+返回该月天数，范围是 28 到 31。`daysInMonth(2024, 2)` 是 29。`daysInMonth(1900, 2)` 是 28。month 不是 1 到 12 时抛出 `IllegalArgumentException`。不改变 `isValid`。
+
+```java
+CivilDateUtil.daysInMonth(2024, 2); // 29
+CivilDateUtil.daysInMonth(1900, 2); // 28
+CivilDateUtil.daysInMonth(2024, 13); // IllegalArgumentException
+```
+
+### 已有类新增
+
+#### `int TimeUtil.minuteOfUtcDay(long millis)`
+
+返回 millis 在所在 UTC 日内的分钟，范围是 0 到 1439。日界是 floor。`0` 返回 0，`60000` 返回 1，`-1` 返回 1439。不抛出 `ArithmeticException`。不改变 `secondOfUtcDay`。
+
+```java
+TimeUtil.minuteOfUtcDay(0L);     // 0
+TimeUtil.minuteOfUtcDay(60000L); // 1
+TimeUtil.minuteOfUtcDay(-1L);    // 1439
+```
+
+#### `int BitUtil.trailingZeros(long value)`
+
+返回从最低位起连续 0 的个数，范围是 0 到 64。`trailingZeros(0)` 是 64，`trailingZeros(1)` 是 0，`trailingZeros(2)` 是 1。`trailingZeros(Long.MIN_VALUE)` 是 63。不抛异常。不改变 `leadingZeros`。
+
+```java
+BitUtil.trailingZeros(0L); // 64
+BitUtil.trailingZeros(1L); // 0
+BitUtil.trailingZeros(2L); // 1
+```
+
+#### `int ColorUtil.of(int alpha, int red, int green, int blue)`
+
+把四个分量合成 ARGB int。每个分量只能是 0 到 255，否则抛出 `IllegalArgumentException`。`of(128, 171, 205, 239)` 是 `0x80ABCDEF`。不改变 `withBlue`。
+
+```java
+ColorUtil.of(128, 171, 205, 239); // 0x80ABCDEF
+ColorUtil.of(0, 0, 0, 0);         // 0x00000000
+ColorUtil.of(0, 0, 0, 256);       // IllegalArgumentException
+```
+
+#### `int BytesUtil.mismatch(byte[] left, byte[] right)`
+
+返回第一个不同字节的下标。完全相同时返回 -1。一边是另一边的前缀时，返回较短数组的长度。任一边为 null 时抛出 `IllegalArgumentException`。不改变 `hamming`。
+
+```java
+BytesUtil.mismatch(new byte[] {1, 2, 3}, new byte[] {1, 9, 3}); // 1
+BytesUtil.mismatch(new byte[] {1, 2}, new byte[] {1, 2, 3});   // 2
+BytesUtil.mismatch(new byte[] {1, 2}, new byte[] {1, 2});      // -1
+```
+
+#### `long MathematicsUtil.midpoint(long left, long right)`
+
+返回两个 long 的中点，按向负无穷取整。`midpoint(1, 2)` 是 1。`midpoint(-3, -2)` 是 -3。`midpoint(Long.MIN_VALUE, Long.MAX_VALUE)` 是 -1。不抛异常。不改变 `absDiff`。
+
+```java
+MathematicsUtil.midpoint(1L, 2L);                         // 1
+MathematicsUtil.midpoint(-3L, -2L);                       // -3
+MathematicsUtil.midpoint(Long.MIN_VALUE, Long.MAX_VALUE); // -1
+```
+
+#### `int CollectionUtil.countNonNull(Collection<?> data)`
+
+统计集合里的非 null 元素个数。data 为 null 或空时返回 0。不修改 data。不改变 `countNull`。这和 `ObjectUtil.countNonNull(Object...)` 不是同一个方法。
+
+```java
+CollectionUtil.countNonNull(null);                         // 0
+CollectionUtil.countNonNull(Arrays.asList("a", null, "b")); // 2
+```
+
+#### `long[] FractionUtil.subtract(long leftNumerator, long leftDenominator, long rightNumerator, long rightDenominator)`
+
+返回两个分数的差，并约成最简形式，分母为正。`subtract(1, 2, 1, 2)` 是 `{0, 1}`。`subtract(1, 2, 1, 3)` 是 `{1, 6}`。任一分母为 0，或约分后超出 long 时抛出 `IllegalArgumentException`。每次返回新数组。不改变 `add`。
+
+```java
+FractionUtil.subtract(1L, 2L, 1L, 2L); // {0, 1}
+FractionUtil.subtract(1L, 2L, 1L, 3L); // {1, 6}
+FractionUtil.subtract(1L, 1L, 1L, 0L); // IllegalArgumentException
+```
+
+#### `long RectUtil.height(long top, long bottom)`
+
+返回半开矩形的高度，也就是 bottom - top。上下相等时返回 0。bottom 小于 top 时抛出 `IllegalArgumentException`。差值无法用 long 表示时抛出 `ArithmeticException`。不改变 `width`。
+
+```java
+RectUtil.height(0L, 3L);                         // 3
+RectUtil.height(5L, 5L);                         // 0
+RectUtil.height(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
 ```
 
 ## 1.0.13 新增

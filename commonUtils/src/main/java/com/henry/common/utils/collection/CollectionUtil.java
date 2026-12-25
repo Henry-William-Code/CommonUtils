@@ -466,4 +466,26 @@ public class CollectionUtil {
         }
         return count;
     }
+
+    /**
+     * 统计集合里的非 null 元素个数。
+     * data 为 null 或空时返回 0。不修改 data。
+     * 不修改 {@link #countNull(Collection)} 和 {@link #size(Collection)}。
+     * 这和 {@code ObjectUtil.countNonNull(Object...)} 不是同一个方法。
+     *
+     * @param data 允许为 null
+     * @return 非 null 元素的个数
+     */
+    public static int countNonNull(Collection<?> data) {
+        if (data == null) {
+            return 0;
+        }
+        int count = 0;
+        for (Object value : data) {
+            if (value != null) {
+                count++;
+            }
+        }
+        return count;
+    }
 }

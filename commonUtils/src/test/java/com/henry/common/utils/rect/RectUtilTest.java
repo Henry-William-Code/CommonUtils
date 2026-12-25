@@ -54,4 +54,23 @@ public class RectUtilTest {
     public void width_rejectsOverflow() {
         RectUtil.width(Long.MIN_VALUE, Long.MAX_VALUE);
     }
+
+    @Test
+    public void height_isTheHalfOpenSpan() {
+        assertEquals(3L, RectUtil.height(0L, 3L));
+        assertEquals(0L, RectUtil.height(5L, 5L));
+        assertEquals(1L, RectUtil.height(Long.MAX_VALUE - 1L, Long.MAX_VALUE));
+        assertEquals(5L, RectUtil.width(0L, 5L));
+        assertTrue(RectUtil.contains(0L, 0L, 0L, 0L, 2L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void height_rejectsReversedEnds() {
+        RectUtil.height(3L, 0L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void height_rejectsOverflow() {
+        RectUtil.height(Long.MIN_VALUE, Long.MAX_VALUE);
+    }
 }

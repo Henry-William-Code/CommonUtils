@@ -75,4 +75,18 @@ public class FractionUtilTest {
     public void add_rejectsZeroDenominator() {
         FractionUtil.add(1L, 0L, 1L, 1L);
     }
+
+    @Test
+    public void subtract_reducesTheDifference() {
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.subtract(1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {1L, 6L}, FractionUtil.subtract(1L, 2L, 1L, 3L));
+        assertArrayEquals(new long[] {-1L, 6L}, FractionUtil.subtract(1L, 3L, 1L, 2L));
+        assertArrayEquals(new long[] {1L, 2L}, FractionUtil.subtract(1L, -2L, 1L, -1L));
+        assertArrayEquals(new long[] {1L, 1L}, FractionUtil.add(1L, 2L, 1L, 2L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void subtract_rejectsZeroDenominator() {
+        FractionUtil.subtract(1L, 1L, 1L, 0L);
+    }
 }

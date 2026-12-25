@@ -422,4 +422,15 @@ public class MathematicsUtilTest {
     public void absDiff_rejectsMinAndZero() {
         MathematicsUtil.absDiff(Long.MIN_VALUE, 0L);
     }
+
+    @Test
+    public void midpoint_floorsTowardNegativeInfinity() {
+        assertEquals(1L, MathematicsUtil.midpoint(1L, 2L));
+        assertEquals(2L, MathematicsUtil.midpoint(1L, 3L));
+        assertEquals(-3L, MathematicsUtil.midpoint(-3L, -2L));
+        assertEquals(-1L, MathematicsUtil.midpoint(Long.MIN_VALUE, Long.MAX_VALUE));
+        assertEquals(Long.MIN_VALUE, MathematicsUtil.midpoint(Long.MIN_VALUE, Long.MIN_VALUE));
+        assertEquals(0L, MathematicsUtil.midpoint(-1L, 1L));
+        assertEquals(3L, MathematicsUtil.absDiff(5L, 2L));
+    }
 }

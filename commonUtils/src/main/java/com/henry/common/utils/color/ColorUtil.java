@@ -240,6 +240,26 @@ public class ColorUtil {
         return (color & 0xFFFFFF00) | blue;
     }
 
+    /**
+     * 把 alpha、红、绿、蓝合成一个 ARGB int。
+     * 四个分量都只能是 0 到 255。超出范围抛出 {@link IllegalArgumentException}。
+     * {@code of(128, 171, 205, 239)} 是 {@code 0x80ABCDEF}。
+     * 不修改 {@link #alpha(int)}、{@link #red(int)}、{@link #green(int)}、{@link #blue(int)} 和 {@link #withBlue(int, int)}。
+     *
+     * @param alpha 0 到 255
+     * @param red   0 到 255
+     * @param green 0 到 255
+     * @param blue  0 到 255
+     * @return 合成后的颜色
+     */
+    public static int of(int alpha, int red, int green, int blue) {
+        if (alpha < 0 || alpha > 255 || red < 0 || red > 255
+                || green < 0 || green > 255 || blue < 0 || blue > 255) {
+            throw new IllegalArgumentException("color component is invalid");
+        }
+        return (alpha << 24) | (red << 16) | (green << 8) | blue;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

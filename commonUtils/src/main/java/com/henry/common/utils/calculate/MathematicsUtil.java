@@ -267,6 +267,25 @@ public class MathematicsUtil {
     }
 
     /**
+     * 返回两个 long 的中点，按向负无穷取整。
+     * {@code midpoint(1, 2)} 是 1。{@code midpoint(1, 3)} 是 2。{@code midpoint(-3, -2)} 是 -3。
+     * {@code midpoint(Long.MIN_VALUE, Long.MAX_VALUE)} 是 -1。不抛异常。
+     * 不修改 {@link #absDiff(long, long)} 和 {@link #floorDiv(long, long)}。
+     *
+     * @param left  左值
+     * @param right 右值
+     * @return 向负无穷取整后的中点
+     */
+    public static long midpoint(long left, long right) {
+        BigInteger sum = BigInteger.valueOf(left).add(BigInteger.valueOf(right));
+        BigInteger[] divided = sum.divideAndRemainder(BigInteger.valueOf(2L));
+        if (divided[1].signum() < 0) {
+            return divided[0].subtract(BigInteger.ONE).longValue();
+        }
+        return divided[0].longValue();
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

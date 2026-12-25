@@ -176,6 +176,19 @@ public class BitUtil {
         return Long.numberOfLeadingZeros(value);
     }
 
+    /**
+     * 返回从最低位起连续 0 的个数，范围是 0 到 64。
+     * {@code trailingZeros(0)} 是 64，{@code trailingZeros(1)} 是 0，{@code trailingZeros(2)} 是 1。
+     * {@code trailingZeros(Long.MIN_VALUE)} 是 63。不抛异常。
+     * 不修改 {@link #lowestSetBit(long)} 和 {@link #leadingZeros(long)}。
+     *
+     * @param value 原值
+     * @return 后导零的个数
+     */
+    public static int trailingZeros(long value) {
+        return Long.numberOfTrailingZeros(value);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

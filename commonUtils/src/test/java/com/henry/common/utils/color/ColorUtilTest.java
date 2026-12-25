@@ -245,4 +245,19 @@ public class ColorUtilTest {
     public void withBlue_rejectsOutOfRange() {
         ColorUtil.withBlue(0, 256);
     }
+
+    @Test
+    public void of_packsArgbComponents() {
+        assertEquals(0x80ABCDEF, ColorUtil.of(128, 171, 205, 239));
+        assertEquals(0x00000000, ColorUtil.of(0, 0, 0, 0));
+        assertEquals(0xFFFFFFFF, ColorUtil.of(255, 255, 255, 255));
+        assertEquals(128, ColorUtil.alpha(ColorUtil.of(128, 171, 205, 239)));
+        assertEquals(171, ColorUtil.red(ColorUtil.of(128, 171, 205, 239)));
+        assertEquals(0x80ABCD01, ColorUtil.withBlue(0x80ABCDEF, 1));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void of_rejectsOutOfRange() {
+        ColorUtil.of(0, 0, 0, 256);
+    }
 }

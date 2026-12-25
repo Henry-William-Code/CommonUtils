@@ -395,4 +395,32 @@ public class BytesUtil {
         }
         return distance;
     }
+
+    /**
+     * 返回两个 byte 数组第一个不同字节的下标。
+     * 完全相同（包括两个空数组）时返回 -1。一边是另一边的前缀时，返回较短数组的长度。
+     * {@code mismatch(new byte[] {1, 2, 3}, new byte[] {1, 9, 3})} 是 1。
+     * {@code mismatch(new byte[] {1, 2}, new byte[] {1, 2, 3})} 是 2。
+     * 任一边为 null 时抛出 {@link IllegalArgumentException}。不修改入参。
+     * 不修改 {@link #equals(byte[], byte[])} 和 {@link #hamming(byte[], byte[])}。
+     *
+     * @param left  左数组，不能为 null
+     * @param right 右数组，不能为 null
+     * @return 第一个不同位置；完全相同时返回 -1
+     */
+    public static int mismatch(byte[] left, byte[] right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        int limit = left.length < right.length ? left.length : right.length;
+        for (int i = 0; i < limit; i++) {
+            if (left[i] != right[i]) {
+                return i;
+            }
+        }
+        if (left.length == right.length) {
+            return -1;
+        }
+        return limit;
+    }
 }

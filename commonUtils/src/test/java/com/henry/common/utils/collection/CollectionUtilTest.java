@@ -403,4 +403,15 @@ public class CollectionUtilTest {
         assertTrue(CollectionUtil.isEmpty((Collection<?>) null));
         assertEquals(1, ObjectUtil.countNull("a", null));
     }
+
+    @Test
+    public void countNonNull_countsPresentElements() {
+        assertEquals(0, CollectionUtil.countNonNull(null));
+        assertEquals(0, CollectionUtil.countNonNull(Collections.emptyList()));
+        List<String> data = Arrays.asList("a", null, "b");
+        assertEquals(2, CollectionUtil.countNonNull(data));
+        assertEquals("a", data.get(0));
+        assertEquals(1, CollectionUtil.countNull(data));
+        assertEquals(2, ObjectUtil.countNonNull("a", null, "b"));
+    }
 }

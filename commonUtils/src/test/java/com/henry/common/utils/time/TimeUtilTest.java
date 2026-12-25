@@ -834,6 +834,18 @@ public class TimeUtilTest {
         assertEquals(1970L, TimeUtil.weekYear(0L));
     }
 
+    @Test
+    public void minuteOfUtcDay_usesFloorDayBoundary() {
+        assertEquals(0, TimeUtil.minuteOfUtcDay(0L));
+        assertEquals(1, TimeUtil.minuteOfUtcDay(60000L));
+        assertEquals(1439, TimeUtil.minuteOfUtcDay(86399999L));
+        assertEquals(0, TimeUtil.minuteOfUtcDay(86400000L));
+        assertEquals(1439, TimeUtil.minuteOfUtcDay(-1L));
+        assertEquals(1439, TimeUtil.minuteOfUtcDay(-60000L));
+        assertEquals(0, TimeUtil.minuteOfUtcDay(-86400000L));
+        assertEquals(0, TimeUtil.secondOfUtcDay(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

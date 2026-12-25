@@ -323,4 +323,22 @@ public class BytesUtilTest {
     public void hamming_rejectsDifferentLengths() {
         BytesUtil.hamming(new byte[] {1}, new byte[] {1, 2});
     }
+
+    @Test
+    public void mismatch_returnsTheFirstDifferingIndex() {
+        assertEquals(-1, BytesUtil.mismatch(new byte[0], new byte[0]));
+        assertEquals(-1, BytesUtil.mismatch(new byte[] {1, 2}, new byte[] {1, 2}));
+        assertEquals(1, BytesUtil.mismatch(new byte[] {1, 2, 3}, new byte[] {1, 9, 3}));
+        assertEquals(2, BytesUtil.mismatch(new byte[] {1, 2}, new byte[] {1, 2, 3}));
+        assertEquals(0, BytesUtil.mismatch(new byte[0], new byte[] {1}));
+        byte[] left = new byte[] {1, 2};
+        assertEquals(-1, BytesUtil.mismatch(left, new byte[] {1, 2}));
+        assertEquals(1, left[0]);
+        assertEquals(0, BytesUtil.hamming(left, new byte[] {1, 2}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void mismatch_rejectsNull() {
+        BytesUtil.mismatch(null, new byte[] {1});
+    }
 }

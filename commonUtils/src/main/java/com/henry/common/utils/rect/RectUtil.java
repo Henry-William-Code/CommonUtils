@@ -63,4 +63,18 @@ public class RectUtil {
     public static long width(long left, long right) {
         return IntervalUtil.length(left, right);
     }
+
+    /**
+     * 返回半开矩形的高度，也就是 bottom - top。
+     * 上下相等时返回 0。bottom 小于 top 时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 差值无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #width(long, long)} 和 {@link #contains(long, long, long, long, long, long)}。
+     *
+     * @param top    上边界，包含
+     * @param bottom 下边界，不包含
+     * @return 高度
+     */
+    public static long height(long top, long bottom) {
+        return IntervalUtil.length(top, bottom);
+    }
 }
