@@ -537,4 +537,26 @@ public class ArrayUtil {
         }
         return best;
     }
+
+    /**
+     * 判断 int 数组是不是非递减。
+     * 空数组和只有一个元素时返回 true。相等的相邻元素算有序。
+     * {@code isSorted(new int[] {1, 1, 2})} 返回 true。{@code isSorted(new int[] {2, 1})} 返回 false。
+     * data 为 null 时抛出 {@link IllegalArgumentException}。不修改 data。
+     * 不修改 {@link #indexOfMax(int[])}。
+     *
+     * @param data 原数组，不能为 null
+     * @return 非递减时返回 true
+     */
+    public static boolean isSorted(int[] data) {
+        if (data == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        for (int i = 1; i < data.length; i++) {
+            if (data[i] < data[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

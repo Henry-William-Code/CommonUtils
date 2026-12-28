@@ -150,4 +150,14 @@ public class BitUtilTest {
         assertEquals(63, BitUtil.trailingZeros(Long.MIN_VALUE));
         assertEquals(64, BitUtil.leadingZeros(0L));
     }
+
+    @Test
+    public void oddParity_isTrueForAnOddBitCount() {
+        assertFalse(BitUtil.oddParity(0L));
+        assertTrue(BitUtil.oddParity(1L));
+        assertFalse(BitUtil.oddParity(3L));
+        assertFalse(BitUtil.oddParity(-1L));
+        assertTrue(BitUtil.oddParity(Long.MIN_VALUE));
+        assertEquals(63, BitUtil.trailingZeros(Long.MIN_VALUE));
+    }
 }

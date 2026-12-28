@@ -77,4 +77,26 @@ public class RectUtil {
     public static long height(long top, long bottom) {
         return IntervalUtil.length(top, bottom);
     }
+
+    /**
+     * 判断内矩形是否落在外矩形里。
+     * 水平和垂直方向都按 {@link IntervalUtil#containsInterval(long, long, long, long)} 判断。
+     * 任一边的右边界小于左边界，或下边界小于上边界时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #contains(long, long, long, long, long, long)} 和 {@link #height(long, long)}。
+     *
+     * @param outerLeft   外左边界，包含
+     * @param outerTop    外上边界，包含
+     * @param outerRight  外右边界，不包含
+     * @param outerBottom 外下边界，不包含
+     * @param innerLeft   内左边界，包含
+     * @param innerTop    内上边界，包含
+     * @param innerRight  内右边界，不包含
+     * @param innerBottom 内下边界，不包含
+     * @return 内矩形落在外矩形里时返回 true
+     */
+    public static boolean containsRect(long outerLeft, long outerTop, long outerRight, long outerBottom,
+            long innerLeft, long innerTop, long innerRight, long innerBottom) {
+        return IntervalUtil.containsInterval(outerLeft, outerRight, innerLeft, innerRight)
+                && IntervalUtil.containsInterval(outerTop, outerBottom, innerTop, innerBottom);
+    }
 }

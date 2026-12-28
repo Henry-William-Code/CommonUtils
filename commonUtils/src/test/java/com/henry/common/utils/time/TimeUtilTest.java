@@ -846,6 +846,18 @@ public class TimeUtilTest {
         assertEquals(0, TimeUtil.secondOfUtcDay(0L));
     }
 
+    @Test
+    public void isUtcWeekend_marksSaturdayAndSunday() {
+        assertFalse(TimeUtil.isUtcWeekend(0L));
+        assertTrue(TimeUtil.isUtcWeekend(2L * 86400000L));
+        assertTrue(TimeUtil.isUtcWeekend(3L * 86400000L));
+        assertFalse(TimeUtil.isUtcWeekend(4L * 86400000L));
+        assertTrue(TimeUtil.isUtcWeekend(-4L * 86400000L));
+        assertFalse(TimeUtil.isUtcWeekend(-1L));
+        assertEquals(4, TimeUtil.dayOfUtcWeek(0L));
+        assertEquals(0, TimeUtil.minuteOfUtcDay(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

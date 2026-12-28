@@ -189,6 +189,19 @@ public class BitUtil {
         return Long.numberOfTrailingZeros(value);
     }
 
+    /**
+     * 判断 value 里 1 的个数是不是奇数。
+     * {@code oddParity(1)} 返回 true。{@code oddParity(0)} 和 {@code oddParity(3)} 返回 false。
+     * {@code oddParity(-1)} 返回 false，因为 64 是偶数。不抛异常。
+     * 不修改 {@link #evenParity(long)} 和 {@link #trailingZeros(long)}。
+     *
+     * @param value 原值
+     * @return 1 的个数为奇数时返回 true
+     */
+    public static boolean oddParity(long value) {
+        return (Long.bitCount(value) & 1) != 0;
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

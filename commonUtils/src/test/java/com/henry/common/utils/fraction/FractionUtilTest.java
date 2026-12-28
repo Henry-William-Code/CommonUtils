@@ -89,4 +89,18 @@ public class FractionUtilTest {
     public void subtract_rejectsZeroDenominator() {
         FractionUtil.subtract(1L, 1L, 1L, 0L);
     }
+
+    @Test
+    public void multiply_reducesTheProduct() {
+        assertArrayEquals(new long[] {1L, 3L}, FractionUtil.multiply(1L, 2L, 2L, 3L));
+        assertArrayEquals(new long[] {-1L, 4L}, FractionUtil.multiply(-1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.multiply(0L, 5L, 3L, 7L));
+        assertArrayEquals(new long[] {1L, 3L}, FractionUtil.multiply(1L, -2L, -2L, 3L));
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.subtract(1L, 2L, 1L, 2L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void multiply_rejectsZeroDenominator() {
+        FractionUtil.multiply(1L, 0L, 1L, 1L);
+    }
 }

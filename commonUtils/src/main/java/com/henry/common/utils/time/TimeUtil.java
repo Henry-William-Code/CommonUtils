@@ -858,6 +858,22 @@ public class TimeUtil {
         return (int) (remainder / 60000L);
     }
 
+    /**
+     * 判断 millis 所在的 UTC 日是不是周六或周日。
+     * 星期编号与 {@link #dayOfUtcWeek(long)} 相同：周一是 1，周日是 7。
+     * {@code isUtcWeekend(0)} 返回 false，因为 1970-01-01 是周四。
+     * {@code isUtcWeekend(2 * 86400000L)} 返回 true，因为那天是周六。
+     * 日界是 floor。不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcWeek(long)} 和 {@link #minuteOfUtcDay(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 周六或周日时返回 true
+     */
+    public static boolean isUtcWeekend(long millis) {
+        int day = dayOfUtcWeek(millis);
+        return day == 6 || day == 7;
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

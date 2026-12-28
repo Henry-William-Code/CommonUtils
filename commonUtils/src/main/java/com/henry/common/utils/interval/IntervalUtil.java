@@ -1,5 +1,7 @@
 package com.henry.common.utils.interval;
 
+import java.math.BigInteger;
+
 /**
  * 半开区间 {@code [startInclusive, endExclusive)}。
  * 与 {@code MathematicsUtil.isInRange} 的闭区间不同。已发布的 1.0.11 没有这个类。
@@ -142,5 +144,31 @@ public class IntervalUtil {
             return innerStart >= outerStart && innerStart < outerEnd;
         }
         return innerStart >= outerStart && innerEnd <= outerEnd;
+    }
+
+    /**
+     * 返回两个半开区间并集覆盖的长度。
+     * 不相交或只在端点相接时，返回两段长度之和。有重叠时减去重叠长度。
+     * 任一边的上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 任一段长度或并集长度无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #intersectionLength(long, long, long, long)} 和 {@link #containsInterval(long, long, long, long)}。
+     *
+     * @param leftStart  左下界，包含
+     * @param leftEnd    左上界，不包含
+     * @param rightStart 右下界，包含
+     * @param rightEnd   右上界，不包含
+     * @return 并集长度
+     */
+    public static long unionLength(long leftStart, long leftEnd, long rightStart, long rightEnd) {
+        long leftLength = length(leftStart, leftEnd);
+        long rightLength = length(rightStart, rightEnd);
+        long overlap = intersectionLength(leftStart, leftEnd, rightStart, rightEnd);
+        BigInteger union = BigInteger.valueOf(leftLength)
+                .add(BigInteger.valueOf(rightLength))
+                .subtract(BigInteger.valueOf(overlap));
+        if (union.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return union.longValue();
     }
 }

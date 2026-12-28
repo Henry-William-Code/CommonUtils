@@ -3,6 +3,8 @@ package com.henry.common.utils.color;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 public class ColorUtilTest {
@@ -259,5 +261,14 @@ public class ColorUtilTest {
     @Test(expected = IllegalArgumentException.class)
     public void of_rejectsOutOfRange() {
         ColorUtil.of(0, 0, 0, 256);
+    }
+
+    @Test
+    public void isOpaque_checksAlpha255() {
+        assertTrue(ColorUtil.isOpaque(0xFFABCDEF));
+        assertFalse(ColorUtil.isOpaque(0x80ABCDEF));
+        assertFalse(ColorUtil.isOpaque(0x00ABCDEF));
+        assertEquals(255, ColorUtil.alpha(0xFFABCDEF));
+        assertEquals(0x80ABCDEF, ColorUtil.of(128, 171, 205, 239));
     }
 }

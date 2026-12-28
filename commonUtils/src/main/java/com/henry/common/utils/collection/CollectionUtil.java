@@ -488,4 +488,29 @@ public class CollectionUtil {
         }
         return count;
     }
+
+    /**
+     * 判断 data 是否包含 required 里的每一个元素。
+     * required 为 null 或空时返回 true。data 为 null 且 required 非空时返回 false。
+     * 元素比较与 {@link #contains(Collection, Object)} 相同。不修改入参。
+     * 不修改 {@link #countNonNull(Collection)} 和 {@link #contains(Collection, Object)}。
+     *
+     * @param data     被检查的集合，允许为 null
+     * @param required 需要全部出现的元素，允许为 null
+     * @return required 的每个元素都在 data 里时返回 true
+     */
+    public static boolean containsAll(Collection<?> data, Collection<?> required) {
+        if (required == null || required.isEmpty()) {
+            return true;
+        }
+        if (data == null) {
+            return false;
+        }
+        for (Object value : required) {
+            if (!data.contains(value)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

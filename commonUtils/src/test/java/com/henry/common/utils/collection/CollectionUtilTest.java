@@ -414,4 +414,14 @@ public class CollectionUtilTest {
         assertEquals(1, CollectionUtil.countNull(data));
         assertEquals(2, ObjectUtil.countNonNull("a", null, "b"));
     }
+
+    @Test
+    public void containsAll_requiresEveryNeededElement() {
+        assertTrue(CollectionUtil.containsAll(null, null));
+        assertTrue(CollectionUtil.containsAll(Arrays.asList("a"), Collections.emptyList()));
+        assertFalse(CollectionUtil.containsAll(null, Arrays.asList("a")));
+        assertTrue(CollectionUtil.containsAll(Arrays.asList("a", "b", null), Arrays.asList("b", null)));
+        assertFalse(CollectionUtil.containsAll(Arrays.asList("a"), Arrays.asList("a", "b")));
+        assertEquals(2, CollectionUtil.countNonNull(Arrays.asList("a", null, "b")));
+    }
 }

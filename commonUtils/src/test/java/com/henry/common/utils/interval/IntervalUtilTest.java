@@ -108,4 +108,23 @@ public class IntervalUtilTest {
     public void containsInterval_rejectsReversedEnds() {
         IntervalUtil.containsInterval(0L, 10L, 5L, 2L);
     }
+
+    @Test
+    public void unionLength_addsDisjointAndSubtractsOverlap() {
+        assertEquals(8L, IntervalUtil.unionLength(0L, 5L, 3L, 8L));
+        assertEquals(4L, IntervalUtil.unionLength(0L, 2L, 2L, 4L));
+        assertEquals(4L, IntervalUtil.unionLength(0L, 2L, 5L, 7L));
+        assertEquals(2L, IntervalUtil.unionLength(0L, 2L, 0L, 2L));
+        assertTrue(IntervalUtil.containsInterval(0L, 10L, 2L, 5L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void unionLength_rejectsReversedEnds() {
+        IntervalUtil.unionLength(2L, 1L, 0L, 2L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void unionLength_rejectsOverflow() {
+        IntervalUtil.unionLength(0L, Long.MAX_VALUE, Long.MIN_VALUE, 0L);
+    }
 }

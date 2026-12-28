@@ -73,4 +73,19 @@ public class RectUtilTest {
     public void height_rejectsOverflow() {
         RectUtil.height(Long.MIN_VALUE, Long.MAX_VALUE);
     }
+
+    @Test
+    public void containsRect_requiresBothAxesToFit() {
+        assertTrue(RectUtil.containsRect(0L, 0L, 10L, 10L, 2L, 2L, 5L, 5L));
+        assertTrue(RectUtil.containsRect(0L, 0L, 10L, 10L, 0L, 0L, 10L, 10L));
+        assertFalse(RectUtil.containsRect(0L, 0L, 10L, 10L, 2L, 2L, 11L, 5L));
+        assertTrue(RectUtil.containsRect(0L, 0L, 10L, 10L, 0L, 0L, 0L, 0L));
+        assertFalse(RectUtil.containsRect(0L, 0L, 10L, 10L, 10L, 10L, 10L, 10L));
+        assertEquals(3L, RectUtil.height(0L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void containsRect_rejectsReversedInnerWidth() {
+        RectUtil.containsRect(0L, 0L, 10L, 10L, 5L, 0L, 2L, 3L);
+    }
 }

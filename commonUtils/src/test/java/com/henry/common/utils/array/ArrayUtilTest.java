@@ -445,4 +445,20 @@ public class ArrayUtilTest {
     public void indexOfMax_rejectsEmpty() {
         ArrayUtil.indexOfMax(new int[0]);
     }
+
+    @Test
+    public void isSorted_acceptsNonDecreasingArrays() {
+        assertTrue(ArrayUtil.isSorted(new int[0]));
+        assertTrue(ArrayUtil.isSorted(new int[] {7}));
+        int[] data = new int[] {1, 1, 2};
+        assertTrue(ArrayUtil.isSorted(data));
+        assertEquals(1, data[0]);
+        assertFalse(ArrayUtil.isSorted(new int[] {2, 1}));
+        assertEquals(1, ArrayUtil.indexOfMax(new int[] {1, 3, 3}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void isSorted_rejectsNull() {
+        ArrayUtil.isSorted(null);
+    }
 }

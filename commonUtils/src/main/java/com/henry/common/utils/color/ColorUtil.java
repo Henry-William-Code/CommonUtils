@@ -260,6 +260,18 @@ public class ColorUtil {
         return (alpha << 24) | (red << 16) | (green << 8) | blue;
     }
 
+    /**
+     * 判断颜色是不是不透明，也就是 alpha 等于 255。
+     * {@code isOpaque(0xFFABCDEF)} 返回 true。{@code isOpaque(0x80ABCDEF)} 返回 false。
+     * 不抛异常。不修改 {@link #alpha(int)}、{@link #opaque(int)} 和 {@link #of(int, int, int, int)}。
+     *
+     * @param color ARGB int
+     * @return alpha 为 255 时返回 true
+     */
+    public static boolean isOpaque(int color) {
+        return (color >>> 24) == 255;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

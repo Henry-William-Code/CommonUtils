@@ -149,6 +149,36 @@ public class FractionUtil {
         return new long[] {toLong(numerator), toLong(denominator)};
     }
 
+    /**
+     * 返回两个分数的积，并约成最简形式，分母为正。
+     * {@code multiply(1, 2, 2, 3)} 是 {@code {1, 3}}。{@code multiply(-1, 2, 1, 2)} 是 {@code {-1, 4}}。
+     * {@code multiply(0, 5, 3, 7)} 是 {@code {0, 1}}。
+     * 任一分母为 0，或约分后的分子分母超出 long 时抛出 {@link IllegalArgumentException}。
+     * 每次返回新数组。不修改 {@link #subtract(long, long, long, long)} 和 {@link #reduce(long, long)}。
+     *
+     * @param leftNumerator    左分子
+     * @param leftDenominator  左分母，不能为 0
+     * @param rightNumerator   右分子
+     * @param rightDenominator 右分母，不能为 0
+     * @return 长度为 2 的数组，下标 0 是分子，下标 1 是正分母
+     */
+    public static long[] multiply(long leftNumerator, long leftDenominator,
+            long rightNumerator, long rightDenominator) {
+        if (leftDenominator == 0L || rightDenominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        BigInteger numerator = BigInteger.valueOf(leftNumerator).multiply(BigInteger.valueOf(rightNumerator));
+        BigInteger denominator = BigInteger.valueOf(leftDenominator).multiply(BigInteger.valueOf(rightDenominator));
+        BigInteger divisor = numerator.gcd(denominator);
+        numerator = numerator.divide(divisor);
+        denominator = denominator.divide(divisor);
+        if (denominator.signum() < 0) {
+            numerator = numerator.negate();
+            denominator = denominator.negate();
+        }
+        return new long[] {toLong(numerator), toLong(denominator)};
+    }
+
     private static long toLong(BigInteger value) {
         if (value.compareTo(LONG_MIN) < 0 || value.compareTo(LONG_MAX) > 0) {
             throw new IllegalArgumentException("fraction is out of range");
