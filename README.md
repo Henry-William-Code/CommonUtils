@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.13`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.13` 调用：新类 `GridUtil`（包 `com.henry.common.utils.grid`）、`NewlineUtil`（包 `com.henry.common.utils.newline`）、`DisplayWidthUtil`（包 `com.henry.common.utils.width`）、`StatsUtil`（包 `com.henry.common.utils.stats`）、`TimeOfDayUtil`（包 `com.henry.common.utils.clock`）、`EditDistanceUtil`（包 `com.henry.common.utils.edit`）、`Adler32Util`（包 `com.henry.common.utils.checksum`）、`CivilDateUtil`（包 `com.henry.common.utils.date`）、`VarintUtil`（包 `com.henry.common.utils.varint`）、`PortUtil`（包 `com.henry.common.utils.port`），以及 `TimeUtil.millisOfUtcSecond`、`BitUtil.bitCount`、`ColorUtil.withRed`、`BytesUtil.count`、`MathematicsUtil.divides`、`CollectionUtil.countNull`、`IntervalUtil.clamp`、`EndianUtil.getLong`、`TimeUtil.weekYear`、`BitUtil.evenParity`、`ColorUtil.withGreen`、`ArrayUtil.indexOfMin`、`BytesUtil.hamming`、`MathematicsUtil.isSquare`、`IntervalUtil.intersectionLength`、`EndianUtil.putLong`、`TimeUtil.secondOfUtcDay`、`BitUtil.leadingZeros`、`ColorUtil.withBlue`、`ArrayUtil.indexOfMax`、`MathematicsUtil.absDiff`、`IntervalUtil.containsInterval`、`FractionUtil.add`、`RectUtil.width`、`TimeUtil.minuteOfUtcDay`、`BitUtil.trailingZeros`、`ColorUtil.of`、`BytesUtil.mismatch`、`MathematicsUtil.midpoint`、`CollectionUtil.countNonNull`、`FractionUtil.subtract`、`RectUtil.height`、`TimeUtil.isUtcWeekend`、`BitUtil.oddParity`、`ColorUtil.isOpaque`、`ArrayUtil.isSorted`、`CollectionUtil.containsAll`、`IntervalUtil.unionLength`、`FractionUtil.multiply`、`RectUtil.containsRect`。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前发布版本是 `1.0.14`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.13` 调用 | `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil`、`PortUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| 已发布 `1.0.14` | JitPack `CommonUtils:1.0.14` | 包含 `1.0.13` 的全部方法，以及「1.0.14 新增」一节 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
 | 已发布 `1.0.11` | JitPack `CommonUtils:1.0.11` | 包含 `1.0.10` 的全部方法，以及「1.0.11 新增」一节 |
@@ -22,9 +22,9 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.13` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.13` 的任何一个 tag 调用。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.14` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
 
-## 依赖 1.0.13
+## 依赖 1.0.14
 
 在工程的 `build.gradle` 中加入：
 
@@ -40,17 +40,15 @@ allprojects {
 
 ```gradle
 dependencies {
-    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'
+    implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'
 }
 ```
 
-`1.0.13` 包含到「1.0.13 新增」为止的全部已发布方法。仍使用 `1.0.12` 的工程不能调用「1.0.13 新增」。
+`1.0.14` 包含到「1.0.14 新增」为止的全部已发布方法。仍使用 `1.0.13` 的工程不能调用「1.0.14 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.13'`。`1.0.13` 不包含下面「main 上尚未发布」里的 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil`、`PortUtil` 和该节的已有类新方法。
+## 1.0.14 新增
 
-## main 上尚未发布
-
-这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.13` 调用。`1.0.13` 已发布方法的签名和返回值没有改。
+下面的类和方法从 `1.0.14` 起可以通过 JitPack 使用。`1.0.13` 没有它们，不能通过 `CommonUtils:1.0.13` 调用。`1.0.13` 已有方法的签名和返回值没有改。这一节收录 2026-12-22 至 2026-12-28 加到 main 上的全部 API。
 
 这一节的目录：
 
@@ -107,7 +105,7 @@ dependencies {
 
 ### 新类 GridUtil
 
-包名 `com.henry.common.utils.grid`。把从 0 开始的一维下标拆成行和列。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.grid`。把从 0 开始的一维下标拆成行和列。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `int column(int index, int width)`
 
@@ -131,7 +129,7 @@ GridUtil.row(1, 0); // IllegalArgumentException
 
 ### 新类 NewlineUtil
 
-包名 `com.henry.common.utils.newline`。只统一 CR 和 LF，不改其他字符，也不 trim。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.newline`。只统一 CR 和 LF，不改其他字符，也不 trim。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `String toLf(String text)`
 
@@ -234,7 +232,7 @@ EndianUtil.getLong(new byte[] {1, 2, 3, 4, 5, 6, 7}, 0);    // IllegalArgumentEx
 
 ### 新类 DisplayWidthUtil
 
-包名 `com.henry.common.utils.width`。按显示宽度估算字符串。宽字符占 2，组合记号和 C0/C1 控制符占 0，其余占 1。这是固定范围的近似，不是完整的 Unicode East Asian Width 表。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.width`。按显示宽度估算字符串。宽字符占 2，组合记号和 C0/C1 控制符占 0，其余占 1。这是固定范围的近似，不是完整的 Unicode East Asian Width 表。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `int width(String text)`
 
@@ -260,7 +258,7 @@ DisplayWidthUtil.isWide(-1);   // false
 
 ### 新类 StatsUtil
 
-包名 `com.henry.common.utils.stats`。计算 int 数组的中位数和众数，不修改入参。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.stats`。计算 int 数组的中位数和众数，不修改入参。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `int median(int[] data)`
 
@@ -362,7 +360,7 @@ EndianUtil.getLong(data, 0);     // 1
 
 ### 新类 TimeOfDayUtil
 
-包名 `com.henry.common.utils.clock`。判断一天内的时分秒，并换成从 00:00:00 起的秒数。小时 0 到 23，分和秒 0 到 59。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.clock`。判断一天内的时分秒，并换成从 00:00:00 起的秒数。小时 0 到 23，分和秒 0 到 59。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `boolean isValid(int hour, int minute, int second)`
 
@@ -386,7 +384,7 @@ TimeOfDayUtil.toSecondOfDay(24, 0, 0);   // IllegalArgumentException
 
 ### 新类 EditDistanceUtil
 
-包名 `com.henry.common.utils.edit`。按 UTF-16 码元计算 Levenshtein 编辑距离。插入、删除、替换的代价都是 1。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.edit`。按 UTF-16 码元计算 Levenshtein 编辑距离。插入、删除、替换的代价都是 1。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `int distance(String left, String right)`
 
@@ -492,7 +490,7 @@ RectUtil.width(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
 
 ### 新类 Adler32Util
 
-包名 `com.henry.common.utils.checksum`。计算 Adler-32，与同包的 `Crc32Util` 不是同一个算法。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.checksum`。计算 Adler-32，与同包的 `Crc32Util` 不是同一个算法。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `long checksum(byte[] data)`
 
@@ -516,7 +514,7 @@ Adler32Util.checksumUtf8("Wikipedia"); // 0x11E60398
 
 ### 新类 CivilDateUtil
 
-包名 `com.henry.common.utils.date`。判断公历年月日，并返回某月天数。日历是 proleptic Gregorian，年可以是 0 或负数。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.date`。判断公历年月日，并返回某月天数。日历是 proleptic Gregorian，年可以是 0 或负数。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `boolean isValid(int year, int month, int day)`
 
@@ -621,7 +619,7 @@ RectUtil.height(Long.MIN_VALUE, Long.MAX_VALUE); // ArithmeticException
 
 ### 新类 VarintUtil
 
-包名 `com.henry.common.utils.varint`。无符号 LEB128 变长整数。只接受 0 到 `Long.MAX_VALUE`。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.varint`。无符号 LEB128 变长整数。只接受 0 到 `Long.MAX_VALUE`。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `byte[] encodeUnsigned(long value)`
 
@@ -645,7 +643,7 @@ VarintUtil.decodeUnsigned(new byte[] {(byte) 0x80}, 0);   // IllegalArgumentExce
 
 ### 新类 PortUtil
 
-包名 `com.henry.common.utils.port`。判断 TCP 和 UDP 端口号。合法范围是 0 到 65535。类不能实例化。`1.0.13` 没有这个类。
+包名 `com.henry.common.utils.port`。判断 TCP 和 UDP 端口号。合法范围是 0 到 65535。类不能实例化。`1.0.13` 没有这个类。从 `1.0.14` 起可以通过 JitPack 使用。
 
 #### `boolean isValid(int port)`
 
