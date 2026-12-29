@@ -179,6 +179,29 @@ public class FractionUtil {
         return new long[] {toLong(numerator), toLong(denominator)};
     }
 
+    /**
+     * 返回两个分数的商，并约成最简形式，分母为正。
+     * {@code divide(1, 2, 1, 3)} 是 {@code {3, 2}}。{@code divide(-1, 2, 1, 2)} 是 {@code {-1, 1}}。
+     * 任一分母为 0，或右分子为 0，或约分后超出 long 时抛出 {@link IllegalArgumentException}。
+     * 每次返回新数组。不修改 {@link #multiply(long, long, long, long)} 和 {@link #reduce(long, long)}。
+     *
+     * @param leftNumerator    左分子
+     * @param leftDenominator  左分母，不能为 0
+     * @param rightNumerator   右分子，不能为 0
+     * @param rightDenominator 右分母，不能为 0
+     * @return 长度为 2 的数组，下标 0 是分子，下标 1 是正分母
+     */
+    public static long[] divide(long leftNumerator, long leftDenominator,
+            long rightNumerator, long rightDenominator) {
+        if (leftDenominator == 0L || rightDenominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        if (rightNumerator == 0L) {
+            throw new IllegalArgumentException("divisor is zero");
+        }
+        return multiply(leftNumerator, leftDenominator, rightDenominator, rightNumerator);
+    }
+
     private static long toLong(BigInteger value) {
         if (value.compareTo(LONG_MIN) < 0 || value.compareTo(LONG_MAX) > 0) {
             throw new IllegalArgumentException("fraction is out of range");

@@ -77,6 +77,22 @@ public class EndianUtil {
     }
 
     /**
+     * 从 data 的 offset 起按大端读取 2 个字节，返回无符号值，范围是 0 到 65535。
+     * {@code getUnsignedShort(new byte[] {0, 1}, 0)} 是 1。
+     * {@code getUnsignedShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0)} 是 65535。
+     * data 为 null，或 offset 小于 0，或剩余字节不足 2 个时抛出 {@link IllegalArgumentException}。
+     * 不修改 data。不修改 {@link #getShort(byte[], int)}。
+     *
+     * @param data   原数组，不能为 null
+     * @param offset 起始下标
+     * @return 0 到 65535
+     */
+    public static int getUnsignedShort(byte[] data, int offset) {
+        check(data, offset, 2);
+        return ((data[offset] & 0xff) << 8) | (data[offset + 1] & 0xff);
+    }
+
+    /**
      * 从 data 的 offset 起读取 8 个字节，按大端解释成 long。
      * 末字节是 1、其余是 0 时返回 1。最高字节是 {@code (byte) 0x80}、其余是 0 时返回 {@link Long#MIN_VALUE}。
      * data 为 null，或 offset 小于 0，或剩余字节不足 8 个时抛出 {@link IllegalArgumentException}。

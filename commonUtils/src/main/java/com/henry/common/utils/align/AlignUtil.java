@@ -46,6 +46,21 @@ public class AlignUtil {
         return sum & ~mask;
     }
 
+    /**
+     * 判断 value 是不是 alignment 的整数倍。
+     * {@code isAligned(8, 8)} 和 {@code isAligned(-8, 8)} 返回 true。{@code isAligned(9, 8)} 返回 false。
+     * alignment 不是正的 2 的幂时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #alignDown(long, long)} 和 {@link #alignUp(long, long)}。
+     *
+     * @param value     原值
+     * @param alignment 正的 2 的幂
+     * @return 已经对齐时返回 true
+     */
+    public static boolean isAligned(long value, long alignment) {
+        long mask = mask(alignment);
+        return (value & mask) == 0L;
+    }
+
     private static long mask(long alignment) {
         if (alignment <= 0L || (alignment & (alignment - 1L)) != 0L) {
             throw new IllegalArgumentException("alignment is invalid");

@@ -41,4 +41,21 @@ public class StatsUtilTest {
     public void mode_rejectsEmpty() {
         StatsUtil.mode(new int[0]);
     }
+
+    @Test
+    public void mean_floorsTowardNegativeInfinity() {
+        int[] data = new int[] {1, 2, 3};
+        assertEquals(2, StatsUtil.mean(data));
+        assertEquals(1, data[0]);
+        assertEquals(1, StatsUtil.mean(new int[] {1, 2}));
+        assertEquals(-3, StatsUtil.mean(new int[] {-3, -2}));
+        assertEquals(7, StatsUtil.mean(new int[] {7}));
+        assertEquals(Integer.MIN_VALUE, StatsUtil.mean(new int[] {Integer.MIN_VALUE, Integer.MIN_VALUE}));
+        assertEquals(2, StatsUtil.median(new int[] {3, 1, 2}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void mean_rejectsEmpty() {
+        StatsUtil.mean(new int[0]);
+    }
 }

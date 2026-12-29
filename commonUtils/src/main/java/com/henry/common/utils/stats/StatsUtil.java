@@ -1,5 +1,6 @@
 package com.henry.common.utils.stats;
 
+import java.math.BigInteger;
 import java.util.Arrays;
 
 /**
@@ -53,6 +54,29 @@ public class StatsUtil {
             }
         }
         return bestValue;
+    }
+
+    /**
+     * 返回算术平均数，按向负无穷取整。
+     * {@code mean(new int[] {1, 2, 3})} 是 2。{@code mean(new int[] {1, 2})} 是 1。
+     * {@code mean(new int[] {-3, -2})} 是 -3。
+     * data 为 null 或长度为 0 时抛出 {@link IllegalArgumentException}。不修改 data。
+     * 不修改 {@link #median(int[])} 和 {@link #mode(int[])}。
+     *
+     * @param data 原数组，不能为 null 或空
+     * @return 向负无穷取整后的平均数
+     */
+    public static int mean(int[] data) {
+        copy(data);
+        BigInteger sum = BigInteger.ZERO;
+        for (int i = 0; i < data.length; i++) {
+            sum = sum.add(BigInteger.valueOf(data[i]));
+        }
+        BigInteger[] divided = sum.divideAndRemainder(BigInteger.valueOf(data.length));
+        if (divided[1].signum() < 0) {
+            return divided[0].subtract(BigInteger.ONE).intValue();
+        }
+        return divided[0].intValue();
     }
 
     private static int[] copy(int[] data) {

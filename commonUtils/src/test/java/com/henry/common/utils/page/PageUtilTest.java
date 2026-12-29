@@ -61,4 +61,19 @@ public class PageUtilTest {
     public void pageOf_rejectsZeroPageSize() {
         PageUtil.pageOf(0, 0);
     }
+
+    @Test
+    public void itemCount_returnsTheItemsOnThatPage() {
+        assertEquals(0, PageUtil.itemCount(0, 0, 10));
+        assertEquals(10, PageUtil.itemCount(25, 0, 10));
+        assertEquals(10, PageUtil.itemCount(25, 1, 10));
+        assertEquals(5, PageUtil.itemCount(25, 2, 10));
+        assertEquals(0, PageUtil.itemCount(25, 3, 10));
+        assertEquals(1, PageUtil.pageCount(10, 10));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void itemCount_rejectsNegativePage() {
+        PageUtil.itemCount(10, -1, 5);
+    }
 }

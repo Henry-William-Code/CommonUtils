@@ -32,4 +32,18 @@ public class PortUtil {
     public static boolean isWellKnown(int port) {
         return port >= 0 && port <= 1023;
     }
+
+    /**
+     * 判断 port 是否是 1024 到 49151 的注册端口。
+     * 非法端口返回 false，不抛异常。
+     * {@code isRegistered(1024)} 和 {@code isRegistered(49151)} 返回 true。
+     * {@code isRegistered(1023)} 和 {@code isRegistered(49152)} 返回 false。
+     * 不修改 {@link #isValid(int)} 和 {@link #isWellKnown(int)}。
+     *
+     * @param port 端口号
+     * @return 注册端口时返回 true
+     */
+    public static boolean isRegistered(int port) {
+        return port >= 1024 && port <= 49151;
+    }
 }

@@ -252,4 +252,27 @@ public class ObjectUtil {
         }
         return true;
     }
+
+    /**
+     * 返回第一个不是 null 的参数下标。
+     * values 本身为 null、没有参数，或全部是 null 时返回 -1。
+     * {@code firstNonNullIndex(null, "a", "b")} 是 1。
+     * 调用 {@code firstNonNullIndex(null)} 时，这个 null 会作为数组本身传入，因此返回 -1。
+     * 若要检查一个值为 null 的元素，写成 {@code firstNonNullIndex((Object) null)}，此时返回 -1。
+     * 不调用元素的方法。不修改 {@link #firstNonNull(Object[])} 和 {@link #firstNullIndex(Object[])}。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 第一个非 null 的下标；没有时返回 -1
+     */
+    public static int firstNonNullIndex(Object... values) {
+        if (values == null) {
+            return -1;
+        }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] != null) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }

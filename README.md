@@ -2,12 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前发布版本是 `1.0.14`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.14` | JitPack `CommonUtils:1.0.14` | 包含 `1.0.13` 的全部方法，以及「1.0.14 新增」一节 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
@@ -22,7 +23,7 @@ Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，�
 | 已发布 `1.0.3` | JitPack `CommonUtils:1.0.3` | 包含 `1.0.2` 的全部方法，以及「1.0.3 新增」一节 |
 | 已发布 `1.0.2` | JitPack `CommonUtils:1.0.2` | 只包含「已发布 1.0.2 的工具类」一节里的方法 |
 
-`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.14` 沿用该包结构，没有修改此前已发布方法的签名和返回值。
+`1.0.1` 的类还在 `com.henry.common.utils` 根包下。`1.0.2` 起改为下面的子包。`1.0.1` 与 `1.0.2` 的类名位置不同，不能混用。`1.0.3` 至 `1.0.14` 沿用该包结构，没有修改此前已发布方法的签名和返回值。main 上尚未发布的 API 同样没有修改这些签名和返回值，也不能通过 `1.0.1` 至 `1.0.14` 的任何一个 tag 调用。
 
 ## 依赖 1.0.14
 
@@ -45,6 +46,154 @@ dependencies {
 ```
 
 `1.0.14` 包含到「1.0.14 新增」为止的全部已发布方法。仍使用 `1.0.13` 的工程不能调用「1.0.14 新增」。
+
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil` 和该节的已有类新方法。
+
+## main 上尚未发布
+
+这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.14` 调用。`1.0.14` 已发布方法的签名和返回值没有改。
+
+这一节的目录：
+
+- 新类 `GrayCodeUtil`：`toGray`、`fromGray`
+- 新类 `Base64UrlUtil`：`encode`、`decode`
+- `StatsUtil.mean`
+- `CivilDateUtil.isLeapYear`
+- `PortUtil.isRegistered`
+- `PageUtil.itemCount`
+- `FractionUtil.divide`
+- `AlignUtil.isAligned`
+- `EndianUtil.getUnsignedShort`
+- `ObjectUtil.firstNonNullIndex`
+
+### 新类 GrayCodeUtil
+
+包名 `com.henry.common.utils.gray`。二进制反射格雷码。相邻值只有一位不同。类不能实例化。`1.0.14` 没有这个类。
+
+#### `long toGray(long value)`
+
+把普通二进制转成格雷码。`toGray(2)` 是 3，`toGray(3)` 是 2。不抛异常。
+
+```java
+GrayCodeUtil.toGray(0L); // 0
+GrayCodeUtil.toGray(2L); // 3
+GrayCodeUtil.toGray(3L); // 2
+```
+
+#### `long fromGray(long gray)`
+
+把格雷码转回普通二进制。`fromGray(toGray(value))` 等于 value。不抛异常。不改变 `toGray`。
+
+```java
+GrayCodeUtil.fromGray(3L); // 2
+GrayCodeUtil.fromGray(2L); // 3
+GrayCodeUtil.fromGray(GrayCodeUtil.toGray(-1L)); // -1
+```
+
+### 新类 Base64UrlUtil
+
+包名 `com.henry.common.utils.base64url`。RFC 4648 的 URL 安全 Base64。字母表是 `A-Z a-z 0-9 - _`，编码带 `=` 填充。与 `Base64Util` 的标准字母表不同。类不能实例化。`1.0.14` 没有这个类。
+
+#### `String encode(byte[] data)`
+
+把字节编成 URL 安全 Base64。null 或空数组返回空串。`Man` 得到 `TWFu`。`{(byte) 0xfb, (byte) 0xff}` 得到 `-_8=`。不修改 data。
+
+```java
+Base64UrlUtil.encode("Man".getBytes(java.nio.charset.StandardCharsets.US_ASCII)); // "TWFu"
+Base64UrlUtil.encode(new byte[] {(byte) 0xfb, (byte) 0xff}); // "-_8="
+Base64UrlUtil.encode(null); // ""
+```
+
+#### `byte[] decode(String text)`
+
+解码 URL 安全 Base64。接受带填充或不带填充的文本。空串返回空数组。null、标准字母表的 `+` 或 `/`、长度不合法时抛出 `IllegalArgumentException`。不改变 `encode`。
+
+```java
+Base64UrlUtil.decode("TWFu"); // Man
+Base64UrlUtil.decode("TQ");   // M
+Base64UrlUtil.decode("+/8="); // IllegalArgumentException
+```
+
+### 已有类新增
+
+#### `int StatsUtil.mean(int[] data)`
+
+返回算术平均数，按向负无穷取整。`mean(new int[] {1, 2})` 是 1。`mean(new int[] {-3, -2})` 是 -3。null 或空数组抛出 `IllegalArgumentException`。不修改 data。不改变 `median`。
+
+```java
+StatsUtil.mean(new int[] {1, 2, 3}); // 2
+StatsUtil.mean(new int[] {1, 2});    // 1
+StatsUtil.mean(new int[] {-3, -2});  // -3
+```
+
+#### `boolean CivilDateUtil.isLeapYear(int year)`
+
+判断 year 是不是闰年。`isLeapYear(2024)` 和 `isLeapYear(2000)` 为 true。`isLeapYear(1900)` 为 false。年可以是 0 或负数。不抛异常。不改变 `daysInMonth`。
+
+```java
+CivilDateUtil.isLeapYear(2024); // true
+CivilDateUtil.isLeapYear(1900); // false
+CivilDateUtil.isLeapYear(0);    // true
+```
+
+#### `boolean PortUtil.isRegistered(int port)`
+
+port 是 1024 到 49151 的注册端口时返回 true。非法端口返回 false，不抛异常。不改变 `isWellKnown`。
+
+```java
+PortUtil.isRegistered(1024);  // true
+PortUtil.isRegistered(49151); // true
+PortUtil.isRegistered(80);    // false
+```
+
+#### `int PageUtil.itemCount(int total, int page, int pageSize)`
+
+返回这一页实际有多少条。`itemCount(25, 2, 10)` 是 5。页号超出最后一页时返回 0。total 或 page 小于 0，或 pageSize 小于等于 0 时抛出 `IllegalArgumentException`。不改变 `pageCount`。
+
+```java
+PageUtil.itemCount(25, 0, 10); // 10
+PageUtil.itemCount(25, 2, 10); // 5
+PageUtil.itemCount(25, 3, 10); // 0
+```
+
+#### `long[] FractionUtil.divide(long leftNumerator, long leftDenominator, long rightNumerator, long rightDenominator)`
+
+返回两个分数的商，并约成最简形式，分母为正。`divide(1, 2, 1, 3)` 是 `{3, 2}`。任一分母为 0，或右分子为 0，或约分后超出 long 时抛出 `IllegalArgumentException`。每次返回新数组。不改变 `multiply`。
+
+```java
+FractionUtil.divide(1L, 2L, 1L, 3L); // {3, 2}
+FractionUtil.divide(1L, 2L, 1L, 2L); // {1, 1}
+FractionUtil.divide(1L, 2L, 0L, 3L); // IllegalArgumentException
+```
+
+#### `boolean AlignUtil.isAligned(long value, long alignment)`
+
+value 是 alignment 的整数倍时返回 true。`isAligned(8, 8)` 为 true，`isAligned(9, 8)` 为 false。alignment 不是正的 2 的幂时抛出 `IllegalArgumentException`。不改变 `alignDown`。
+
+```java
+AlignUtil.isAligned(8L, 8L); // true
+AlignUtil.isAligned(9L, 8L); // false
+AlignUtil.isAligned(8L, 3L); // IllegalArgumentException
+```
+
+#### `int EndianUtil.getUnsignedShort(byte[] data, int offset)`
+
+按大端读取 2 个字节，返回 0 到 65535。`{(byte) 0xff, (byte) 0xff}` 得到 65535。null 或剩余不足 2 字节时抛出 `IllegalArgumentException`。不改变 `getShort`。
+
+```java
+EndianUtil.getUnsignedShort(new byte[] {0, 1}, 0); // 1
+EndianUtil.getUnsignedShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0); // 65535
+```
+
+#### `int ObjectUtil.firstNonNullIndex(Object... values)`
+
+返回第一个不是 null 的参数下标。数组本身为 null、没有参数，或全部是 null 时返回 -1。`firstNonNullIndex(null, "a")` 是 1。不改变 `firstNullIndex`。
+
+```java
+ObjectUtil.firstNonNullIndex(null, "a", "b"); // 1
+ObjectUtil.firstNonNullIndex((Object) null);  // -1
+ObjectUtil.firstNonNullIndex();               // -1
+```
 
 ## 1.0.14 新增
 

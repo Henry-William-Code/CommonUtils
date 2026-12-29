@@ -45,6 +45,26 @@ public class CivilDateUtil {
         return monthLength(year, month);
     }
 
+    /**
+     * 判断 year 是不是闰年。
+     * 规则与 {@link #daysInMonth(int, int)} 相同：能被 4 整除，但世纪年必须能被 400 整除。
+     * {@code isLeapYear(2024)} 和 {@code isLeapYear(2000)} 返回 true。
+     * {@code isLeapYear(2023)} 和 {@code isLeapYear(1900)} 返回 false。
+     * 年可以是 0 或负数。不抛异常。不修改 {@link #daysInMonth(int, int)}。
+     *
+     * @param year 年，允许为 0 或负数
+     * @return 闰年时返回 true
+     */
+    public static boolean isLeapYear(int year) {
+        if (year % 4 != 0) {
+            return false;
+        }
+        if (year % 100 != 0) {
+            return true;
+        }
+        return year % 400 == 0;
+    }
+
     private static int monthLength(int year, int month) {
         if (month == 2) {
             return isLeapYear(year) ? 29 : 28;
@@ -53,15 +73,5 @@ public class CivilDateUtil {
             return 30;
         }
         return 31;
-    }
-
-    private static boolean isLeapYear(int year) {
-        if (year % 4 != 0) {
-            return false;
-        }
-        if (year % 100 != 0) {
-            return true;
-        }
-        return year % 400 == 0;
     }
 }

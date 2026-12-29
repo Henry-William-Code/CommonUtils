@@ -106,4 +106,19 @@ public class EndianUtilTest {
     public void putLong_rejectsShortTail() {
         EndianUtil.putLong(new byte[] {1, 2, 3, 4, 5, 6, 7}, 0, 1L);
     }
+
+    @Test
+    public void getUnsignedShort_readsTheUnsignedValue() {
+        assertEquals(1, EndianUtil.getUnsignedShort(new byte[] {0, 1}, 0));
+        assertEquals(65535, EndianUtil.getUnsignedShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0));
+        assertEquals(-1, EndianUtil.getShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0));
+        byte[] data = new byte[] {9, 1, 2};
+        assertEquals(258, EndianUtil.getUnsignedShort(data, 1));
+        assertEquals(9, data[0]);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getUnsignedShort_rejectsShortTail() {
+        EndianUtil.getUnsignedShort(new byte[] {1}, 0);
+    }
 }

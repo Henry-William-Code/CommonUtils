@@ -25,4 +25,15 @@ public class PortUtilTest {
         assertFalse(PortUtil.isWellKnown(65536));
         assertTrue(PortUtil.isValid(1024));
     }
+
+    @Test
+    public void isRegistered_acceptsTheRegisteredRange() {
+        assertTrue(PortUtil.isRegistered(1024));
+        assertTrue(PortUtil.isRegistered(49151));
+        assertFalse(PortUtil.isRegistered(1023));
+        assertFalse(PortUtil.isRegistered(49152));
+        assertFalse(PortUtil.isRegistered(-1));
+        assertFalse(PortUtil.isRegistered(65536));
+        assertTrue(PortUtil.isWellKnown(80));
+    }
 }

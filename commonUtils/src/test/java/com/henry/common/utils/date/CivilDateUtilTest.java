@@ -38,4 +38,15 @@ public class CivilDateUtilTest {
     public void daysInMonth_rejectsMonth13() {
         CivilDateUtil.daysInMonth(2024, 13);
     }
+
+    @Test
+    public void isLeapYear_usesGregorianRules() {
+        assertTrue(CivilDateUtil.isLeapYear(2024));
+        assertTrue(CivilDateUtil.isLeapYear(2000));
+        assertTrue(CivilDateUtil.isLeapYear(0));
+        assertTrue(CivilDateUtil.isLeapYear(-2000));
+        assertFalse(CivilDateUtil.isLeapYear(2023));
+        assertFalse(CivilDateUtil.isLeapYear(1900));
+        assertEquals(29, CivilDateUtil.daysInMonth(2024, 2));
+    }
 }

@@ -103,4 +103,17 @@ public class FractionUtilTest {
     public void multiply_rejectsZeroDenominator() {
         FractionUtil.multiply(1L, 0L, 1L, 1L);
     }
+
+    @Test
+    public void divide_reducesTheQuotient() {
+        assertArrayEquals(new long[] {3L, 2L}, FractionUtil.divide(1L, 2L, 1L, 3L));
+        assertArrayEquals(new long[] {-1L, 1L}, FractionUtil.divide(-1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {1L, 1L}, FractionUtil.divide(1L, 2L, 1L, 2L));
+        assertArrayEquals(new long[] {1L, 3L}, FractionUtil.multiply(1L, 2L, 2L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void divide_rejectsZeroDivisor() {
+        FractionUtil.divide(1L, 2L, 0L, 3L);
+    }
 }

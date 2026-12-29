@@ -76,4 +76,35 @@ public class PageUtil {
         }
         return index / pageSize;
     }
+
+    /**
+     * 返回这一页实际有多少条。页号从 0 开始。
+     * {@code itemCount(25, 0, 10)} 是 10，{@code itemCount(25, 2, 10)} 是 5。
+     * 页号超出最后一页时返回 0。{@code itemCount(0, 0, 10)} 是 0。
+     * total 或 page 小于 0，或 pageSize 小于等于 0 时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #pageCount(int, int)} 和 {@link #pageOf(int, int)}。
+     *
+     * @param total    条目总数，不能为负
+     * @param page     页号，从 0 开始
+     * @param pageSize 每页条数，必须为正
+     * @return 这一页的条数
+     */
+    public static int itemCount(int total, int page, int pageSize) {
+        if (total < 0) {
+            throw new IllegalArgumentException("total is negative");
+        }
+        if (page < 0) {
+            throw new IllegalArgumentException("page is negative");
+        }
+        if (pageSize <= 0) {
+            throw new IllegalArgumentException("page size is invalid");
+        }
+        int pages = pageCount(total, pageSize);
+        if (page >= pages) {
+            return 0;
+        }
+        int start = offset(page, pageSize);
+        int remaining = total - start;
+        return remaining < pageSize ? remaining : pageSize;
+    }
 }

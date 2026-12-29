@@ -3,6 +3,8 @@ package com.henry.common.utils.align;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class AlignUtilTest {
 
@@ -40,5 +42,19 @@ public class AlignUtilTest {
     @Test(expected = ArithmeticException.class)
     public void alignUp_rejectsOverflow() {
         AlignUtil.alignUp(Long.MAX_VALUE, 2L);
+    }
+
+    @Test
+    public void isAligned_checksTheAlignmentMask() {
+        assertTrue(AlignUtil.isAligned(8L, 8L));
+        assertTrue(AlignUtil.isAligned(-8L, 8L));
+        assertTrue(AlignUtil.isAligned(0L, 8L));
+        assertFalse(AlignUtil.isAligned(9L, 8L));
+        assertEquals(8L, AlignUtil.alignDown(9L, 8L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void isAligned_rejectsNonPowerOfTwo() {
+        AlignUtil.isAligned(8L, 3L);
     }
 }
