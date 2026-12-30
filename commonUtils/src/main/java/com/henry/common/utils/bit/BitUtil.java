@@ -202,6 +202,21 @@ public class BitUtil {
         return (Long.bitCount(value) & 1) != 0;
     }
 
+    /**
+     * 返回两个 long 有多少位不同，范围是 0 到 64。
+     * {@code hammingDistance(0, 0)} 是 0。{@code hammingDistance(1, 0)} 是 1。
+     * {@code hammingDistance(-1, 0)} 是 64。不抛异常。
+     * 不修改 {@link #bitCount(long)} 和 {@link #oddParity(long)}。
+     * 这和 {@code BytesUtil.hamming} 不是同一个方法。
+     *
+     * @param left  左值
+     * @param right 右值
+     * @return 不同位的个数
+     */
+    public static int hammingDistance(long left, long right) {
+        return Long.bitCount(left ^ right);
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

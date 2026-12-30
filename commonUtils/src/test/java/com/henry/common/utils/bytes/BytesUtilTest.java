@@ -341,4 +341,21 @@ public class BytesUtilTest {
     public void mismatch_rejectsNull() {
         BytesUtil.mismatch(null, new byte[] {1});
     }
+
+    @Test
+    public void commonPrefixLength_countsTheSharedStart() {
+        assertEquals(0, BytesUtil.commonPrefixLength(new byte[0], new byte[] {1}));
+        assertEquals(2, BytesUtil.commonPrefixLength(new byte[] {1, 2, 3}, new byte[] {1, 2, 9}));
+        assertEquals(2, BytesUtil.commonPrefixLength(new byte[] {1, 2}, new byte[] {1, 2, 3}));
+        assertEquals(0, BytesUtil.commonPrefixLength(new byte[] {1}, new byte[] {2}));
+        byte[] left = new byte[] {1, 2};
+        assertEquals(2, BytesUtil.commonPrefixLength(left, new byte[] {1, 2}));
+        assertEquals(1, left[0]);
+        assertEquals(-1, BytesUtil.mismatch(left, new byte[] {1, 2}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void commonPrefixLength_rejectsNull() {
+        BytesUtil.commonPrefixLength(null, new byte[] {1});
+    }
 }

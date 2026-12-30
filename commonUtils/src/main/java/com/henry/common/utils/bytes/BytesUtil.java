@@ -423,4 +423,26 @@ public class BytesUtil {
         }
         return limit;
     }
+
+    /**
+     * 返回两个 byte 数组从开头起相同的字节数。
+     * 任一边为空时返回 0。{@code commonPrefixLength(new byte[] {1, 2, 3}, new byte[] {1, 2, 9})} 是 2。
+     * 任一边为 null 时抛出 {@link IllegalArgumentException}。不修改入参。
+     * 不修改 {@link #mismatch(byte[], byte[])} 和 {@link #startsWith(byte[], byte[])}。
+     *
+     * @param left  左数组，不能为 null
+     * @param right 右数组，不能为 null
+     * @return 公共前缀长度
+     */
+    public static int commonPrefixLength(byte[] left, byte[] right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        int limit = left.length < right.length ? left.length : right.length;
+        int length = 0;
+        while (length < limit && left[length] == right[length]) {
+            length++;
+        }
+        return length;
+    }
 }

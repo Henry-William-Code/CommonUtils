@@ -424,4 +424,15 @@ public class CollectionUtilTest {
         assertFalse(CollectionUtil.containsAll(Arrays.asList("a"), Arrays.asList("a", "b")));
         assertEquals(2, CollectionUtil.countNonNull(Arrays.asList("a", null, "b")));
     }
+
+    @Test
+    public void containsAny_findsAtLeastOneSharedElement() {
+        assertFalse(CollectionUtil.containsAny(null, Arrays.asList("a")));
+        assertFalse(CollectionUtil.containsAny(Arrays.asList("a"), null));
+        assertFalse(CollectionUtil.containsAny(Arrays.asList("a"), Collections.emptyList()));
+        assertTrue(CollectionUtil.containsAny(Arrays.asList("a", "b"), Arrays.asList("c", "b")));
+        assertTrue(CollectionUtil.containsAny(Arrays.asList("a", null), Arrays.asList((String) null)));
+        assertFalse(CollectionUtil.containsAny(Arrays.asList("a"), Arrays.asList("b")));
+        assertTrue(CollectionUtil.containsAll(Arrays.asList("a", "b"), Arrays.asList("a")));
+    }
 }

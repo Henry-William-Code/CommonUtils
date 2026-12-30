@@ -171,4 +171,30 @@ public class IntervalUtil {
         }
         return union.longValue();
     }
+
+    /**
+     * 返回两个半开区间之间的空隙长度。
+     * 重叠或端点相接时返回 0。{@code gapLength(0, 2, 5, 7)} 是 3。
+     * 任一边的上界小于下界时抛出 {@link IllegalArgumentException}，不交换边界。
+     * 空隙长度无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #overlaps(long, long, long, long)} 和 {@link #unionLength(long, long, long, long)}。
+     *
+     * @param leftStart  左下界，包含
+     * @param leftEnd    左上界，不包含
+     * @param rightStart 右下界，包含
+     * @param rightEnd   右上界，不包含
+     * @return 空隙长度；没有空隙时返回 0
+     */
+    public static long gapLength(long leftStart, long leftEnd, long rightStart, long rightEnd) {
+        if (leftEnd < leftStart || rightEnd < rightStart) {
+            throw new IllegalArgumentException("end is before start");
+        }
+        if (leftEnd <= rightStart) {
+            return leftEnd == rightStart ? 0L : length(leftEnd, rightStart);
+        }
+        if (rightEnd <= leftStart) {
+            return rightEnd == leftStart ? 0L : length(rightEnd, leftStart);
+        }
+        return 0L;
+    }
 }

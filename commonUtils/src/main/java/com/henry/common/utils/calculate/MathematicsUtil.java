@@ -286,6 +286,37 @@ public class MathematicsUtil {
     }
 
     /**
+     * 判断 value 是不是完全立方数。
+     * 0、1 和 -1 返回 true。{@code isCube(8)} 和 {@code isCube(-8)} 返回 true。
+     * {@code isCube(9)} 和 {@code isCube(-9)} 返回 false。
+     * {@code Long.MIN_VALUE} 返回 true，因为 {@code -2097152} 的立方是 {@code Long.MIN_VALUE}。
+     * {@code Long.MAX_VALUE} 返回 false。不抛异常。
+     * 不修改 {@link #isSquare(long)} 和 {@link #midpoint(long, long)}。
+     *
+     * @param value 原值
+     * @return 完全立方数时返回 true
+     */
+    public static boolean isCube(long value) {
+        BigInteger target = BigInteger.valueOf(value);
+        BigInteger low = BigInteger.valueOf(-2097152L);
+        BigInteger high = BigInteger.valueOf(2097151L);
+        while (low.compareTo(high) <= 0) {
+            BigInteger mid = low.add(high).shiftRight(1);
+            BigInteger cube = mid.multiply(mid).multiply(mid);
+            int compared = cube.compareTo(target);
+            if (compared == 0) {
+                return true;
+            }
+            if (compared < 0) {
+                low = mid.add(BigInteger.ONE);
+            } else {
+                high = mid.subtract(BigInteger.ONE);
+            }
+        }
+        return false;
+    }
+
+    /**
      * 返回 long 的符号。
      * 负数返回 -1，0 返回 0，正数返回 1。{@link Long#MIN_VALUE} 返回 -1，不抛异常。
      * 不修改 {@link #abs(long)}。

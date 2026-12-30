@@ -88,4 +88,22 @@ public class RectUtilTest {
     public void containsRect_rejectsReversedInnerWidth() {
         RectUtil.containsRect(0L, 0L, 10L, 10L, 5L, 0L, 2L, 3L);
     }
+
+    @Test
+    public void area_multipliesWidthAndHeight() {
+        assertEquals(6L, RectUtil.area(0L, 0L, 2L, 3L));
+        assertEquals(0L, RectUtil.area(0L, 0L, 0L, 3L));
+        assertEquals(1L, RectUtil.area(Long.MAX_VALUE - 1L, 0L, Long.MAX_VALUE, 1L));
+        assertEquals(5L, RectUtil.width(0L, 5L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void area_rejectsReversedWidth() {
+        RectUtil.area(2L, 0L, 1L, 3L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void area_rejectsOverflow() {
+        RectUtil.area(0L, 0L, Long.MAX_VALUE, 2L);
+    }
 }

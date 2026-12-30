@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`）、`ZigZagUtil`（包 `com.henry.common.utils.zigzag`）、`HttpStatusUtil`（包 `com.henry.common.utils.http`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`、`TimeUtil.monthOfUtcYear`、`BitUtil.hammingDistance`、`ColorUtil.isTransparent`、`BytesUtil.commonPrefixLength`、`MathematicsUtil.isCube`、`CollectionUtil.containsAny`、`IntervalUtil.gapLength`、`RectUtil.area`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.14` | JitPack `CommonUtils:1.0.14` | 包含 `1.0.13` 的全部方法，以及「1.0.14 新增」一节 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
@@ -47,7 +47,7 @@ dependencies {
 
 `1.0.14` 包含到「1.0.14 新增」为止的全部已发布方法。仍使用 `1.0.13` 的工程不能调用「1.0.14 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -65,6 +65,16 @@ dependencies {
 - `AlignUtil.isAligned`
 - `EndianUtil.getUnsignedShort`
 - `ObjectUtil.firstNonNullIndex`
+- 新类 `ZigZagUtil`：`encode`、`decode`
+- 新类 `HttpStatusUtil`：`isValid`、`isSuccess`
+- `TimeUtil.monthOfUtcYear`
+- `BitUtil.hammingDistance`
+- `ColorUtil.isTransparent`
+- `BytesUtil.commonPrefixLength`
+- `MathematicsUtil.isCube`
+- `CollectionUtil.containsAny`
+- `IntervalUtil.gapLength`
+- `RectUtil.area`
 
 ### 新类 GrayCodeUtil
 
@@ -193,6 +203,131 @@ EndianUtil.getUnsignedShort(new byte[] {(byte) 0xff, (byte) 0xff}, 0); // 65535
 ObjectUtil.firstNonNullIndex(null, "a", "b"); // 1
 ObjectUtil.firstNonNullIndex((Object) null);  // -1
 ObjectUtil.firstNonNullIndex();               // -1
+```
+
+### 新类 ZigZagUtil
+
+包名 `com.henry.common.utils.zigzag`。ZigZag 编码。把有符号 long 映射成适合变长整数的形态。类不能实例化。`1.0.14` 没有这个类。
+
+#### `long encode(long value)`
+
+把有符号值编成 ZigZag。`encode(0)` 是 0，`encode(-1)` 是 1，`encode(1)` 是 2。`encode(Long.MIN_VALUE)` 是 -1。不抛异常。
+
+```java
+ZigZagUtil.encode(0L);  // 0
+ZigZagUtil.encode(-1L); // 1
+ZigZagUtil.encode(1L);  // 2
+```
+
+#### `long decode(long encoded)`
+
+把 ZigZag 编码还原成有符号值。`decode(encode(value))` 等于 value。不抛异常。不改变 `encode`。
+
+```java
+ZigZagUtil.decode(1L); // -1
+ZigZagUtil.decode(2L); // 1
+ZigZagUtil.decode(ZigZagUtil.encode(Long.MIN_VALUE)); // Long.MIN_VALUE
+```
+
+### 新类 HttpStatusUtil
+
+包名 `com.henry.common.utils.http`。判断 HTTP 状态码。合法范围是 100 到 599。类不能实例化。`1.0.14` 没有这个类。
+
+#### `boolean isValid(int code)`
+
+code 落在 100 到 599 时返回 true。端点都合法。超出范围返回 false，不抛异常。
+
+```java
+HttpStatusUtil.isValid(100); // true
+HttpStatusUtil.isValid(599); // true
+HttpStatusUtil.isValid(99);  // false
+```
+
+#### `boolean isSuccess(int code)`
+
+code 是 200 到 299 时返回 true。其他值返回 false，不抛异常。不改变 `isValid`。
+
+```java
+HttpStatusUtil.isSuccess(200); // true
+HttpStatusUtil.isSuccess(204); // true
+HttpStatusUtil.isSuccess(404); // false
+```
+
+### 已有类新增
+
+#### `int TimeUtil.monthOfUtcYear(long millis)`
+
+返回 millis 所在 UTC 月，范围是 1 到 12。日界是 floor。`0` 返回 1，`-1` 返回 12。不抛出 `ArithmeticException`。不改变 `dayOfUtcMonth`。
+
+```java
+TimeUtil.monthOfUtcYear(0L);  // 1
+TimeUtil.monthOfUtcYear(-1L); // 12
+```
+
+#### `int BitUtil.hammingDistance(long left, long right)`
+
+返回两个 long 有多少位不同，范围是 0 到 64。`hammingDistance(-1, 0)` 是 64。不抛异常。不改变 `bitCount`。这和 `BytesUtil.hamming` 不是同一个方法。
+
+```java
+BitUtil.hammingDistance(1L, 0L);  // 1
+BitUtil.hammingDistance(-1L, 0L); // 64
+```
+
+#### `boolean ColorUtil.isTransparent(int color)`
+
+alpha 等于 0 时返回 true。`isTransparent(0x00ABCDEF)` 为 true，`isTransparent(0x80ABCDEF)` 为 false。不抛异常。不改变 `isOpaque`。
+
+```java
+ColorUtil.isTransparent(0x00ABCDEF); // true
+ColorUtil.isTransparent(0x80ABCDEF); // false
+```
+
+#### `int BytesUtil.commonPrefixLength(byte[] left, byte[] right)`
+
+返回从开头起相同的字节数。任一边为空时返回 0。null 抛出 `IllegalArgumentException`。不改变 `mismatch`。
+
+```java
+BytesUtil.commonPrefixLength(new byte[] {1, 2, 3}, new byte[] {1, 2, 9}); // 2
+BytesUtil.commonPrefixLength(new byte[] {1}, new byte[] {2});            // 0
+```
+
+#### `boolean MathematicsUtil.isCube(long value)`
+
+完全立方数返回 true。`isCube(8)` 和 `isCube(-8)` 为 true。`isCube(9)` 为 false。`Long.MIN_VALUE` 为 true。不抛异常。不改变 `isSquare`。
+
+```java
+MathematicsUtil.isCube(8L);  // true
+MathematicsUtil.isCube(-8L); // true
+MathematicsUtil.isCube(9L);  // false
+```
+
+#### `boolean CollectionUtil.containsAny(Collection<?> data, Collection<?> candidates)`
+
+data 包含 candidates 里至少一个元素时返回 true。任一边为 null 或空时返回 false。不改变 `containsAll`。
+
+```java
+CollectionUtil.containsAny(Arrays.asList("a", "b"), Arrays.asList("c", "b")); // true
+CollectionUtil.containsAny(Arrays.asList("a"), Arrays.asList("b"));          // false
+```
+
+#### `long IntervalUtil.gapLength(long leftStart, long leftEnd, long rightStart, long rightEnd)`
+
+返回两个半开区间之间的空隙长度。重叠或端点相接时返回 0。`gapLength(0, 2, 5, 7)` 是 3。上界小于下界时抛出 `IllegalArgumentException`。空隙超出 long 时抛出 `ArithmeticException`。不改变 `unionLength`。
+
+```java
+IntervalUtil.gapLength(0L, 2L, 5L, 7L); // 3
+IntervalUtil.gapLength(0L, 2L, 2L, 4L); // 0
+IntervalUtil.gapLength(2L, 1L, 0L, 2L); // IllegalArgumentException
+```
+
+#### `long RectUtil.area(long left, long top, long right, long bottom)`
+
+返回宽乘高。宽或高为 0 时返回 0。任一边反向时抛出 `IllegalArgumentException`。乘积超出 long 时抛出 `ArithmeticException`。不改变 `width`。
+
+```java
+RectUtil.area(0L, 0L, 2L, 3L);                 // 6
+RectUtil.area(0L, 0L, 0L, 3L);                 // 0
+RectUtil.area(0L, 0L, Long.MAX_VALUE, 2L);     // ArithmeticException
 ```
 
 ## 1.0.14 新增

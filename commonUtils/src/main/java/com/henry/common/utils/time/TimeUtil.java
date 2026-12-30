@@ -874,6 +874,20 @@ public class TimeUtil {
         return day == 6 || day == 7;
     }
 
+    /**
+     * 返回 millis 所在 UTC 月，范围是 1 到 12。
+     * 日历与 {@link #dayOfUtcMonth(long)} 相同，日界是 floor。
+     * {@code 0} 是 1970-01-01，因此返回 1。{@code -1} 是 1969-12-31，因此返回 12。
+     * 不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #dayOfUtcMonth(long)} 和 {@link #isUtcWeekend(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 1 到 12 的月份
+     */
+    public static int monthOfUtcYear(long millis) {
+        return (int) civilFromUnixDay(utcDayIndex(millis))[1];
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

@@ -272,6 +272,18 @@ public class ColorUtil {
         return (color >>> 24) == 255;
     }
 
+    /**
+     * 判断颜色是不是全透明，也就是 alpha 等于 0。
+     * {@code isTransparent(0x00ABCDEF)} 返回 true。{@code isTransparent(0x80ABCDEF)} 返回 false。
+     * 不抛异常。不修改 {@link #alpha(int)} 和 {@link #isOpaque(int)}。
+     *
+     * @param color ARGB int
+     * @return alpha 为 0 时返回 true
+     */
+    public static boolean isTransparent(int color) {
+        return (color >>> 24) == 0;
+    }
+
     private static String expand(String text) {
         int hexLength = text.length() - 1;
         if (hexLength == 8) {

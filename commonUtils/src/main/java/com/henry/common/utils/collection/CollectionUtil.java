@@ -513,4 +513,26 @@ public class CollectionUtil {
         }
         return true;
     }
+
+    /**
+     * 判断 data 是否包含 candidates 里的至少一个元素。
+     * data 或 candidates 为 null 或空时返回 false。
+     * 元素比较与 {@link #contains(Collection, Object)} 相同。不修改入参。
+     * 不修改 {@link #containsAll(Collection, Collection)} 和 {@link #contains(Collection, Object)}。
+     *
+     * @param data       被检查的集合，允许为 null
+     * @param candidates 候选元素，允许为 null
+     * @return 至少有一个候选元素在 data 里时返回 true
+     */
+    public static boolean containsAny(Collection<?> data, Collection<?> candidates) {
+        if (data == null || candidates == null || data.isEmpty() || candidates.isEmpty()) {
+            return false;
+        }
+        for (Object value : candidates) {
+            if (data.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

@@ -271,4 +271,14 @@ public class ColorUtilTest {
         assertEquals(255, ColorUtil.alpha(0xFFABCDEF));
         assertEquals(0x80ABCDEF, ColorUtil.of(128, 171, 205, 239));
     }
+
+    @Test
+    public void isTransparent_checksAlphaZero() {
+        assertTrue(ColorUtil.isTransparent(0x00ABCDEF));
+        assertTrue(ColorUtil.isTransparent(0x00000000));
+        assertFalse(ColorUtil.isTransparent(0x80ABCDEF));
+        assertFalse(ColorUtil.isTransparent(0xFFABCDEF));
+        assertEquals(0, ColorUtil.alpha(0x00ABCDEF));
+        assertTrue(ColorUtil.isOpaque(0xFFABCDEF));
+    }
 }

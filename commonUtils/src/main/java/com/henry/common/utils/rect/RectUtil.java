@@ -2,6 +2,8 @@ package com.henry.common.utils.rect;
 
 import com.henry.common.utils.interval.IntervalUtil;
 
+import java.math.BigInteger;
+
 /**
  * 半开矩形 {@code [left, right) × [top, bottom)}。
  * 与 {@link IntervalUtil} 的一维区间不同。已发布的 1.0.12 没有这个类。
@@ -98,5 +100,27 @@ public class RectUtil {
             long innerLeft, long innerTop, long innerRight, long innerBottom) {
         return IntervalUtil.containsInterval(outerLeft, outerRight, innerLeft, innerRight)
                 && IntervalUtil.containsInterval(outerTop, outerBottom, innerTop, innerBottom);
+    }
+
+    /**
+     * 返回半开矩形的面积，也就是宽乘高。
+     * 宽或高为 0 时返回 0。任一边反向时抛出 {@link IllegalArgumentException}。
+     * 乘积无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #width(long, long)}、{@link #height(long, long)} 和 {@link #containsRect}。
+     *
+     * @param left   左边界，包含
+     * @param top    上边界，包含
+     * @param right  右边界，不包含
+     * @param bottom 下边界，不包含
+     * @return 面积
+     */
+    public static long area(long left, long top, long right, long bottom) {
+        long rectWidth = width(left, right);
+        long rectHeight = height(top, bottom);
+        BigInteger product = BigInteger.valueOf(rectWidth).multiply(BigInteger.valueOf(rectHeight));
+        if (product.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return product.longValue();
     }
 }

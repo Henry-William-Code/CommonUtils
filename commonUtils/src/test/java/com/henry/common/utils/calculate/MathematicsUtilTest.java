@@ -433,4 +433,19 @@ public class MathematicsUtilTest {
         assertEquals(0L, MathematicsUtil.midpoint(-1L, 1L));
         assertEquals(3L, MathematicsUtil.absDiff(5L, 2L));
     }
+
+    @Test
+    public void isCube_acceptsPerfectCubes() {
+        assertTrue(MathematicsUtil.isCube(0L));
+        assertTrue(MathematicsUtil.isCube(1L));
+        assertTrue(MathematicsUtil.isCube(-1L));
+        assertTrue(MathematicsUtil.isCube(8L));
+        assertTrue(MathematicsUtil.isCube(-8L));
+        assertTrue(MathematicsUtil.isCube(27L));
+        assertTrue(MathematicsUtil.isCube(Long.MIN_VALUE));
+        assertFalse(MathematicsUtil.isCube(9L));
+        assertFalse(MathematicsUtil.isCube(-9L));
+        assertFalse(MathematicsUtil.isCube(Long.MAX_VALUE));
+        assertTrue(MathematicsUtil.isSquare(9L));
+    }
 }

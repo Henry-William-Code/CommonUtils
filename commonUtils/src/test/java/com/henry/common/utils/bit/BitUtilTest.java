@@ -160,4 +160,14 @@ public class BitUtilTest {
         assertTrue(BitUtil.oddParity(Long.MIN_VALUE));
         assertEquals(63, BitUtil.trailingZeros(Long.MIN_VALUE));
     }
+
+    @Test
+    public void hammingDistance_countsDifferingBits() {
+        assertEquals(0, BitUtil.hammingDistance(0L, 0L));
+        assertEquals(1, BitUtil.hammingDistance(1L, 0L));
+        assertEquals(2, BitUtil.hammingDistance(1L, 2L));
+        assertEquals(64, BitUtil.hammingDistance(-1L, 0L));
+        assertEquals(1, BitUtil.hammingDistance(Long.MIN_VALUE, 0L));
+        assertTrue(BitUtil.oddParity(1L));
+    }
 }
