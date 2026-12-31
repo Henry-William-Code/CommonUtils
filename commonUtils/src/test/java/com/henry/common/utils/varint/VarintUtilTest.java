@@ -49,4 +49,18 @@ public class VarintUtilTest {
     public void decodeUnsigned_rejectsBadOffset() {
         VarintUtil.decodeUnsigned(new byte[] {1}, 1);
     }
+
+    @Test
+    public void encodedUnsignedLength_countsLeb128Bytes() {
+        assertEquals(1, VarintUtil.encodedUnsignedLength(0L));
+        assertEquals(1, VarintUtil.encodedUnsignedLength(127L));
+        assertEquals(2, VarintUtil.encodedUnsignedLength(128L));
+        assertEquals(9, VarintUtil.encodedUnsignedLength(Long.MAX_VALUE));
+        assertEquals(2, VarintUtil.encodeUnsigned(128L).length);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void encodedUnsignedLength_rejectsNegative() {
+        VarintUtil.encodedUnsignedLength(-1L);
+    }
 }

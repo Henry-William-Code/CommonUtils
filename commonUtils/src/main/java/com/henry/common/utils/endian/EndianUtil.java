@@ -93,6 +93,25 @@ public class EndianUtil {
     }
 
     /**
+     * 把 0 到 65535 的 value 按大端写入 data 的 offset 起的 2 个字节。
+     * {@code 1} 写成 {@code 00 01}。{@code 65535} 写成 {@code FF FF}。
+     * value 超出 0 到 65535，或 data 为 null，或 offset 越界时抛出 {@link IllegalArgumentException}，不写入部分字节。
+     * 不修改 {@link #getUnsignedShort(byte[], int)} 的读取规则。
+     *
+     * @param data   目标数组，不能为 null
+     * @param offset 起始下标
+     * @param value  0 到 65535
+     */
+    public static void putUnsignedShort(byte[] data, int offset, int value) {
+        if (value < 0 || value > 65535) {
+            throw new IllegalArgumentException("value is out of range");
+        }
+        check(data, offset, 2);
+        data[offset] = (byte) (value >>> 8);
+        data[offset + 1] = (byte) value;
+    }
+
+    /**
      * 从 data 的 offset 起读取 8 个字节，按大端解释成 long。
      * 末字节是 1、其余是 0 时返回 1。最高字节是 {@code (byte) 0x80}、其余是 0 时返回 {@link Long#MIN_VALUE}。
      * data 为 null，或 offset 小于 0，或剩余字节不足 8 个时抛出 {@link IllegalArgumentException}。

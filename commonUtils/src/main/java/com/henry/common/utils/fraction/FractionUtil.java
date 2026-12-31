@@ -202,6 +202,33 @@ public class FractionUtil {
         return multiply(leftNumerator, leftDenominator, rightDenominator, rightNumerator);
     }
 
+    /**
+     * 返回分数的相反数，并约成最简形式，分母为正。
+     * {@code negate(1, 2)} 是 {@code {-1, 2}}。{@code negate(-2, -4)} 是 {@code {-1, 2}}。
+     * {@code negate(0, -5)} 是 {@code {0, 1}}。
+     * 分母为 0，或约分后超出 long 时抛出 {@link IllegalArgumentException}，例如 {@code negate(Long.MIN_VALUE, 1)}。
+     * 每次返回新数组。不修改 {@link #reduce(long, long)} 和 {@link #divide(long, long, long, long)}。
+     *
+     * @param numerator   分子
+     * @param denominator 分母，不能为 0
+     * @return 长度为 2 的数组，下标 0 是分子，下标 1 是正分母
+     */
+    public static long[] negate(long numerator, long denominator) {
+        if (denominator == 0L) {
+            throw new IllegalArgumentException("denominator is zero");
+        }
+        BigInteger numeratorValue = BigInteger.valueOf(numerator).negate();
+        BigInteger denominatorValue = BigInteger.valueOf(denominator);
+        BigInteger divisor = numeratorValue.gcd(denominatorValue);
+        numeratorValue = numeratorValue.divide(divisor);
+        denominatorValue = denominatorValue.divide(divisor);
+        if (denominatorValue.signum() < 0) {
+            numeratorValue = numeratorValue.negate();
+            denominatorValue = denominatorValue.negate();
+        }
+        return new long[] {toLong(numeratorValue), toLong(denominatorValue)};
+    }
+
     private static long toLong(BigInteger value) {
         if (value.compareTo(LONG_MIN) < 0 || value.compareTo(LONG_MAX) > 0) {
             throw new IllegalArgumentException("fraction is out of range");

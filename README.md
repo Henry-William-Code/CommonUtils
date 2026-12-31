@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`）、`ZigZagUtil`（包 `com.henry.common.utils.zigzag`）、`HttpStatusUtil`（包 `com.henry.common.utils.http`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`、`TimeUtil.monthOfUtcYear`、`BitUtil.hammingDistance`、`ColorUtil.isTransparent`、`BytesUtil.commonPrefixLength`、`MathematicsUtil.isCube`、`CollectionUtil.containsAny`、`IntervalUtil.gapLength`、`RectUtil.area`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`）、`ZigZagUtil`（包 `com.henry.common.utils.zigzag`）、`HttpStatusUtil`（包 `com.henry.common.utils.http`）、`Crc16Util`（包 `com.henry.common.utils.checksum`）、`PointUtil`（包 `com.henry.common.utils.point`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`、`TimeUtil.monthOfUtcYear`、`BitUtil.hammingDistance`、`ColorUtil.isTransparent`、`BytesUtil.commonPrefixLength`、`MathematicsUtil.isCube`、`CollectionUtil.containsAny`、`IntervalUtil.gapLength`、`RectUtil.area`、`ArrayUtil.copy`、`StatsUtil.span`、`CivilDateUtil.dayOfYear`、`PortUtil.isDynamic`、`EndianUtil.putUnsignedShort`、`FractionUtil.negate`、`VarintUtil.encodedUnsignedLength`、`ObjectUtil.lastNonNullIndex`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.14` | JitPack `CommonUtils:1.0.14` | 包含 `1.0.13` 的全部方法，以及「1.0.14 新增」一节 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
@@ -47,7 +47,7 @@ dependencies {
 
 `1.0.14` 包含到「1.0.14 新增」为止的全部已发布方法。仍使用 `1.0.13` 的工程不能调用「1.0.14 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
@@ -75,6 +75,16 @@ dependencies {
 - `CollectionUtil.containsAny`
 - `IntervalUtil.gapLength`
 - `RectUtil.area`
+- 新类 `Crc16Util`：`checksum`、`checksumUtf8`
+- 新类 `PointUtil`：`manhattan`、`chebyshev`
+- `ArrayUtil.copy`
+- `StatsUtil.span`
+- `CivilDateUtil.dayOfYear`
+- `PortUtil.isDynamic`
+- `EndianUtil.putUnsignedShort`
+- `FractionUtil.negate`
+- `VarintUtil.encodedUnsignedLength`
+- `ObjectUtil.lastNonNullIndex`
 
 ### 新类 GrayCodeUtil
 
@@ -328,6 +338,135 @@ IntervalUtil.gapLength(2L, 1L, 0L, 2L); // IllegalArgumentException
 RectUtil.area(0L, 0L, 2L, 3L);                 // 6
 RectUtil.area(0L, 0L, 0L, 3L);                 // 0
 RectUtil.area(0L, 0L, Long.MAX_VALUE, 2L);     // ArithmeticException
+```
+
+### 新类 Crc16Util
+
+包名 `com.henry.common.utils.checksum`。CRC-16/CCITT-FALSE。多项式 `0x1021`，初始值 `0xFFFF`，不反射，结果不异或。与同包的 `Crc32Util`、`Adler32Util` 不是同一个算法。类不能实例化。`1.0.14` 没有这个类。
+
+#### `int checksum(byte[] data)`
+
+计算 CRC-16/CCITT-FALSE。null 或空数组返回 `0xFFFF`。结果范围是 0 到 65535。ASCII `123456789` 的结果是 `0x29B1`。不修改 data。
+
+```java
+Crc16Util.checksum(null);        // 0xFFFF
+Crc16Util.checksum(new byte[0]); // 0xFFFF
+Crc16Util.checksum("123456789".getBytes(java.nio.charset.StandardCharsets.US_ASCII)); // 0x29B1
+```
+
+#### `int checksumUtf8(String text)`
+
+按 UTF-8 计算文本的 CRC-16。null 或空串返回 `0xFFFF`。不改变 `checksum`。
+
+```java
+Crc16Util.checksumUtf8(null);        // 0xFFFF
+Crc16Util.checksumUtf8("123456789"); // 0x29B1
+```
+
+### 新类 PointUtil
+
+包名 `com.henry.common.utils.point`。平面整数点的距离。与 `GeoUtil` 的经纬度距离不同。类不能实例化。`1.0.14` 没有这个类。
+
+#### `long manhattan(long x1, long y1, long x2, long y2)`
+
+返回 `|x1-x2| + |y1-y2|`。`manhattan(0, 0, 3, 4)` 是 7。同一点返回 0。结果超出 long 时抛出 `ArithmeticException`。
+
+```java
+PointUtil.manhattan(0L, 0L, 3L, 4L); // 7
+PointUtil.manhattan(1L, 2L, 1L, 2L); // 0
+PointUtil.manhattan(Long.MIN_VALUE, Long.MIN_VALUE, Long.MAX_VALUE, Long.MAX_VALUE); // ArithmeticException
+```
+
+#### `long chebyshev(long x1, long y1, long x2, long y2)`
+
+返回横纵坐标差的绝对值中较大的那个。`chebyshev(0, 0, 3, 4)` 是 4。结果超出 long 时抛出 `ArithmeticException`。不改变 `manhattan`。
+
+```java
+PointUtil.chebyshev(0L, 0L, 3L, 4L); // 4
+PointUtil.chebyshev(5L, 5L, 5L, 5L); // 0
+PointUtil.chebyshev(Long.MIN_VALUE, 0L, Long.MAX_VALUE, 0L); // ArithmeticException
+```
+
+### 已有类新增
+
+#### `int[] ArrayUtil.copy(int[] data)`
+
+返回 data 的副本。null 返回 null。空数组返回新的空数组。修改返回值不影响原数组。不改变 `reverse`。
+
+```java
+ArrayUtil.copy(new int[] {1, 2, 3}); // 新数组 {1, 2, 3}
+ArrayUtil.copy(null);                // null
+```
+
+#### `long StatsUtil.span(int[] data)`
+
+返回最大值减最小值。单元素返回 0。`span(new int[] {Integer.MIN_VALUE, Integer.MAX_VALUE})` 是 4294967295。null 或空数组抛出 `IllegalArgumentException`。不修改 data。不改变 `mean`。
+
+```java
+StatsUtil.span(new int[] {3, 1, 2}); // 2
+StatsUtil.span(new int[] {7});       // 0
+StatsUtil.span(new int[0]);          // IllegalArgumentException
+```
+
+#### `int CivilDateUtil.dayOfYear(int year, int month, int day)`
+
+返回该日期在当年的第几天，从 1 开始。闰年 2 月 29 日是 60。非法日期抛出 `IllegalArgumentException`。不改变 `isLeapYear`。
+
+```java
+CivilDateUtil.dayOfYear(2024, 1, 1);  // 1
+CivilDateUtil.dayOfYear(2024, 2, 29); // 60
+CivilDateUtil.dayOfYear(2023, 2, 29); // IllegalArgumentException
+```
+
+#### `boolean PortUtil.isDynamic(int port)`
+
+port 是 49152 到 65535 的动态端口时返回 true。非法端口返回 false，不抛异常。不改变 `isRegistered`。
+
+```java
+PortUtil.isDynamic(49152); // true
+PortUtil.isDynamic(65535); // true
+PortUtil.isDynamic(49151); // false
+```
+
+#### `void EndianUtil.putUnsignedShort(byte[] data, int offset, int value)`
+
+把 0 到 65535 的 value 按大端写入 2 个字节。value 超出范围，或 data 为 null，或 offset 越界时抛出 `IllegalArgumentException`。不改变 `getUnsignedShort`。
+
+```java
+byte[] data = new byte[2];
+EndianUtil.putUnsignedShort(data, 0, 1);     // 00 01
+EndianUtil.putUnsignedShort(data, 0, 65535); // FF FF
+EndianUtil.putUnsignedShort(data, 0, 65536); // IllegalArgumentException
+```
+
+#### `long[] FractionUtil.negate(long numerator, long denominator)`
+
+返回分数的相反数，并约成最简形式，分母为正。`negate(1, 2)` 是 `{-1, 2}`。分母为 0，或约分后超出 long 时抛出 `IllegalArgumentException`。每次返回新数组。不改变 `reduce`。
+
+```java
+FractionUtil.negate(1L, 2L);              // {-1, 2}
+FractionUtil.negate(0L, -5L);             // {0, 1}
+FractionUtil.negate(Long.MIN_VALUE, 1L);  // IllegalArgumentException
+```
+
+#### `int VarintUtil.encodedUnsignedLength(long value)`
+
+返回非负 long 编成无符号 LEB128 后的字节数，范围是 1 到 9。`encodedUnsignedLength(127)` 是 1，`encodedUnsignedLength(128)` 是 2。负数抛出 `IllegalArgumentException`。不改变 `encodeUnsigned`。
+
+```java
+VarintUtil.encodedUnsignedLength(0L);   // 1
+VarintUtil.encodedUnsignedLength(128L); // 2
+VarintUtil.encodedUnsignedLength(-1L);  // IllegalArgumentException
+```
+
+#### `int ObjectUtil.lastNonNullIndex(Object... values)`
+
+返回最后一个不是 null 的参数下标。数组本身为 null、没有参数，或全部是 null 时返回 -1。`lastNonNullIndex("a", null, "b", null)` 是 2。不改变 `firstNonNullIndex`。
+
+```java
+ObjectUtil.lastNonNullIndex("a", null, "b", null); // 2
+ObjectUtil.lastNonNullIndex((Object) null);        // -1
+ObjectUtil.lastNonNullIndex();                     // -1
 ```
 
 ## 1.0.14 新增

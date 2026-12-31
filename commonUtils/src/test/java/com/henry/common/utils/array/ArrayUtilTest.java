@@ -461,4 +461,17 @@ public class ArrayUtilTest {
     public void isSorted_rejectsNull() {
         ArrayUtil.isSorted(null);
     }
+
+    @Test
+    public void copy_returnsAnIndependentArray() {
+        assertNull(ArrayUtil.copy(null));
+        int[] empty = ArrayUtil.copy(new int[0]);
+        assertEquals(0, empty.length);
+        int[] data = new int[] {1, 2, 3};
+        int[] copy = ArrayUtil.copy(data);
+        assertArrayEquals(data, copy);
+        copy[0] = 9;
+        assertEquals(1, data[0]);
+        assertTrue(ArrayUtil.isSorted(data));
+    }
 }

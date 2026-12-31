@@ -58,4 +58,19 @@ public class StatsUtilTest {
     public void mean_rejectsEmpty() {
         StatsUtil.mean(new int[0]);
     }
+
+    @Test
+    public void span_returnsMaxMinusMin() {
+        int[] data = new int[] {3, 1, 2};
+        assertEquals(2L, StatsUtil.span(data));
+        assertEquals(3, data[0]);
+        assertEquals(0L, StatsUtil.span(new int[] {7}));
+        assertEquals(4294967295L, StatsUtil.span(new int[] {Integer.MIN_VALUE, Integer.MAX_VALUE}));
+        assertEquals(2, StatsUtil.mean(new int[] {1, 2, 3}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void span_rejectsEmpty() {
+        StatsUtil.span(new int[0]);
+    }
 }

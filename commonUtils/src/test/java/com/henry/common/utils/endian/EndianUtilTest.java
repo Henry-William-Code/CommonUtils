@@ -121,4 +121,23 @@ public class EndianUtilTest {
     public void getUnsignedShort_rejectsShortTail() {
         EndianUtil.getUnsignedShort(new byte[] {1}, 0);
     }
+
+    @Test
+    public void putUnsignedShort_writesBigEndian() {
+        byte[] data = new byte[] {9, 0, 0, 8};
+        EndianUtil.putUnsignedShort(data, 1, 1);
+        assertEquals(0, data[1]);
+        assertEquals(1, data[2]);
+        EndianUtil.putUnsignedShort(data, 1, 65535);
+        assertEquals(0xff, data[1] & 0xff);
+        assertEquals(0xff, data[2] & 0xff);
+        assertEquals(9, data[0]);
+        assertEquals(8, data[3]);
+        assertEquals(65535, EndianUtil.getUnsignedShort(data, 1));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void putUnsignedShort_rejectsOutOfRange() {
+        EndianUtil.putUnsignedShort(new byte[2], 0, 65536);
+    }
 }

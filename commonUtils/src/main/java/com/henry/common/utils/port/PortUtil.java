@@ -46,4 +46,18 @@ public class PortUtil {
     public static boolean isRegistered(int port) {
         return port >= 1024 && port <= 49151;
     }
+
+    /**
+     * 判断 port 是否是 49152 到 65535 的动态端口。
+     * 非法端口返回 false，不抛异常。
+     * {@code isDynamic(49152)} 和 {@code isDynamic(65535)} 返回 true。
+     * {@code isDynamic(49151)} 和 {@code isDynamic(65536)} 返回 false。
+     * 不修改 {@link #isRegistered(int)} 和 {@link #isValid(int)}。
+     *
+     * @param port 端口号
+     * @return 动态端口时返回 true
+     */
+    public static boolean isDynamic(int port) {
+        return port >= 49152 && port <= 65535;
+    }
 }

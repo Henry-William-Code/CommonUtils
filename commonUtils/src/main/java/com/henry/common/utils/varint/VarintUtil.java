@@ -73,4 +73,27 @@ public class VarintUtil {
         }
         throw new IllegalArgumentException("varint is too long");
     }
+
+    /**
+     * 返回非负 long 编成无符号 LEB128 后的字节数，范围是 1 到 9。
+     * {@code encodedUnsignedLength(0)} 和 {@code encodedUnsignedLength(127)} 是 1。
+     * {@code encodedUnsignedLength(128)} 是 2。{@code encodedUnsignedLength(Long.MAX_VALUE)} 是 9。
+     * value 小于 0 时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #encodeUnsigned(long)}。
+     *
+     * @param value 0 到 {@link Long#MAX_VALUE}
+     * @return 编码字节数
+     */
+    public static int encodedUnsignedLength(long value) {
+        if (value < 0L) {
+            throw new IllegalArgumentException("value is negative");
+        }
+        int length = 1;
+        long remaining = value;
+        while (remaining >= 128L) {
+            length++;
+            remaining >>>= 7;
+        }
+        return length;
+    }
 }

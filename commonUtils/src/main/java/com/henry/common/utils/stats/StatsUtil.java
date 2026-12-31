@@ -79,6 +79,31 @@ public class StatsUtil {
         return divided[0].intValue();
     }
 
+    /**
+     * 返回最大值减最小值。
+     * 单元素返回 0。{@code span(new int[] {3, 1, 2})} 是 2。
+     * {@code span(new int[] {Integer.MIN_VALUE, Integer.MAX_VALUE})} 是 4294967295。
+     * data 为 null 或长度为 0 时抛出 {@link IllegalArgumentException}。不修改 data。
+     * 不修改 {@link #mean(int[])} 和 {@link #median(int[])}。
+     *
+     * @param data 原数组，不能为 null 或空
+     * @return 最大值与最小值的差
+     */
+    public static long span(int[] data) {
+        copy(data);
+        int min = data[0];
+        int max = data[0];
+        for (int i = 1; i < data.length; i++) {
+            if (data[i] < min) {
+                min = data[i];
+            }
+            if (data[i] > max) {
+                max = data[i];
+            }
+        }
+        return (long) max - (long) min;
+    }
+
     private static int[] copy(int[] data) {
         if (data == null || data.length == 0) {
             throw new IllegalArgumentException("array is empty");

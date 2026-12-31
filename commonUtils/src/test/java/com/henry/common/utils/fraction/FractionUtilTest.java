@@ -116,4 +116,17 @@ public class FractionUtilTest {
     public void divide_rejectsZeroDivisor() {
         FractionUtil.divide(1L, 2L, 0L, 3L);
     }
+
+    @Test
+    public void negate_reducesTheOpposite() {
+        assertArrayEquals(new long[] {-1L, 2L}, FractionUtil.negate(1L, 2L));
+        assertArrayEquals(new long[] {-1L, 2L}, FractionUtil.negate(-2L, -4L));
+        assertArrayEquals(new long[] {0L, 1L}, FractionUtil.negate(0L, -5L));
+        assertArrayEquals(new long[] {3L, 2L}, FractionUtil.divide(1L, 2L, 1L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void negate_rejectsMinNumerator() {
+        FractionUtil.negate(Long.MIN_VALUE, 1L);
+    }
 }

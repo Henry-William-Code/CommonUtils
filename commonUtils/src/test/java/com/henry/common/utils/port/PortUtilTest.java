@@ -36,4 +36,14 @@ public class PortUtilTest {
         assertFalse(PortUtil.isRegistered(65536));
         assertTrue(PortUtil.isWellKnown(80));
     }
+
+    @Test
+    public void isDynamic_acceptsTheDynamicRange() {
+        assertTrue(PortUtil.isDynamic(49152));
+        assertTrue(PortUtil.isDynamic(65535));
+        assertFalse(PortUtil.isDynamic(49151));
+        assertFalse(PortUtil.isDynamic(65536));
+        assertFalse(PortUtil.isDynamic(-1));
+        assertTrue(PortUtil.isRegistered(49151));
+    }
 }

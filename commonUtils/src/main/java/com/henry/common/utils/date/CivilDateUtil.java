@@ -65,6 +65,29 @@ public class CivilDateUtil {
         return year % 400 == 0;
     }
 
+    /**
+     * 返回该日期在当年的第几天，范围是 1 到 366。
+     * 1 月 1 日是 1。闰年 2 月 29 日是 60。平年 3 月 1 日是 60。
+     * {@code dayOfYear(2024, 12, 31)} 是 366。{@code dayOfYear(2023, 12, 31)} 是 365。
+     * 日期不能通过 {@link #isValid(int, int, int)} 时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #isLeapYear(int)} 和 {@link #daysInMonth(int, int)}。
+     *
+     * @param year  年，允许为 0 或负数
+     * @param month 月
+     * @param day   日
+     * @return 年内日，从 1 开始
+     */
+    public static int dayOfYear(int year, int month, int day) {
+        if (!isValid(year, month, day)) {
+            throw new IllegalArgumentException("date is invalid");
+        }
+        int result = day;
+        for (int current = 1; current < month; current++) {
+            result += monthLength(year, current);
+        }
+        return result;
+    }
+
     private static int monthLength(int year, int month) {
         if (month == 2) {
             return isLeapYear(year) ? 29 : 28;

@@ -275,4 +275,27 @@ public class ObjectUtil {
         }
         return -1;
     }
+
+    /**
+     * 返回最后一个不是 null 的参数下标。
+     * values 本身为 null、没有参数，或全部是 null 时返回 -1。
+     * {@code lastNonNullIndex("a", null, "b", null)} 是 2。
+     * 调用 {@code lastNonNullIndex(null)} 时，这个 null 会作为数组本身传入，因此返回 -1。
+     * 若要检查一个值为 null 的元素，写成 {@code lastNonNullIndex((Object) null)}，此时返回 -1。
+     * 不调用元素的方法。不修改 {@link #firstNonNullIndex(Object[])} 和 {@link #lastOrNull} 这类列表方法。
+     *
+     * @param values 候选值，数组本身允许为 null
+     * @return 最后一个非 null 的下标；没有时返回 -1
+     */
+    public static int lastNonNullIndex(Object... values) {
+        if (values == null) {
+            return -1;
+        }
+        for (int i = values.length - 1; i >= 0; i--) {
+            if (values[i] != null) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }

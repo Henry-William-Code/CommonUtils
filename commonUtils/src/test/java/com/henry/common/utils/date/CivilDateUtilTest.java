@@ -49,4 +49,19 @@ public class CivilDateUtilTest {
         assertFalse(CivilDateUtil.isLeapYear(1900));
         assertEquals(29, CivilDateUtil.daysInMonth(2024, 2));
     }
+
+    @Test
+    public void dayOfYear_countsFromJanuaryFirst() {
+        assertEquals(1, CivilDateUtil.dayOfYear(2024, 1, 1));
+        assertEquals(60, CivilDateUtil.dayOfYear(2024, 2, 29));
+        assertEquals(60, CivilDateUtil.dayOfYear(2023, 3, 1));
+        assertEquals(366, CivilDateUtil.dayOfYear(2024, 12, 31));
+        assertEquals(365, CivilDateUtil.dayOfYear(2023, 12, 31));
+        assertTrue(CivilDateUtil.isLeapYear(2024));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void dayOfYear_rejectsInvalidDate() {
+        CivilDateUtil.dayOfYear(2023, 2, 29);
+    }
 }

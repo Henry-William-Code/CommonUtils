@@ -559,4 +559,21 @@ public class ArrayUtil {
         }
         return true;
     }
+
+    /**
+     * 返回 data 的副本。
+     * data 为 null 时返回 null。空数组返回新的空数组，不是传入的那个引用。
+     * 修改返回值不会影响原数组。不修改 {@link #reverse(int[])} 和 {@link #isSorted(int[])}。
+     *
+     * @param data 原数组，允许为 null
+     * @return 新数组；data 为 null 时返回 null
+     */
+    public static int[] copy(int[] data) {
+        if (data == null) {
+            return null;
+        }
+        int[] out = new int[data.length];
+        System.arraycopy(data, 0, out, 0, data.length);
+        return out;
+    }
 }
