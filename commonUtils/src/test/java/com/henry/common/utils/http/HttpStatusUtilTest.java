@@ -26,4 +26,16 @@ public class HttpStatusUtilTest {
         assertFalse(HttpStatusUtil.isSuccess(99));
         assertTrue(HttpStatusUtil.isValid(404));
     }
+
+    @Test
+    public void isRedirect_requiresAThreeHundredCode() {
+        assertTrue(HttpStatusUtil.isRedirect(300));
+        assertTrue(HttpStatusUtil.isRedirect(301));
+        assertTrue(HttpStatusUtil.isRedirect(399));
+        assertFalse(HttpStatusUtil.isRedirect(299));
+        assertFalse(HttpStatusUtil.isRedirect(400));
+        assertFalse(HttpStatusUtil.isRedirect(99));
+        assertTrue(HttpStatusUtil.isSuccess(200));
+        assertTrue(HttpStatusUtil.isValid(301));
+    }
 }

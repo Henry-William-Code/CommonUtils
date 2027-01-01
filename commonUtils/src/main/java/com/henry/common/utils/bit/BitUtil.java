@@ -217,6 +217,19 @@ public class BitUtil {
         return Long.bitCount(left ^ right);
     }
 
+    /**
+     * 判断 value 的最高位是不是 1。
+     * {@code signBit(0)} 和 {@code signBit(Long.MAX_VALUE)} 返回 false。
+     * {@code signBit(-1)} 和 {@code signBit(Long.MIN_VALUE)} 返回 true。
+     * 不抛异常。不修改 {@link #highestSetBit(long)} 和 {@link #hammingDistance(long, long)}。
+     *
+     * @param value 原值
+     * @return 最高位为 1 时返回 true
+     */
+    public static boolean signBit(long value) {
+        return value < 0L;
+    }
+
     private static void checkIndex(int index) {
         if (index < 0 || index > 63) {
             throw new IllegalArgumentException("bit index is invalid");

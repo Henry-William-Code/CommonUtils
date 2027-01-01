@@ -61,6 +61,22 @@ public class AlignUtil {
         return (value & mask) == 0L;
     }
 
+    /**
+     * 返回把 value 向上对齐还需要加上的数量。
+     * 已经对齐时返回 0。{@code padding(9, 8)} 是 7。{@code padding(8, 8)} 是 0。
+     * {@code padding(-1, 8)} 是 1。alignment 不是正的 2 的幂时抛出 {@link IllegalArgumentException}。
+     * 向上对齐溢出时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #alignUp(long, long)} 和 {@link #isAligned(long, long)}。
+     *
+     * @param value     原值
+     * @param alignment 正的 2 的幂
+     * @return 还需要加上的数量
+     */
+    public static long padding(long value, long alignment) {
+        long aligned = alignUp(value, alignment);
+        return aligned - value;
+    }
+
     private static long mask(long alignment) {
         if (alignment <= 0L || (alignment & (alignment - 1L)) != 0L) {
             throw new IllegalArgumentException("alignment is invalid");

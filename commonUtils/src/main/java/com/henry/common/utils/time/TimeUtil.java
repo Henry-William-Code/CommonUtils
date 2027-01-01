@@ -888,6 +888,21 @@ public class TimeUtil {
         return (int) civilFromUnixDay(utcDayIndex(millis))[1];
     }
 
+    /**
+     * 判断 millis 所在的 UTC 日是不是周一到周五。
+     * 星期编号与 {@link #dayOfUtcWeek(long)} 相同：周一是 1，周日是 7。
+     * {@code isUtcWeekday(0)} 返回 true，因为 1970-01-01 是周四。
+     * {@code isUtcWeekday(2 * 86400000L)} 返回 false，因为那天是周六。
+     * 日界是 floor。不使用设备时区，也不抛出 {@link ArithmeticException}。
+     * 不修改 {@link #isUtcWeekend(long)} 和 {@link #monthOfUtcYear(long)}。
+     *
+     * @param millis 毫秒时间戳
+     * @return 周一到周五时返回 true
+     */
+    public static boolean isUtcWeekday(long millis) {
+        return !isUtcWeekend(millis);
+    }
+
     private static int utcMonthLength(long year, int month) {
         if (month == 2) {
             return isProlepticLeapYear(year) ? 29 : 28;

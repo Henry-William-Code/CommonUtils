@@ -445,4 +445,27 @@ public class BytesUtil {
         }
         return length;
     }
+
+    /**
+     * 返回两个 byte 数组从末尾起相同的字节数。
+     * 任一边为空时返回 0。{@code commonSuffixLength(new byte[] {1, 2, 3}, new byte[] {9, 2, 3})} 是 2。
+     * 任一边为 null 时抛出 {@link IllegalArgumentException}。不修改入参。
+     * 不修改 {@link #commonPrefixLength(byte[], byte[])} 和 {@link #endsWith(byte[], byte[])}。
+     *
+     * @param left  左数组，不能为 null
+     * @param right 右数组，不能为 null
+     * @return 公共后缀长度
+     */
+    public static int commonSuffixLength(byte[] left, byte[] right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("array is null");
+        }
+        int limit = left.length < right.length ? left.length : right.length;
+        int length = 0;
+        while (length < limit
+                && left[left.length - 1 - length] == right[right.length - 1 - length]) {
+            length++;
+        }
+        return length;
+    }
 }

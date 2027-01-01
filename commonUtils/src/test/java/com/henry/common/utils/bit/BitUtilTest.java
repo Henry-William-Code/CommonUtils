@@ -170,4 +170,13 @@ public class BitUtilTest {
         assertEquals(1, BitUtil.hammingDistance(Long.MIN_VALUE, 0L));
         assertTrue(BitUtil.oddParity(1L));
     }
+
+    @Test
+    public void signBit_readsTheHighestBit() {
+        assertFalse(BitUtil.signBit(0L));
+        assertFalse(BitUtil.signBit(Long.MAX_VALUE));
+        assertTrue(BitUtil.signBit(-1L));
+        assertTrue(BitUtil.signBit(Long.MIN_VALUE));
+        assertEquals(64, BitUtil.hammingDistance(-1L, 0L));
+    }
 }

@@ -106,4 +106,22 @@ public class RectUtilTest {
     public void area_rejectsOverflow() {
         RectUtil.area(0L, 0L, Long.MAX_VALUE, 2L);
     }
+
+    @Test
+    public void perimeter_doublesWidthPlusHeight() {
+        assertEquals(10L, RectUtil.perimeter(0L, 0L, 2L, 3L));
+        assertEquals(0L, RectUtil.perimeter(0L, 0L, 0L, 0L));
+        assertEquals(6L, RectUtil.perimeter(0L, 0L, 0L, 3L));
+        assertEquals(6L, RectUtil.area(0L, 0L, 2L, 3L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void perimeter_rejectsReversedWidth() {
+        RectUtil.perimeter(2L, 0L, 1L, 3L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void perimeter_rejectsOverflow() {
+        RectUtil.perimeter(0L, 0L, Long.MAX_VALUE, 1L);
+    }
 }

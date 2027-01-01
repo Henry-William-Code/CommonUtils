@@ -358,4 +358,21 @@ public class BytesUtilTest {
     public void commonPrefixLength_rejectsNull() {
         BytesUtil.commonPrefixLength(null, new byte[] {1});
     }
+
+    @Test
+    public void commonSuffixLength_countsTheSharedEnd() {
+        assertEquals(0, BytesUtil.commonSuffixLength(new byte[0], new byte[] {1}));
+        assertEquals(2, BytesUtil.commonSuffixLength(new byte[] {1, 2, 3}, new byte[] {9, 2, 3}));
+        assertEquals(2, BytesUtil.commonSuffixLength(new byte[] {2, 3}, new byte[] {1, 2, 3}));
+        assertEquals(0, BytesUtil.commonSuffixLength(new byte[] {1}, new byte[] {2}));
+        byte[] left = new byte[] {1, 2};
+        assertEquals(2, BytesUtil.commonSuffixLength(left, new byte[] {1, 2}));
+        assertEquals(1, left[0]);
+        assertEquals(2, BytesUtil.commonPrefixLength(left, new byte[] {1, 2}));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void commonSuffixLength_rejectsNull() {
+        BytesUtil.commonSuffixLength(null, new byte[] {1});
+    }
 }

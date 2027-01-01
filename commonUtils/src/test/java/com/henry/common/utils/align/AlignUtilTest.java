@@ -57,4 +57,24 @@ public class AlignUtilTest {
     public void isAligned_rejectsNonPowerOfTwo() {
         AlignUtil.isAligned(8L, 3L);
     }
+
+    @Test
+    public void padding_returnsTheBytesStillNeeded() {
+        assertEquals(0L, AlignUtil.padding(8L, 8L));
+        assertEquals(7L, AlignUtil.padding(9L, 8L));
+        assertEquals(1L, AlignUtil.padding(-1L, 8L));
+        assertEquals(0L, AlignUtil.padding(0L, 8L));
+        assertEquals(16L, AlignUtil.alignUp(9L, 8L));
+        assertTrue(AlignUtil.isAligned(8L, 8L));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void padding_rejectsNonPowerOfTwo() {
+        AlignUtil.padding(8L, 3L);
+    }
+
+    @Test(expected = ArithmeticException.class)
+    public void padding_rejectsOverflow() {
+        AlignUtil.padding(Long.MAX_VALUE, 2L);
+    }
 }

@@ -33,4 +33,18 @@ public class HttpStatusUtil {
     public static boolean isSuccess(int code) {
         return code >= 200 && code <= 299;
     }
+
+    /**
+     * 判断 code 是否是 300 到 399 的重定向状态。
+     * 其他值返回 false，不抛异常。
+     * {@code isRedirect(301)} 和 {@code isRedirect(302)} 返回 true。
+     * {@code isRedirect(200)} 和 {@code isRedirect(404)} 返回 false。
+     * 不修改 {@link #isSuccess(int)} 和 {@link #isValid(int)}。
+     *
+     * @param code 状态码
+     * @return 重定向状态时返回 true
+     */
+    public static boolean isRedirect(int code) {
+        return code >= 300 && code <= 399;
+    }
 }

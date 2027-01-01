@@ -107,4 +107,22 @@ public class PageUtil {
         int remaining = total - start;
         return remaining < pageSize ? remaining : pageSize;
     }
+
+    /**
+     * 返回最后一页的页号。页号从 0 开始。
+     * 没有条目时返回 -1。{@code lastPage(10, 10)} 是 0，{@code lastPage(11, 10)} 是 1。
+     * total 小于 0，或 pageSize 小于等于 0 时抛出 {@link IllegalArgumentException}。
+     * 不修改 {@link #pageCount(int, int)} 和 {@link #itemCount(int, int, int)}。
+     *
+     * @param total    条目总数，不能为负
+     * @param pageSize 每页条数，必须为正
+     * @return 最后一页的页号；没有条目时返回 -1
+     */
+    public static int lastPage(int total, int pageSize) {
+        int pages = pageCount(total, pageSize);
+        if (pages == 0) {
+            return -1;
+        }
+        return pages - 1;
+    }
 }

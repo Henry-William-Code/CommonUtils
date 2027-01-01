@@ -868,6 +868,19 @@ public class TimeUtilTest {
         assertFalse(TimeUtil.isUtcWeekend(0L));
     }
 
+    @Test
+    public void isUtcWeekday_marksMondayThroughFriday() {
+        assertTrue(TimeUtil.isUtcWeekday(0L));
+        assertTrue(TimeUtil.isUtcWeekday(86400000L));
+        assertFalse(TimeUtil.isUtcWeekday(2L * 86400000L));
+        assertFalse(TimeUtil.isUtcWeekday(3L * 86400000L));
+        assertTrue(TimeUtil.isUtcWeekday(4L * 86400000L));
+        assertFalse(TimeUtil.isUtcWeekday(-4L * 86400000L));
+        assertTrue(TimeUtil.isUtcWeekday(-1L));
+        assertFalse(TimeUtil.isUtcWeekend(0L));
+        assertEquals(4, TimeUtil.dayOfUtcWeek(0L));
+    }
+
     private static void assertUtcDayStart(long millis) {
         long start = TimeUtil.startOfUtcDay(millis);
         assertEquals(0L, start % 86400000L);

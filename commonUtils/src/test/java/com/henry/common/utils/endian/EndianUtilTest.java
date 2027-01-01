@@ -140,4 +140,27 @@ public class EndianUtilTest {
     public void putUnsignedShort_rejectsOutOfRange() {
         EndianUtil.putUnsignedShort(new byte[2], 0, 65536);
     }
+
+    @Test
+    public void getUnsignedInt_readsTheUnsignedBigEndianValue() {
+        assertEquals(1L, EndianUtil.getUnsignedInt(new byte[] {0, 0, 0, 1}, 0));
+        assertEquals(4294967295L, EndianUtil.getUnsignedInt(
+                new byte[] {(byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff}, 0));
+        assertEquals(0x01020304L, EndianUtil.getUnsignedInt(new byte[] {9, 1, 2, 3, 4}, 1));
+        byte[] data = new byte[] {9, 1, 2, 3, 4};
+        assertEquals(0x01020304L, EndianUtil.getUnsignedInt(data, 1));
+        assertEquals(9, data[0]);
+        assertEquals(-1, EndianUtil.getInt(
+                new byte[] {(byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff}, 0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getUnsignedInt_rejectsNull() {
+        EndianUtil.getUnsignedInt(null, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void getUnsignedInt_rejectsShortTail() {
+        EndianUtil.getUnsignedInt(new byte[] {1, 2, 3}, 0);
+    }
 }

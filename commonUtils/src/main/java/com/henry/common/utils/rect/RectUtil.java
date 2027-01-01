@@ -123,4 +123,27 @@ public class RectUtil {
         }
         return product.longValue();
     }
+
+    /**
+     * 返回半开矩形的周长，也就是 {@code 2 * (width + height)}。
+     * 宽和高都为 0 时返回 0。任一边反向时抛出 {@link IllegalArgumentException}。
+     * 结果无法用 long 表示时抛出 {@link ArithmeticException}。
+     * 不修改 {@link #area(long, long, long, long)} 和 {@link #width(long, long)}。
+     *
+     * @param left   左边界，包含
+     * @param top    上边界，包含
+     * @param right  右边界，不包含
+     * @param bottom 下边界，不包含
+     * @return 周长
+     */
+    public static long perimeter(long left, long top, long right, long bottom) {
+        long rectWidth = width(left, right);
+        long rectHeight = height(top, bottom);
+        BigInteger result = BigInteger.valueOf(rectWidth).add(BigInteger.valueOf(rectHeight))
+                .multiply(BigInteger.valueOf(2L));
+        if (result.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("long overflow");
+        }
+        return result.longValue();
+    }
 }

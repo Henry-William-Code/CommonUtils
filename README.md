@@ -2,13 +2,13 @@
 
 Android 里可直接静态调用的 Java 工具库。源码语言是 Java 8，库模块 `minSdkVersion` 为 23。
 
-工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`）、`ZigZagUtil`（包 `com.henry.common.utils.zigzag`）、`HttpStatusUtil`（包 `com.henry.common.utils.http`）、`Crc16Util`（包 `com.henry.common.utils.checksum`）、`PointUtil`（包 `com.henry.common.utils.point`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`、`TimeUtil.monthOfUtcYear`、`BitUtil.hammingDistance`、`ColorUtil.isTransparent`、`BytesUtil.commonPrefixLength`、`MathematicsUtil.isCube`、`CollectionUtil.containsAny`、`IntervalUtil.gapLength`、`RectUtil.area`、`ArrayUtil.copy`、`StatsUtil.span`、`CivilDateUtil.dayOfYear`、`PortUtil.isDynamic`、`EndianUtil.putUnsignedShort`、`FractionUtil.negate`、`VarintUtil.encodedUnsignedLength`、`ObjectUtil.lastNonNullIndex`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
+工具按类组织。当前已发布版本仍是 `1.0.14`。main 上另有一批尚未发布的 API，不能通过 JitPack `CommonUtils:1.0.14` 调用：新类 `GrayCodeUtil`（包 `com.henry.common.utils.gray`）、`Base64UrlUtil`（包 `com.henry.common.utils.base64url`）、`ZigZagUtil`（包 `com.henry.common.utils.zigzag`）、`HttpStatusUtil`（包 `com.henry.common.utils.http`）、`Crc16Util`（包 `com.henry.common.utils.checksum`）、`PointUtil`（包 `com.henry.common.utils.point`）、`Fletcher16Util`（包 `com.henry.common.utils.checksum`）、`NibbleUtil`（包 `com.henry.common.utils.nibble`），以及 `StatsUtil.mean`、`CivilDateUtil.isLeapYear`、`PortUtil.isRegistered`、`PageUtil.itemCount`、`FractionUtil.divide`、`AlignUtil.isAligned`、`EndianUtil.getUnsignedShort`、`ObjectUtil.firstNonNullIndex`、`TimeUtil.monthOfUtcYear`、`BitUtil.hammingDistance`、`ColorUtil.isTransparent`、`BytesUtil.commonPrefixLength`、`MathematicsUtil.isCube`、`CollectionUtil.containsAny`、`IntervalUtil.gapLength`、`RectUtil.area`、`ArrayUtil.copy`、`StatsUtil.span`、`CivilDateUtil.dayOfYear`、`PortUtil.isDynamic`、`EndianUtil.putUnsignedShort`、`FractionUtil.negate`、`VarintUtil.encodedUnsignedLength`、`ObjectUtil.lastNonNullIndex`、`HttpStatusUtil.isRedirect`、`AlignUtil.padding`、`PageUtil.lastPage`、`TimeUtil.isUtcWeekday`、`BytesUtil.commonSuffixLength`、`RectUtil.perimeter`、`EndianUtil.getUnsignedInt`、`BitUtil.signBit`。`1.0.14` 增加 `GridUtil`、`NewlineUtil`、`DisplayWidthUtil`、`StatsUtil`、`TimeOfDayUtil`、`EditDistanceUtil`、`Adler32Util`、`CivilDateUtil`、`VarintUtil` 和 `PortUtil`，并给已有类追加了方法。`1.0.13` 增加 `AlignUtil`、`BomUtil`、`PageUtil`、`AspectUtil`、`ZoneOffsetUtil`、`RectUtil`、`FractionUtil`、`EndianUtil`、`AngleUtil` 和 `TemperatureUtil`，并给已有类追加了方法。`1.0.12` 增加 `PercentUtil`、`IntervalUtil`、`MoneyUtil`、`BitUtil`、`UlidUtil`、`E164Util`、`Ipv6Util`、`Base58Util`、`RomanUtil`、`GtinUtil`、`CidrUtil`、`DurationUtil`、`BicUtil`、`GeoUtil`、`IbanUtil` 和 `MediaTypeUtil`，并给已有类追加了方法。`1.0.11` 增加 `IsbnUtil`、`HttpDateUtil`、`EmailUtil` 和 `IdnUtil`，并给已有类追加了方法。`1.0.10` 增加 `LuhnUtil`、`Base32Util`、`ColorUtil` 和 `WildcardUtil`，并给已有类追加了方法。`1.0.9` 增加 `XmlEscapeUtil`、`QueryStringUtil`、`CsvUtil` 和 `ByteSizeUtil`，并给已有类追加了方法。`1.0.8` 增加 `IpUtil`、`JsonEscapeUtil`、`MacUtil` 和 `NamingUtil`，并给已有类追加了方法。`1.0.7` 增加 `UuidUtil`、`VersionUtil`、`BytesUtil` 和 `HtmlEscapeUtil`，并给已有类追加了方法。`1.0.6` 增加 `GzipUtil`、`UrlCodecUtil`、`RegexUtil` 和 `Crc32Util`，并给已有类追加了方法。`1.0.5` 增加 `HexUtil` 和 `ArrayUtil`。`1.0.4` 再增加 `IoUtil` 和 `ObjectUtil`。`1.0.3` 增加了 `CollectionUtil`、`ConvertUtil`、`Sha256Util` 和 `FileUtil`。`1.0.2` 有 8 个工具类，放在 6 个包里，并不是 8 个包。`calculate` 包同时包含 `DecimalUtil` 和 `MathematicsUtil`。
 
 ## 版本说明
 
 | 范围 | 怎么用 | 包含什么 |
 | --- | --- | --- |
-| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil`，以及「main 上尚未发布」一节的已有类新方法 |
+| main 上尚未发布 | 不能通过 JitPack `CommonUtils:1.0.14` 调用 | `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil`、`Fletcher16Util`、`NibbleUtil`，以及「main 上尚未发布」一节的已有类新方法 |
 | 已发布 `1.0.14` | JitPack `CommonUtils:1.0.14` | 包含 `1.0.13` 的全部方法，以及「1.0.14 新增」一节 |
 | 已发布 `1.0.13` | JitPack `CommonUtils:1.0.13` | 包含 `1.0.12` 的全部方法，以及「1.0.13 新增」一节 |
 | 已发布 `1.0.12` | JitPack `CommonUtils:1.0.12` | 包含 `1.0.11` 的全部方法，以及「1.0.12 新增」一节 |
@@ -47,13 +47,15 @@ dependencies {
 
 `1.0.14` 包含到「1.0.14 新增」为止的全部已发布方法。仍使用 `1.0.13` 的工程不能调用「1.0.14 新增」。
 
-上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil` 和该节的已有类新方法。
+上面的坐标保持 `implementation 'com.github.Henry-William-Code:CommonUtils:1.0.14'`。`1.0.14` 不包含下面「main 上尚未发布」里的 `GrayCodeUtil`、`Base64UrlUtil`、`ZigZagUtil`、`HttpStatusUtil`、`Crc16Util`、`PointUtil`、`Fletcher16Util`、`NibbleUtil` 和该节的已有类新方法。
 
 ## main 上尚未发布
 
 这一节的类和方法已经在 main 源码里，但还没有打 tag，也还没有 GitHub Release。不能通过 JitPack `CommonUtils:1.0.14` 调用。`1.0.14` 已发布方法的签名和返回值没有改。
 
-这一节的目录：
+这一节的目录。周二、周三、周四、周五的未发布批次分开列出：
+
+2026-12-29 周二：
 
 - 新类 `GrayCodeUtil`：`toGray`、`fromGray`
 - 新类 `Base64UrlUtil`：`encode`、`decode`
@@ -65,6 +67,9 @@ dependencies {
 - `AlignUtil.isAligned`
 - `EndianUtil.getUnsignedShort`
 - `ObjectUtil.firstNonNullIndex`
+
+2026-12-30 周三：
+
 - 新类 `ZigZagUtil`：`encode`、`decode`
 - 新类 `HttpStatusUtil`：`isValid`、`isSuccess`
 - `TimeUtil.monthOfUtcYear`
@@ -75,6 +80,9 @@ dependencies {
 - `CollectionUtil.containsAny`
 - `IntervalUtil.gapLength`
 - `RectUtil.area`
+
+2026-12-31 周四：
+
 - 新类 `Crc16Util`：`checksum`、`checksumUtf8`
 - 新类 `PointUtil`：`manhattan`、`chebyshev`
 - `ArrayUtil.copy`
@@ -85,6 +93,21 @@ dependencies {
 - `FractionUtil.negate`
 - `VarintUtil.encodedUnsignedLength`
 - `ObjectUtil.lastNonNullIndex`
+
+2027-01-01 周五：
+
+- 新类 `Fletcher16Util`：`checksum`、`checksumUtf8`
+- 新类 `NibbleUtil`：`high`、`low`
+- `HttpStatusUtil.isRedirect`
+- `AlignUtil.padding`
+- `PageUtil.lastPage`
+- `TimeUtil.isUtcWeekday`
+- `BytesUtil.commonSuffixLength`
+- `RectUtil.perimeter`
+- `EndianUtil.getUnsignedInt`
+- `BitUtil.signBit`
+
+### 2026-12-29 周二
 
 ### 新类 GrayCodeUtil
 
@@ -215,6 +238,8 @@ ObjectUtil.firstNonNullIndex((Object) null);  // -1
 ObjectUtil.firstNonNullIndex();               // -1
 ```
 
+### 2026-12-30 周三
+
 ### 新类 ZigZagUtil
 
 包名 `com.henry.common.utils.zigzag`。ZigZag 编码。把有符号 long 映射成适合变长整数的形态。类不能实例化。`1.0.14` 没有这个类。
@@ -339,6 +364,8 @@ RectUtil.area(0L, 0L, 2L, 3L);                 // 6
 RectUtil.area(0L, 0L, 0L, 3L);                 // 0
 RectUtil.area(0L, 0L, Long.MAX_VALUE, 2L);     // ArithmeticException
 ```
+
+### 2026-12-31 周四
 
 ### 新类 Crc16Util
 
@@ -467,6 +494,134 @@ VarintUtil.encodedUnsignedLength(-1L);  // IllegalArgumentException
 ObjectUtil.lastNonNullIndex("a", null, "b", null); // 2
 ObjectUtil.lastNonNullIndex((Object) null);        // -1
 ObjectUtil.lastNonNullIndex();                     // -1
+```
+
+### 2027-01-01 周五
+
+### 新类 Fletcher16Util
+
+包名 `com.henry.common.utils.checksum`。Fletcher-16。两个累加器都对 255 取模，结果是 `(sum2 << 8) | sum1`。与同包的 `Crc16Util`、`Crc32Util`、`Adler32Util` 不是同一个算法。类不能实例化。`1.0.14` 没有这个类。
+
+#### `int checksum(byte[] data)`
+
+计算 Fletcher-16。null 或空数组返回 0。结果范围是 0 到 65535。ASCII `abcde` 的结果是 `0xC8F0`。不修改 data。
+
+```java
+Fletcher16Util.checksum(null);        // 0
+Fletcher16Util.checksum(new byte[0]); // 0
+Fletcher16Util.checksum("abcde".getBytes(java.nio.charset.StandardCharsets.US_ASCII)); // 0xC8F0
+```
+
+#### `int checksumUtf8(String text)`
+
+按 UTF-8 计算文本的 Fletcher-16。null 或空串返回 0。其余规则与 `checksum(byte[])` 相同。不改变 `checksum(byte[])`。
+
+```java
+Fletcher16Util.checksumUtf8(null);    // 0
+Fletcher16Util.checksumUtf8("abcde"); // 0xC8F0
+```
+
+### 新类 NibbleUtil
+
+包名 `com.henry.common.utils.nibble`。读取一个字节里的高低半字节。每个半字节的范围是 0 到 15。类不能实例化。`1.0.14` 没有这个类。
+
+#### `int high(byte value)`
+
+返回高 4 位。`high((byte) 0xAB)` 是 10。`high((byte) 0xFF)` 是 15。不抛异常。
+
+```java
+NibbleUtil.high((byte) 0xAB); // 10
+NibbleUtil.high((byte) 0xFF); // 15
+NibbleUtil.high((byte) 0x0F); // 0
+```
+
+#### `int low(byte value)`
+
+返回低 4 位。`low((byte) 0xAB)` 是 11。`low((byte) 0xFF)` 是 15。不抛异常。不改变 `high`。
+
+```java
+NibbleUtil.low((byte) 0xAB); // 11
+NibbleUtil.low((byte) 0xFF); // 15
+NibbleUtil.low((byte) 0x10); // 0
+```
+
+### 已有类新增
+
+#### `boolean HttpStatusUtil.isRedirect(int code)`
+
+code 是 300 到 399 时返回 true。其他值返回 false，不抛异常。不改变 `isSuccess`。
+
+```java
+HttpStatusUtil.isRedirect(301); // true
+HttpStatusUtil.isRedirect(200); // false
+HttpStatusUtil.isRedirect(404); // false
+```
+
+#### `long AlignUtil.padding(long value, long alignment)`
+
+返回把 value 向上对齐还需要加上的数量。已经对齐时返回 0。`padding(9, 8)` 是 7。alignment 不是正的 2 的幂时抛出 `IllegalArgumentException`。向上对齐溢出时抛出 `ArithmeticException`。不改变 `alignUp`。
+
+```java
+AlignUtil.padding(9L, 8L);  // 7
+AlignUtil.padding(8L, 8L);  // 0
+AlignUtil.padding(-1L, 8L); // 1
+```
+
+#### `int PageUtil.lastPage(int total, int pageSize)`
+
+返回最后一页的页号。页号从 0 开始。没有条目时返回 -1。`lastPage(11, 10)` 是 1。total 小于 0，或 pageSize 小于等于 0 时抛出 `IllegalArgumentException`。不改变 `pageCount`。
+
+```java
+PageUtil.lastPage(0, 10);  // -1
+PageUtil.lastPage(10, 10); // 0
+PageUtil.lastPage(11, 10); // 1
+```
+
+#### `boolean TimeUtil.isUtcWeekday(long millis)`
+
+millis 所在的 UTC 日是周一到周五时返回 true。`isUtcWeekday(0)` 为 true，因为 1970-01-01 是周四。日界是 floor。不抛出 `ArithmeticException`。不改变 `isUtcWeekend`。
+
+```java
+TimeUtil.isUtcWeekday(0L);              // true
+TimeUtil.isUtcWeekday(2L * 86400000L);  // false
+```
+
+#### `int BytesUtil.commonSuffixLength(byte[] left, byte[] right)`
+
+返回从末尾起相同的字节数。任一边为空时返回 0。null 抛出 `IllegalArgumentException`。不改变 `commonPrefixLength`。
+
+```java
+BytesUtil.commonSuffixLength(new byte[] {1, 2, 3}, new byte[] {9, 2, 3}); // 2
+BytesUtil.commonSuffixLength(new byte[] {1}, new byte[] {2});            // 0
+```
+
+#### `long RectUtil.perimeter(long left, long top, long right, long bottom)`
+
+返回 `2 * (width + height)`。宽和高都为 0 时返回 0。任一边反向时抛出 `IllegalArgumentException`。结果超出 long 时抛出 `ArithmeticException`。不改变 `area`。
+
+```java
+RectUtil.perimeter(0L, 0L, 2L, 3L);             // 10
+RectUtil.perimeter(0L, 0L, 0L, 0L);             // 0
+RectUtil.perimeter(0L, 0L, Long.MAX_VALUE, 1L); // ArithmeticException
+```
+
+#### `long EndianUtil.getUnsignedInt(byte[] data, int offset)`
+
+按大端读取 4 个字节，返回 0 到 4294967295。四个 `(byte) 0xff` 得到 4294967295。null 或剩余不足 4 字节时抛出 `IllegalArgumentException`。不改变 `getInt`。
+
+```java
+EndianUtil.getUnsignedInt(new byte[] {0, 0, 0, 1}, 0); // 1
+EndianUtil.getUnsignedInt(new byte[] {(byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff}, 0); // 4294967295
+```
+
+#### `boolean BitUtil.signBit(long value)`
+
+最高位是 1 时返回 true。`signBit(0)` 为 false，`signBit(-1)` 为 true。不抛异常。不改变 `highestSetBit`。
+
+```java
+BitUtil.signBit(0L);              // false
+BitUtil.signBit(-1L);             // true
+BitUtil.signBit(Long.MIN_VALUE);  // true
 ```
 
 ## 1.0.14 新增

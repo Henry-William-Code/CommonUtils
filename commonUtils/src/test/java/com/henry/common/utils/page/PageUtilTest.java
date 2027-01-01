@@ -76,4 +76,24 @@ public class PageUtilTest {
     public void itemCount_rejectsNegativePage() {
         PageUtil.itemCount(10, -1, 5);
     }
+
+    @Test
+    public void lastPage_isTheFinalZeroBasedPage() {
+        assertEquals(-1, PageUtil.lastPage(0, 10));
+        assertEquals(0, PageUtil.lastPage(10, 10));
+        assertEquals(1, PageUtil.lastPage(11, 10));
+        assertEquals(2, PageUtil.lastPage(25, 10));
+        assertEquals(Integer.MAX_VALUE - 1, PageUtil.lastPage(Integer.MAX_VALUE, 1));
+        assertEquals(5, PageUtil.itemCount(25, 2, 10));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void lastPage_rejectsNegativeTotal() {
+        PageUtil.lastPage(-1, 10);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void lastPage_rejectsZeroPageSize() {
+        PageUtil.lastPage(10, 0);
+    }
 }
